@@ -136,6 +136,85 @@ struct UpdateTests {
     }
 }
 
+@Suite("Updates from GitHub's pages")
+struct UpdateWebTests {
+    static let page = """
+        <ul>
+        <li><a href="/getnodalia/vinilo/releases/download/v0.3.0/Vinilo-0.3.0-native-macos-arm64.dmg" rel="nofollow">
+          <span>Vinilo-0.3.0-native-macos-arm64.dmg</span></a>
+          <span>sha256:\(String(repeating: "AB", count: 32))</span></li>
+        <li><a href="/getnodalia/vinilo/releases/download/v0.3.0/Vinilo-0.3.0-x86_64.AppImage" rel="nofollow">x</a></li>
+        <li><a href="/getnodalia/vinilo/releases/download/v0.3.0/Vinilo%200.3.0.zip" rel="nofollow">y</a></li>
+        <li><a href="/getnodalia/vinilo/releases/download/v0.3.0/Vinilo-0.3.0-native-macos-arm64.dmg" rel="nofollow">again</a></li>
+        <li><a href="/getnodalia/vinilo/releases/download/v0.3.0/a%2Fb.dmg" rel="nofollow">z</a></li>
+        <li><a href="/getnodalia/vinilo/archive/refs/tags/v0.3.0.zip">Source code (zip)</a></li>
+        </ul>
+        """
+
+    @Test("the tag comes from the release page's address, and only from there")
+    func tag() {
+        func tag(_ text: String) -> String? { UpdateWeb.tag(from: URL(string: text)) }
+        #expect(tag("https://github.com/getnodalia/vinilo/releases/tag/v0.3.0") == "v0.3.0")
+        #expect(tag("https://github.com/GetNodalia/Vinilo/releases/tag/v0.3.0") == "v0.3.0")
+        #expect(tag("https://github.com/getnodalia/vinilo/releases") == nil)
+        #expect(tag("https://github.com/someone/else/releases/tag/v1.0.0") == nil)
+        #expect(tag("http://github.com/getnodalia/vinilo/releases/tag/v0.3.0") == nil)
+        #expect(tag("https://example.com/getnodalia/vinilo/releases/tag/v0.3.0") == nil)
+        #expect(tag("https://github.com/getnodalia/vinilo/releases/tag/v0.3.0%2F..%2Fx") == nil)
+        #expect(UpdateWeb.tag(from: nil) == nil)
+    }
+
+    @Test("the feed lists tags newest first, once each, and ignores other repositories")
+    func feed() {
+        let feed = """
+            <link rel="alternate" type="text/html" href="https://github.com/getnodalia/vinilo/releases/tag/v0.3.0"/>
+            <link rel="alternate" type="text/html" href="https://github.com/getnodalia/vinilo/releases/tag/v0.2.9"/>
+            <link rel="alternate" type="text/html" href="https://github.com/getnodalia/vinilo/releases/tag/v0.3.0"/>
+            <link rel="alternate" type="text/html" href="https://github.com/other/repo/releases/tag/v9.9.9"/>
+            <link rel="alternate" type="text/html" href="https://github.com/getnodalia/vinilo/releases/tag/bad%2Ftag"/>
+            """
+        #expect(UpdateWeb.tags(inFeed: feed) == ["v0.3.0", "v0.2.9"])
+        #expect(UpdateWeb.tags(inFeed: "nothing here").isEmpty)
+    }
+
+    @Test("the page's files come with their digests, and only plain names")
+    func assets() {
+        let files = UpdateWeb.assets(inPage: Self.page, tag: "v0.3.0")
+        let names = files.compactMap { $0["name"] as? String }
+        #expect(names == ["Vinilo-0.3.0-native-macos-arm64.dmg", "Vinilo-0.3.0-x86_64.AppImage", "Vinilo 0.3.0.zip"])
+        #expect(files.first?["digest"] as? String == "sha256:" + sum)
+        #expect(files.dropFirst().first?["digest"] == nil)
+        #expect(
+            files.first?["browser_download_url"] as? String
+                == "https://github.com/getnodalia/vinilo/releases/download/v0.3.0/Vinilo-0.3.0-native-macos-arm64.dmg")
+    }
+
+    @Test("a page that lists no files offers nothing")
+    func notThePage() {
+        #expect(UpdateWeb.assets(inPage: "<html>Sign in to GitHub</html>", tag: "v0.3.0").isEmpty)
+        #expect(UpdateWeb.assets(inPage: "", tag: "v0.3.0").isEmpty)
+    }
+
+    @Test("a release read from the pages is the one the feed already understands")
+    func readBackByTheFeed() throws {
+        let files = UpdateWeb.assets(inPage: Self.page, tag: "v0.3.0")
+        let release = UpdateWeb.release(tag: "v0.3.0", assets: files, notes: "notes for v0.3.0")
+        let data = try JSONSerialization.data(withJSONObject: [release])
+        let found = try #require(UpdateFeed.newest(in: data, after: "0.2.0", packageSuffix: suffix))
+        #expect(found.packageName == "Vinilo-0.3.0-native-macos-arm64.dmg")
+        #expect(found.version == "0.3.0")
+        #expect(found.sha256 == sum)
+        #expect(found.notes == "notes for v0.3.0")
+    }
+
+    @Test("the notes are the file the release was tagged with")
+    func notes() {
+        #expect(
+            UpdateWeb.notesURL(tag: "v0.3.0")?.absoluteString
+                == "https://raw.githubusercontent.com/getnodalia/vinilo/v0.3.0/docs/release-notes/v0.3.0.md")
+    }
+}
+
 @Suite("Update notes")
 struct UpdateNotesTests {
     static let notes = """
