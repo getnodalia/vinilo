@@ -161,27 +161,6 @@ pub fn init(accent: Accent, backdrop: bool) {
     });
 }
 
-/// How the cover is laid out on each surface. Static, so it lives here rather
-/// than in the provider that is replaced per track.
-///
-/// The bar takes `cover`: it is a wide strip, and a square scaled to its width
-/// already overflows its height many times over, so it needs nothing more.
-///
-/// Both are centred explicitly: that used to come from the drift's keyframes,
-/// and the CSS default is `0% 0%` — the top-left corner.
-///
-/// The drawer asks for 150% because it is closer to square and would otherwise
-/// have none — but **on both axes, not one**. A single `150%` sets the width
-/// and lets the height follow the aspect ratio, so a square covered exactly
-/// 1.5w × 1.5w and stopped reaching the moment the drawer was taller than that.
-/// A narrow window makes it exactly that, and the cover sat in a band with bare
-/// surface above and below it.
-///
-/// Naming both stretches the square rather than fitting it, which would matter
-/// on a photograph and cannot be seen on a colour wash.
-const COVER_LAYOUT: &str = ".np-bar, .np-sheet, .page-sheet { background-size: cover; }
-         .np-bar, .np-sheet, .page-sheet { background-position: center; }";
-
 /// Brand colours for the "tint from source" preference.
 pub fn brand_colors(
     provider: vinilo_core::provider::Provider,
@@ -251,8 +230,6 @@ fn set_colors(colors: Option<(&'static str, &'static str)>) {
          .np-progress > trough > progress {{
              background-color: @accent_bg_color;
          }}
-
-         {COVER_LAYOUT}
 
          /* A scroller wrapping a `view` widget paints the `view` background,
             which is a shade darker than the window. That was invisible while
@@ -330,19 +307,12 @@ fn set_colors(colors: Option<(&'static str, &'static str)>) {
              min-height: 16px;
          }}
 
-         /* The empty artwork slot, drawn as a case rather than left as a
-            floating icon: with nothing playing the bar should still read as
-            having a place the cover goes. The left edge is a touch lighter,
-            which is enough to suggest a spine. */
+         /* The empty artwork slot, drawn as a plain sleeve rather than left as
+            a floating icon: with nothing playing the bar should still read as
+            having a place the cover goes. Flat, like everything else here. */
          .np-cover-empty {{
              border-radius: var(--nodalix-radius-cover, 12px);
-             background-image: linear-gradient(
-                 to right,
-                 alpha(currentColor, 0.16) 0%,
-                 alpha(currentColor, 0.16) 3px,
-                 alpha(currentColor, 0.07) 3px,
-                 alpha(currentColor, 0.10) 100%
-             );
+             background-color: alpha(currentColor, 0.09);
              box-shadow: inset 0 0 0 1px alpha(currentColor, 0.12);
              color: alpha(currentColor, 0.45);
          }}
@@ -452,37 +422,32 @@ fn wash_of(path: &std::path::Path) -> Option<String> {
     crate::components::artwork::wash_hex(path)
 }
 
-/// The backdrop rule: a colour, not a photograph.
+/// The tint rule: a flat colour, not a photograph and not a gradient.
 ///
-/// The veil is the *same* colour, lighter toward the top so labels stay
-/// readable without turning the field grey. Dark and light differ by how much
-/// of the window colour is mixed in.
+/// NDL has no decorative gradients, so the sleeve's colour is mixed into the
+/// island's own surface at a low strength and left there: the player is the
+/// record's colour, quietly, edge to edge. Dark and light differ by how much
+/// of it is mixed in, because the same strength that reads as atmosphere on a
+/// near-black surface washes out a pale one.
+fn tint(color: &str, percent: u8) -> String {
+    format!("color-mix(in srgb, {color} {percent}%, var(--ndl-color-surface-panel))")
+}
+
 fn backdrop_css(color: Option<&str>, dark: bool) -> String {
     let Some(color) = color else {
-        return ".np-bar, .np-sheet { background-image: none; background-color: transparent; }"
+        return ".np-bar, .np-sheet, ndl-bottom-sheet > .ndl-sheet { background-image: none; background-color: transparent; }"
             .into();
     };
-    // A touch richer than before so the sleeve reads as atmosphere rather than
-    // a tinted strip, without drowning labels in either theme.
-    let (bar, sheet) = if dark {
-        ((0.58, 0.28, 0.08), (0.48, 0.22, 0.05))
-    } else {
-        ((0.34, 0.15, 0.04), (0.28, 0.12, 0.03))
-    };
-    let gradient = |direction: &str, (strong, middle, tail): (f32, f32, f32)| {
-        format!(
-            "background-color: @window_bg_color; background-image: linear-gradient({direction}, alpha({color}, {strong}) 0%, alpha({color}, {middle}) 42%, alpha({color}, {tail}) 72%, alpha({color}, 0.0) 100%); background-repeat: no-repeat;"
-        )
-    };
-    // The drawer's own frame (the strip with the handle) takes the colour the drawer starts
-    // with; what is behind the open drawer keeps its own colours.
+    let (bar, sheet) = if dark { (16, 14) } else { (11, 9) };
+    // The drawer's own frame (the strip with the handle) takes the colour the
+    // drawer starts with, so the two read as one surface; what is behind the
+    // open drawer keeps its own colours.
     format!(
-        ".np-bar {{ {} }}
-.np-sheet {{ {} }}
-ndl-bottom-sheet > .ndl-sheet {{ background-color: @window_bg_color; background-image: linear-gradient({top}, {top}); }}",
-        gradient("to right", bar),
-        gradient("to bottom", sheet),
-        top = format!("alpha({color}, {})", sheet.0),
+        ".np-bar {{ background-image: none; background-color: {bar}; }}
+.np-sheet {{ background-image: none; background-color: {sheet}; }}
+ndl-bottom-sheet > .ndl-sheet {{ background-image: none; background-color: {sheet}; }}",
+        bar = tint(color, bar),
+        sheet = tint(color, sheet),
     )
 }
 
@@ -516,7 +481,7 @@ pub fn backdrop_enabled() -> bool {
     BACKDROP_ON.with(std::cell::Cell::get)
 }
 
-/// Paint a playlist or album page with the same colour wash the player uses.
+/// Tint a playlist or album page with the same flat colour the player uses.
 pub fn set_page_backdrop(provider: &gtk::CssProvider, class: &str, path: Option<&std::path::Path>) {
     let color = path
         .filter(|_| backdrop_enabled())
@@ -529,13 +494,10 @@ fn page_backdrop_css(class: &str, color: Option<&str>, dark: bool) -> String {
     let Some(color) = color else {
         return format!(".{class} {{ background-image: none; background-color: transparent; }}");
     };
-    let (strong, middle, tail) = if dark {
-        (0.44, 0.20, 0.05)
-    } else {
-        (0.26, 0.11, 0.03)
-    };
+    let percent = if dark { 12 } else { 8 };
     format!(
-        ".{class} {{ background-color: @window_bg_color; background-image: linear-gradient(to bottom, alpha({color}, {strong}) 0%, alpha({color}, {middle}) 32%, alpha({color}, {tail}) 67%, alpha({color}, 0.0) 100%); background-repeat: no-repeat; }}"
+        ".{class} {{ background-image: none; background-color: {}; }}",
+        tint(color, percent)
     )
 }
 
@@ -589,67 +551,28 @@ mod tests {
     }
 
     #[test]
-    fn the_drawer_backdrop_covers_both_axes() {
-        // A single percentage is a *width*; the height follows the aspect
-        // ratio. The cover is square, so one number meant it reached 1.5w down
-        // the drawer and no further — bare surface above and below it as soon
-        // as the window was narrow enough to make the drawer taller than that.
-        let sheet = COVER_LAYOUT
-            .lines()
-            .find(|l| l.contains(".np-sheet"))
-            .expect("the drawer must have a layout rule");
-        let image = sheet
-            .split("background-size:")
-            .nth(1)
-            .and_then(|s| {
-                s.trim_end()
-                    .trim_end_matches(&['}', ';', ' '][..])
-                    .rsplit(',')
-                    .next()
-            })
-            .expect("a background-size with a layer for the image")
-            .trim()
-            .to_owned();
-        assert!(
-            image == "cover" || image.split_whitespace().count() == 2,
-            "the drawer's cover needs both axes or `cover`, got {image:?}"
-        );
-    }
-
-    #[test]
-    fn the_backdrop_is_static_and_centred() {
+    fn the_backdrop_is_static() {
         // **The one that cost 20% of a core.** An `infinite` CSS animation
         // never lets GTK's frame clock stop — 119 fps on an idle window, #126.
-        // The cross-fade between covers survives because it is a timer in
-        // `set_backdrop` that ends; nothing in the stylesheet may animate.
-        //
-        // And the position has to be stated, because it used to fall out of
-        // that animation's keyframes: the CSS default is the top-left corner.
-        let css = format!("{COVER_LAYOUT}{}", backdrop_css(Some("#c42828"), true));
+        // Nothing in the stylesheet may animate.
+        let css = backdrop_css(Some("#c42828"), true);
         assert!(
             !css.contains("animation") && !css.contains("keyframes"),
             "an animation here pins the frame clock open (#126): {css}"
         );
-        assert!(css.contains("background-position"), "uncentred: {css}");
     }
 
     #[test]
     fn both_surfaces_get_the_cover() {
         let css = backdrop_css(Some("#c42828"), true);
-        assert!(css.contains(".np-bar"), "the bar was left out: {css}");
-        assert!(css.contains(".np-sheet"), "the drawer was left out: {css}");
         for surface in [".np-bar {", ".np-sheet {"] {
             let rule = css.lines().find(|l| l.starts_with(surface)).unwrap();
-            assert_eq!(
-                rule.matches("#c42828").count(),
-                4,
-                "{surface} needs all four gradient stops"
-            );
+            assert_eq!(rule.matches("#c42828").count(), 1, "{surface}: {rule}");
         }
         // The drawer's handle strip is part of the player; what is behind it is not tinted.
         assert!(
             css.contains("> .ndl-sheet"),
-            "the handle strip stays grey: {css}"
+            "the handle strip follows the drawer: {css}"
         );
         assert!(
             !css.contains(".ndl-scrim") && !css.contains("np-chrome-header"),
@@ -663,45 +586,33 @@ mod tests {
     fn the_bar_shows_more_of_the_record_than_the_drawer() {
         let css = backdrop_css(Some("#c42828"), true);
         let bar = &css[css.find(".np-bar").unwrap()..css.find(".np-sheet").unwrap()];
-        assert!(bar.contains("0.58"), "bar scrim changed: {bar}");
+        assert!(bar.contains("#c42828 16%"), "bar tint changed: {bar}");
         assert!(
-            !bar.contains("0.48"),
-            "bar is using the drawer's veil: {bar}"
+            !bar.contains("14%"),
+            "bar is using the drawer's tint: {bar}"
         );
     }
 
     #[test]
-    fn a_light_theme_gets_a_subtler_gradient_than_a_dark_one() {
+    fn a_light_theme_gets_a_subtler_tint_than_a_dark_one() {
         let dark = backdrop_css(Some("#c42828"), true);
         let light = backdrop_css(Some("#c42828"), false);
-        assert!(dark.contains("alpha(#c42828, 0.58)"), "{dark}");
-        assert!(light.contains("alpha(#c42828, 0.34)"), "{light}");
+        assert!(dark.contains("#c42828 16%"), "{dark}");
+        assert!(light.contains("#c42828 11%"), "{light}");
     }
 
     #[test]
-    fn gradients_fade_fully_into_the_window_background() {
+    fn a_cover_colour_is_mixed_into_the_surface_flat() {
+        // NDL has no decorative gradients: the colour is a flat mix, never a ramp.
+        for css in [
+            backdrop_css(Some("#c42828"), true),
+            page_backdrop_css("page-bg-1", Some("#c42828"), false),
+            ".np-cover-empty".to_owned(),
+        ] {
+            assert!(!css.contains("gradient"), "{css}");
+        }
         let css = backdrop_css(Some("#c42828"), true);
-        assert!(css.contains("alpha(#c42828, 0.0) 100%"), "{css}");
-        assert!(css.contains("background-color: @window_bg_color"), "{css}");
-    }
-
-    #[test]
-    fn gradient_keeps_the_theme_foreground() {
-        let pale = backdrop_css(Some("#f5e6c8"), true);
-        let dark = backdrop_css(Some("#1a1a2e"), false);
-        assert!(pale.contains("@window_bg_color"), "{pale}");
-        assert!(dark.contains("@window_bg_color"), "{dark}");
-        assert!(!pale.contains("color: #000000"), "{pale}");
-        assert!(!dark.contains("color: #ffffff"), "{dark}");
-    }
-
-    #[test]
-    fn a_cover_colour_becomes_a_gradient() {
-        let css = backdrop_css(Some("#c42828"), true);
-        assert!(css.contains("linear-gradient"), "{css}");
-        assert!(css.contains("alpha(#c42828, 0.58)"), "{css}");
-        assert!(css.contains("alpha(#c42828, 0.0)"), "{css}");
-        assert!(!css.contains("background-color: #c42828"), "{css}");
+        assert!(css.contains("var(--ndl-color-surface-panel)"), "{css}");
     }
 
     #[test]
