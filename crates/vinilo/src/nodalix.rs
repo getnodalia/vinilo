@@ -26,6 +26,24 @@ pub(crate) const CHROME: &str = r#"
     min-height: calc(var(--ndl-density-row-height) + var(--ndl-space-sm));
 }
 
+/* A Listen Now tile is a button, and NDL buttons are pills: left alone, hovering one drew a
+   stadium-shaped slab behind the cover. A tile is not a control with a label, it is a sleeve with a
+   caption, so it keeps no surface of its own: the whole tile lifts and the cover's shadow deepens. */
+.nodalix button.tile,
+.nodalix button.tile:hover,
+.nodalix button.tile:active,
+.nodalix button.tile:checked {
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    border-radius: var(--ndl-radius-xl);
+    background-color: transparent;
+    box-shadow: none;
+}
+.nodalix button.tile:focus-visible {
+    outline-offset: 4px;
+}
+
 /* The whole tile lifts. Scaling the cover alone clips inside its radius. */
 .tile {
     transition: transform var(--ndl-duration-slow) var(--ndl-easing-standard);
@@ -55,10 +73,11 @@ pub(crate) const CHROME: &str = r#"
 }
 
 .nodalix .np-bar {
-    border-radius: 0;
+    border-radius: inherit;
+    overflow: hidden;
 }
 .nodalix .np-row {
-    padding: var(--ndl-space-md) var(--ndl-space-lg);
+    padding: var(--ndl-space-md) var(--ndl-space-xl);
 }
 /* Play is the one solid shape in the player, in the text colour: the accent
    is kept for what moves (the progress line) and for focus. */
@@ -92,6 +111,7 @@ pub(crate) const CHROME: &str = r#"
 }
 .nodalix .track-title {
     font-weight: 600;
+    color: var(--ndl-color-text-primary);
 }
 .nodalix .tile-grid {
     padding: var(--ndl-space-lg);

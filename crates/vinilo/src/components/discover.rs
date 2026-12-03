@@ -207,7 +207,13 @@ impl DiscoverView {
 
         let row = gtk::Box::builder()
             .orientation(gtk::Orientation::Horizontal)
-            .spacing(14)
+            .spacing(18)
+            // Room for what a hovered tile does: it lifts four pixels and its
+            // shadow deepens, and the shelf's scroller clips whatever leaves it.
+            .margin_top(10)
+            .margin_bottom(16)
+            .margin_start(8)
+            .margin_end(8)
             .build();
 
         let scroller = gtk::ScrolledWindow::builder()
@@ -219,7 +225,7 @@ impl DiscoverView {
         scroller.set_propagate_natural_height(true);
         // Nested inside the page scroller, a horizontal ScrolledWindow with
         // no min height can collapse to 0 and hide an otherwise full shelf.
-        scroller.set_min_content_height(TILE_PX + 56);
+        scroller.set_min_content_height(TILE_PX + 56 + 26);
 
         let wrap = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)

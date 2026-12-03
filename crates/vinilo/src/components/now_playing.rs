@@ -241,9 +241,10 @@ impl SimpleComponent for NowPlaying {
                 set_visible: model.snap.duration_ms > 0,
             },
 
-            gtk::Box {
-                set_orientation: gtk::Orientation::Horizontal,
-                set_spacing: 14,
+            // Three clusters in a `CenterBox`, so the transport sits in the middle
+            // of the bar however long the title is, with the track on the left and
+            // the clock, queue and volume on the right.
+            gtk::CenterBox {
                 // Padding, not margin — the spacing is in `.np-row`'s CSS.
                 //
                 // A margin sits *outside* the widget's background, so a 10px
@@ -255,6 +256,13 @@ impl SimpleComponent for NowPlaying {
             // bar when nothing is playing also greyed the queue button, so you
             // could not open the queue to start something — the one moment you
             // most need it. Each control gates itself instead.
+
+            #[wrap(Some)]
+            set_start_widget = &gtk::Box {
+                set_orientation: gtk::Orientation::Horizontal,
+                set_spacing: 14,
+                set_valign: gtk::Align::Center,
+                set_hexpand: true,
 
             // --- artwork + labels ------------------------------------------
             // Two pages, cross-faded, rather than one image whose contents
@@ -271,20 +279,20 @@ impl SimpleComponent for NowPlaying {
 
                 #[name = "cover"]
                 add_named[Some("cover")] = &gtk::Image {
-                    set_pixel_size: 48,
-                    set_size_request: (48, 48),
+                    set_pixel_size: 56,
+                    set_size_request: (56, 56),
                     add_css_class: "np-cover",
                     set_overflow: gtk::Overflow::Hidden,
                 },
 
                 // An empty sleeve rather than a floating icon: with nothing
                 // playing, the bar should still read as having a place where
-                // the artwork goes. The *widget* stays 48px so the case does
+                // the artwork goes. The *widget* stays 56px so the case does
                 // not change size; the disc inside it is drawn smaller so it
                 // sits within the sleeve rather than against its edges.
                 add_named[Some("sleeve")] = &gtk::Image {
                     set_pixel_size: EMPTY_COVER_PX,
-                    set_size_request: (48, 48),
+                    set_size_request: (56, 56),
                     set_icon_name: Some(crate::nodalix::icon("media-optical-symbolic")),
                     add_css_class: "np-cover",
                     add_css_class: "np-cover-empty",
@@ -418,26 +426,14 @@ impl SimpleComponent for NowPlaying {
                     },
                 },
             },
-            // One label beside the track, not two centred in the bar,
-            // where they read as a caption for nothing.
-            //
-            // **No `width-chars`.** A fixed width would be a floor under the
-            // window, and it is not needed: the metadata beside it is the
-            // hexpanding child, so "9:59" becoming "10:00" comes out of that
-            // slack and the transport does not move.
-            #[name = "time"]
-            gtk::Label {
-                add_css_class: "numeric",
-                add_css_class: "caption",
-                add_css_class: "dim-label",
-                set_valign: gtk::Align::Center,
             },
 
             // --- transport -------------------------------------------------
-            gtk::Box {
+            #[wrap(Some)]
+            set_center_widget = &gtk::Box {
                 set_orientation: gtk::Orientation::Horizontal,
                 set_valign: gtk::Align::Center,
-                set_spacing: 4,
+                set_spacing: 6,
 
                 // Shuffle and repeat flank the transport rather than sitting
                 // in it: they change what "next" *means* rather than doing
@@ -542,6 +538,30 @@ impl SimpleComponent for NowPlaying {
                     set_visible: !model.snap.narrow,
                     connect_clicked => NowPlayingInput::RepeatCycled,
                 },
+            },
+
+            #[wrap(Some)]
+            set_end_widget = &gtk::Box {
+                set_orientation: gtk::Orientation::Horizontal,
+                set_valign: gtk::Align::Center,
+                set_halign: gtk::Align::End,
+                set_hexpand: true,
+                set_spacing: 6,
+
+            // One label beside the track, not two centred in the bar,
+            // where they read as a caption for nothing.
+            //
+            // **No `width-chars`.** A fixed width would be a floor under the
+            // window, and it is not needed: the metadata beside it is the
+            // hexpanding child, so "9:59" becoming "10:00" comes out of that
+            // slack and the transport does not move.
+            #[name = "time"]
+            gtk::Label {
+                add_css_class: "numeric",
+                add_css_class: "caption",
+                add_css_class: "dim-label",
+                set_valign: gtk::Align::Center,
+            },
 
                 // Lives here rather than in the header: pushing an album or
                 // playlist page replaces the header, and the queue was
