@@ -75,6 +75,16 @@ fn hibernate_after(windows: usize) -> std::time::Duration {
     }
 }
 
+/// How long a press made while the player was waking stays worth acting on. A wake
+/// takes a few seconds; if it failed, a press from minutes ago must not start
+/// music when the player finally comes back.
+const PARK_TTL: std::time::Duration = std::time::Duration::from_secs(60);
+
+/// Whether something parked at `at` is still worth acting on.
+fn is_fresh(at: std::time::Instant) -> bool {
+    at.elapsed() <= PARK_TTL
+}
+
 /// How often to ask whether the sidecar is still wanted.
 const IDLE_CHECK: std::time::Duration = std::time::Duration::from_secs(30);
 
@@ -125,6 +135,12 @@ pub struct Daemon {
     pub idle: std::cell::Cell<bool>,
     /// Rung when a client turns up and the sidecar is not running.
     pub wake: tokio::sync::Notify,
+    /// Play was pressed while the sidecar was put down: start the restored queue
+    /// as soon as it is back, so one press is enough.
+    pub play_on_wake: std::cell::Cell<Option<std::time::Instant>>,
+    /// A request for the player that arrived while it was put down, run once it
+    /// is back. Only the latest is kept.
+    pub parked: RefCell<Option<(std::time::Instant, Request)>>,
     /// The desktop's own volume for this application, or `None` where there is
     /// no audio server to talk to.
     pub mixer: Option<crate::mixer::Mixer>,
@@ -202,6 +218,12 @@ impl Daemon {
             return false;
         }
         self.wake.notify_one();
+        // So every client can show it is working on it: the same busy state the
+        // first start has.
+        if self.model.borrow().stage != Stage::Connecting {
+            self.model.borrow_mut().stage = Stage::Connecting;
+            self.publish(Event::Stage(Stage::Connecting));
+        }
         true
     }
 
@@ -403,6 +425,8 @@ pub async fn run() -> Result<()> {
         observers: std::cell::Cell::new(0),
         idle: std::cell::Cell::new(false),
         wake: tokio::sync::Notify::new(),
+        play_on_wake: std::cell::Cell::new(None),
+        parked: RefCell::new(None),
         quitting: tokio::sync::Notify::new(),
         mixer: crate::mixer::Mixer::start(),
         last_listen: RefCell::new(None),
@@ -992,7 +1016,12 @@ fn set_authorization(daemon: &Rc<Daemon>, authorized: bool) {
     // Once per run: the hook re-attaches on every navigation, and a second
     // restore would throw away whatever is playing by then.
     if restore {
-        restore_session(daemon);
+        // A press made while the player was down wins over putting the old
+        // session back: either it is the request itself, or it is "play".
+        let play = daemon.play_on_wake.take().is_some_and(is_fresh);
+        if !run_parked(daemon) {
+            restore_session(daemon, play);
+        }
     }
     refresh_library(daemon);
 }
@@ -1009,6 +1038,8 @@ fn clear_account_state(daemon: &Daemon) {
     daemon.resume_at.set(None);
     daemon.restart_at.borrow_mut().take();
     daemon.after_apply.take();
+    daemon.play_on_wake.take();
+    daemon.parked.borrow_mut().take();
     daemon.art_for.borrow_mut().take();
     vinilo_core::library_cache::clear();
     vinilo_core::page_cache::clear();
@@ -1174,12 +1205,45 @@ fn is_state(event: &Event) -> bool {
     )
 }
 
+/// A request that can only be carried out by a player that is not there yet.
+fn should_park(request: &Request, daemon: &Daemon) -> bool {
+    matches!(request, Request::Play { .. } | Request::Enqueue { .. })
+        && daemon.source.needs_apple()
+        && daemon.asleep()
+}
+
+/// Run what was parked while the player was waking, if it is still fresh.
+/// Returns whether it ran, so the caller knows not to put the old session back
+/// over it.
+fn run_parked(daemon: &Rc<Daemon>) -> bool {
+    let Some((at, request)) = daemon.parked.borrow_mut().take() else {
+        return false;
+    };
+    if !is_fresh(at) {
+        return false;
+    }
+    let Ok(line) = serde_json::to_string(&request) else {
+        return false;
+    };
+    let mut feed = None;
+    if let Some(event) = answer(&line, daemon, &mut feed) {
+        daemon.publish(event);
+    }
+    true
+}
+
 fn answer(
     line: &str,
     daemon: &Rc<Daemon>,
     feed: &mut Option<broadcast::Receiver<Event>>,
 ) -> Option<Event> {
     let request: Request = match serde_json::from_str(line) {
+        Ok(request) if should_park(&request, daemon) => {
+            tracing::info!("the player is asleep — parking the request until it is back");
+            *daemon.parked.borrow_mut() = Some((std::time::Instant::now(), request));
+            daemon.wake_for_request();
+            return None;
+        }
         Ok(request) => request,
         Err(err) => {
             // Loudly, per rule 4: a client sending something we cannot read is
@@ -1385,11 +1449,6 @@ fn answer(
                 return Some(Event::Error {
                     detail: vinilo_core::i18n::t(vinilo_core::i18n::Key::DaemonNothingStreamable)
                         .into(),
-                });
-            }
-            if daemon.wake_for_request() {
-                return Some(Event::Error {
-                    detail: vinilo_core::i18n::t(vinilo_core::i18n::Key::Connecting).into(),
                 });
             }
             tracing::info!(count = songs.len(), next, "enqueueing");
@@ -1892,8 +1951,7 @@ pub(crate) fn route_transport(daemon: &Rc<Daemon>, transport: Transport) {
         return;
     }
     // Put down for being idle, with a window left open: this is the press that
-    // asks for the player back. The command itself has nowhere to go yet, so say
-    // so rather than let a button do nothing.
+    // asks for the player back.
     if matches!(
         transport,
         Transport::Play
@@ -1903,9 +1961,16 @@ pub(crate) fn route_transport(daemon: &Rc<Daemon>, transport: Transport) {
             | Transport::Seek { .. }
     ) && daemon.wake_for_request()
     {
-        daemon.publish(Event::Error {
-            detail: vinilo_core::i18n::t(vinilo_core::i18n::Key::Connecting).into(),
-        });
+        if matches!(transport, Transport::Play | Transport::PlayPause) {
+            // Remembered, and acted on when the last session goes back in: one
+            // press is enough.
+            daemon.play_on_wake.set(Some(std::time::Instant::now()));
+        } else {
+            // Skipping and seeking have nothing to act on until a queue is back.
+            daemon.publish(Event::Error {
+                detail: vinilo_core::i18n::t(vinilo_core::i18n::Key::Connecting).into(),
+            });
+        }
         return;
     }
     if matches!(
@@ -3937,7 +4002,7 @@ fn shuffle_hits(hits: &mut [vinilo_core::streams::StreamHit]) {
 /// **Loaded, not started.** A daemon that makes noise because it was started is
 /// worse than an app that does — nobody asked, and it may have been started by
 /// a login script.
-fn restore_session(daemon: &Daemon) {
+fn restore_session(daemon: &Daemon, start_playing: bool) {
     let Some(session) = vinilo_core::session::load() else {
         return;
     };
@@ -3967,7 +4032,7 @@ fn restore_session(daemon: &Daemon) {
         Command::SetQueue {
             songs: session.songs,
             start_position: start,
-            start_playing: false,
+            start_playing,
             start_time_ms: session.position_ms,
         },
     );
@@ -4166,6 +4231,8 @@ mod tests {
             observers: std::cell::Cell::new(0),
             idle: std::cell::Cell::new(false),
             wake: tokio::sync::Notify::new(),
+            play_on_wake: std::cell::Cell::new(None),
+            parked: RefCell::new(None),
             mixer: None,
             local: RefCell::new(crate::local::Player::new()),
             spotify: RefCell::new(None),
@@ -4700,17 +4767,65 @@ mod tests {
     }
 
     #[test]
-    fn play_on_a_sleeping_player_says_it_is_connecting_instead_of_dropping() {
+    fn play_on_a_sleeping_player_is_remembered_not_dropped() {
         let d = daemon();
+        d.model.borrow_mut().stage = Stage::Ready;
         let mut events = d.events.subscribe();
         d.idle.set(true);
 
         route_transport(&d, Transport::Play);
 
+        assert!(d.play_on_wake.get().is_some(), "one press is enough");
         assert!(
-            matches!(events.try_recv(), Ok(Event::Error { .. })),
-            "the press is answered"
+            matches!(events.try_recv(), Ok(Event::Stage(Stage::Connecting))),
+            "clients are told it is working on it"
         );
+        assert!(events.try_recv().is_err(), "and not that it failed");
+    }
+
+    #[test]
+    fn next_on_a_sleeping_player_says_it_is_connecting() {
+        let d = daemon();
+        d.model.borrow_mut().stage = Stage::Ready;
+        let mut events = d.events.subscribe();
+        d.idle.set(true);
+
+        route_transport(&d, Transport::Next);
+
+        assert!(d.play_on_wake.get().is_none(), "nothing to skip to yet");
+        assert!(matches!(
+            events.try_recv(),
+            Ok(Event::Stage(Stage::Connecting))
+        ));
+        assert!(matches!(events.try_recv(), Ok(Event::Error { .. })));
+    }
+
+    #[test]
+    fn a_play_request_for_a_sleeping_player_is_parked_and_run_when_it_is_back() {
+        let d = daemon();
+        d.idle.set(true);
+        let mut feed = None;
+
+        let line = r#"{"req":"play","ids":["1","2"],"index":1,"start":"inOrder"}"#;
+        let reply = answer(line, &d, &mut feed);
+
+        assert!(reply.is_none(), "no error: it will happen");
+        assert!(d.parked.borrow().is_some());
+
+        // The player is back.
+        d.idle.set(false);
+        assert!(run_parked(&d));
+        assert!(d.parked.borrow().is_none());
+        assert!(!run_parked(&d), "once");
+    }
+
+    #[test]
+    fn a_press_that_is_too_old_is_not_acted_on() {
+        let now = std::time::Instant::now();
+        assert!(is_fresh(now));
+        if let Some(old) = now.checked_sub(PARK_TTL + std::time::Duration::from_secs(1)) {
+            assert!(!is_fresh(old));
+        }
     }
 
     #[test]

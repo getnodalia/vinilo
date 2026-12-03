@@ -669,7 +669,10 @@ the specific traps; do not re-introduce them.
   `vinilod/src/serve.rs`: 5 minutes with no window, 20 with one, paused). An
   observer is not a window, or macOS's Now Playing helper would keep it alive
   for ever. Only a person's request wakes it (`wake_for_request`): a volume tick
-  or any other background command must not, or it never stays down.
+  or any other background command must not, or it never stays down. What woke it
+  is not lost: play/play-pause sets `play_on_wake` (the restored queue then loads
+  with `start_playing`), and a `Play`/`Enqueue` request is parked in `parked` and
+  run after authorization. Both expire after a minute.
 - **The sidecar must not look like a second app.** `app.setName('Vinilo')` plus
   `app.setDesktopName('dev.danielmiguelt.Vinilo.desktop')`, or the shell invents
   a "vinilo-sidecar" entry with a generic icon.
