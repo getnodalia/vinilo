@@ -140,13 +140,88 @@ final class AppUpdater {
         let errorDescription: String?
     }
 
+    /// The release list in the shape of GitHub's API. GitHub's own pages are read first: the API
+    /// answers 60 anonymous requests an hour per IP address, which a network with a few Nodalia
+    /// apps spends without trying, and the pages have no such limit. The API answers only when the
+    /// pages cannot be read.
     private nonisolated static func fetchReleases() async throws -> Data {
+        if let suffix = UpdateFeed.packageSuffix, let data = await fetchFromPages(packageSuffix: suffix) {
+            return data
+        }
+        return try await fetchFromAPI()
+    }
+
+    private nonisolated static func fetchFromAPI() async throws -> Data {
         guard let url = UpdateFeed.url else { throw Failure(errorDescription: Words.checkFailed) }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("Vinilo", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+            throw Failure(errorDescription: Words.checkFailed)
+        }
+        return data
+    }
+
+    /// How many releases older than the newest are looked through for one with this edition's disk
+    /// image (a release for the other edition only, or one whose image is not up yet).
+    private nonisolated static let olderReleases = 5
+
+    /// The newest release, and the older ones when it has no disk image for this Mac, from the
+    /// pages; nil when they cannot be read, so the API answers instead.
+    private nonisolated static func fetchFromPages(packageSuffix: String) async -> Data? {
+        do {
+            let site = UpdateWeb.site
+            let repository = UpdateWeb.defaultRepository
+            // `releases/latest` redirects to the newest release's tag.
+            guard let latestPage = URL(string: "\(site)/\(repository)/releases/latest") else { return nil }
+            var head = URLRequest(url: latestPage, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+            head.httpMethod = "HEAD"
+            head.setValue("Vinilo", forHTTPHeaderField: "User-Agent")
+            let (_, redirected) = try await URLSession.shared.data(for: head)
+            guard (redirected as? HTTPURLResponse)?.statusCode == 200,
+                let newest = UpdateWeb.tag(from: redirected.url)
+            else { return nil }
+
+            var tags = [newest]
+            var releases: [[String: Any]] = []
+            var index = 0
+            while index < tags.count {
+                let tag = tags[index]
+                index += 1
+                guard let listing = URL(string: "\(site)/\(repository)/releases/expanded_assets/\(tag)") else {
+                    return nil
+                }
+                let page = String(decoding: try await pageData(listing), as: UTF8.self)
+                let assets = UpdateWeb.assets(inPage: page, tag: tag)
+                // Not the list of files: GitHub changed the page, or sent a sign-in page.
+                if assets.isEmpty { return nil }
+                let hasImage = assets.contains { ($0["name"] as? String)?.lowercased().hasSuffix(packageSuffix) == true }
+                var notes = ""
+                if hasImage, let url = UpdateWeb.notesURL(tag: tag), let text = try? await pageData(url) {
+                    notes = String(decoding: text, as: UTF8.self)
+                }
+                releases.append(UpdateWeb.release(tag: tag, assets: assets, notes: notes))
+                if hasImage { break }
+                if index == 1 {
+                    // The newest has no image for this Mac: the feed names the older ones.
+                    guard let feed = URL(string: "\(site)/\(repository)/releases.atom") else { return nil }
+                    let text = String(decoding: try await pageData(feed), as: UTF8.self)
+                    tags += UpdateWeb.tags(inFeed: text).filter { $0 != newest }.prefix(olderReleases)
+                }
+            }
+            return try JSONSerialization.data(withJSONObject: releases)
+        } catch {
+            return nil
+        }
+    }
+
+    /// One page of GitHub's, at most two megabytes: a page of files is a few kilobytes.
+    private nonisolated static func pageData(_ url: URL) async throws -> Data {
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+        request.setValue("Vinilo", forHTTPHeaderField: "User-Agent")
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200, data.count <= 2 * 1024 * 1024 else {
             throw Failure(errorDescription: Words.checkFailed)
         }
         return data

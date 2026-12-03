@@ -107,6 +107,124 @@ public enum UpdateFeed {
     }
 }
 
+/// GitHub's own pages, which have no hourly request limit, written in the shape of the API's
+/// release list so `UpdateFeed.newest` reads one format whichever way the list was found.
+///
+/// The REST API answers 60 anonymous requests an hour per IP address, and a network with a few
+/// Nodalia apps spends that without trying. The pages a browser reads are not counted against it:
+/// `releases/latest` redirects to the newest tag, `releases/expanded_assets/<tag>` lists that
+/// release's files with their SHA-256 digests, `releases.atom` names the older releases, and the
+/// notes are the file `docs/release-notes/v<version>.md` at the tag.
+public enum UpdateWeb {
+    public static let site = "https://github.com"
+    public static let raw = "https://raw.githubusercontent.com"
+    public static let defaultRepository = "getnodalia/vinilo"
+
+    /// A tag as releases are named: letters, digits and `._+-`, never a path.
+    static func isTag(_ text: String) -> Bool {
+        guard let first = text.first, first.isASCII, first.isLetter || first.isNumber, text.count <= 128 else {
+            return false
+        }
+        return text.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || "._+-".contains($0)) }
+    }
+
+    /// The tag in `https://github.com/<repository>/releases/tag/<tag>`, or nil for any other page.
+    public static func tag(from url: URL?, repository: String = defaultRepository) -> String? {
+        guard let url, url.scheme == "https", url.host == "github.com" else { return nil }
+        let prefix = "/\(repository)/releases/tag/"
+        guard url.path.lowercased().hasPrefix(prefix.lowercased()) else { return nil }
+        let tag = String(url.path.dropFirst(prefix.count))
+        return isTag(tag) ? tag : nil
+    }
+
+    /// The tags `releases.atom` links to, newest first.
+    public static func tags(inFeed feed: String, repository: String = defaultRepository) -> [String] {
+        let needle = "href=\"\(site)/\(repository)/releases/tag/"
+        var found: [String] = []
+        var from = feed.startIndex
+        while let hit = feed.range(of: needle, range: from..<feed.endIndex) {
+            let rest = feed[hit.upperBound...]
+            guard let end = rest.firstIndex(of: "\"") else { break }
+            if let tag = String(rest[..<end]).removingPercentEncoding, isTag(tag), !found.contains(tag) {
+                found.append(tag)
+            }
+            from = end
+        }
+        return found
+    }
+
+    /// The files and digests in the page `releases/expanded_assets/<tag>`, as the API lists them.
+    /// Empty when the page is not the list of files (GitHub changed it, or sent a sign-in page).
+    public static func assets(inPage html: String, repository: String = defaultRepository, tag: String) -> [[String: Any]] {
+        guard html.contains("/releases/download/") || html.contains("/archive/refs/tags/") else { return [] }
+        let needle = "href=\"/\(repository)/releases/download/\(tag)/"
+        var starts: [Range<String.Index>] = []
+        var from = html.startIndex
+        while let hit = html.range(of: needle, range: from..<html.endIndex) {
+            starts.append(hit)
+            from = hit.upperBound
+        }
+        var files: [[String: Any]] = []
+        var names = Set<String>()
+        for (index, hit) in starts.enumerated() {
+            // Everything up to the next file's link is this file's row: its digest is in it.
+            let end = index + 1 < starts.count ? starts[index + 1].lowerBound : html.endIndex
+            let row = html[hit.upperBound..<end]
+            guard let quote = row.firstIndex(of: "\"") else { continue }
+            let path = String(row[..<quote])
+            guard let name = path.removingPercentEncoding, isPlain(name: name, path: path), names.insert(name).inserted
+            else { continue }
+            var file: [String: Any] = [
+                "name": name, "browser_download_url": "\(site)/\(repository)/releases/download/\(tag)/\(path)",
+            ]
+            if let digest = firstDigest(in: row) { file["digest"] = "sha256:" + digest }
+            files.append(file)
+            if files.count >= 200 { break }
+        }
+        return files
+    }
+
+    /// A file name that is a name and nothing else: no path, markup or control characters.
+    static func isPlain(name: String, path: String) -> Bool {
+        guard !name.isEmpty, name.count <= 255 else { return false }
+        for character in name {
+            if "/\\&<>\"?#".contains(character) || character.isNewline { return false }
+            if let code = character.asciiValue, code < 32 || code == 127 { return false }
+        }
+        return path.allSatisfy { character in
+            guard let code = character.asciiValue else { return false }
+            return code > 32 && code < 127
+        }
+    }
+
+    /// The first `sha256:<64 hex digits>` in `text`, lower-case.
+    static func firstDigest(in text: Substring) -> String? {
+        var from = text.startIndex
+        while let hit = text.range(of: "sha256:", range: from..<text.endIndex) {
+            let hex = text[hit.upperBound...].prefix(64)
+            if hex.count == 64, hex.allSatisfy({ $0.isHexDigit }) { return hex.lowercased() }
+            from = hit.upperBound
+        }
+        return nil
+    }
+
+    /// One release in the API's shape.
+    public static func release(tag: String, assets: [[String: Any]], notes: String, repository: String = defaultRepository)
+        -> [String: Any]
+    {
+        [
+            "tag_name": tag, "draft": false, "prerelease": false, "body": notes,
+            "html_url": "\(site)/\(repository)/releases/tag/\(tag)", "assets": assets,
+        ]
+    }
+
+    /// Where the notes of the release `tag` are kept.
+    public static func notesURL(tag: String, repository: String = defaultRepository) -> URL? {
+        let version = tag.hasPrefix("v") || tag.hasPrefix("V") ? String(tag.dropFirst()) : tag
+        return URL(string: "\(raw)/\(repository)/\(tag)/docs/release-notes/v\(version).md")
+    }
+}
+
 /// Release notes as the update window shows them: only the reader's language, with Markdown
 /// reduced to what a `Text` draws inline.
 ///
