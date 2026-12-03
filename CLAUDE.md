@@ -658,6 +658,18 @@ the specific traps; do not re-introduce them.
   it was verified, so treat them as load-bearing rather than leftovers — pulling
   them may reintroduce a frozen renderer. `concealed` (mapped, 1x1,
   transparent) remains as an escape hatch for a compositor that needs it.
+- **The hidden page does not load pictures or fonts** (`sidecar/slim-page.js`).
+  Nothing reads the DOM and the window is never shown, so `onBeforeRequest`
+  cancels `image` and `font` requests while it is concealed. `reveal()` turns it
+  off and reloads, because Apple's sign-in is the one time anyone looks at it.
+  `VINILO_SIDECAR_FULL_PAGE=1` restores the full page for comparing. Never add
+  `script`, `xhr`, `fetch`, `media` or `webSocket` to the list: that is playback.
+  Not yet measured against a real Apple session.
+- **An idle sidecar is put down even with a window open** (`hibernate_after` in
+  `vinilod/src/serve.rs`: 5 minutes with no window, 20 with one, paused). An
+  observer is not a window, or macOS's Now Playing helper would keep it alive
+  for ever. Only a person's request wakes it (`wake_for_request`): a volume tick
+  or any other background command must not, or it never stays down.
 - **The sidecar must not look like a second app.** `app.setName('Vinilo')` plus
   `app.setDesktopName('dev.danielmiguelt.Vinilo.desktop')`, or the shell invents
   a "vinilo-sidecar" entry with a generic icon.

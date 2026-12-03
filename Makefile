@@ -117,6 +117,7 @@ flatpak:
 	$(FLATPAK_BUILDER) --force-clean --user --install \
 		--repo=flatpak-repo build-dir packaging/flatpak/dev.danielmiguelt.Vinilo.yml
 	test -f build-dir/files/share/vinilo/sidecar/queue-identity.js
+	test -f build-dir/files/share/vinilo/sidecar/slim-page.js
 
 # `--runtime-repo` is the difference between a bundle that installs and one
 # that stops with "requires the runtime org.gnome.Platform/x86_64/49 which was
@@ -161,6 +162,7 @@ install-sidecar: sidecar
 	install -d $(SIDECAR)
 	cp -r sidecar/package.json sidecar/main.js sidecar/preload.js \
 		sidecar/queue-identity.js \
+		sidecar/slim-page.js \
 		sidecar/node_modules $(SIDECAR)/
 
 # Everything except the binaries: the .desktop entry and the icons.

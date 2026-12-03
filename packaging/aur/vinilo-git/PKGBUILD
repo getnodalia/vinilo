@@ -104,6 +104,7 @@ package_vinilo-daemon-git() {
   install -d "$pkgdir/usr/share/vinilo/sidecar"
   cp -r sidecar/package.json sidecar/main.js sidecar/preload.js \
         sidecar/queue-identity.js \
+        sidecar/slim-page.js \
         sidecar/node_modules "$pkgdir/usr/share/vinilo/sidecar/"
 
   # Prebuilt binaries for architectures this package is not for — 7 MB of

@@ -28,6 +28,7 @@ const {
   shell,
 } = require('electron')
 const path = require('node:path')
+const { createSlimPage } = require('./slim-page')
 const readline = require('node:readline')
 
 // VINILO_SHOW_SIDECAR=1 keeps the window on screen. This is the fastest way
@@ -180,6 +181,22 @@ app.commandLine.appendSwitch('disable-renderer-backgrounding')
 app.commandLine.appendSwitch('disable-background-timer-throttling')
 app.commandLine.appendSwitch('disable-backgrounding-occluded-windows')
 
+/// **The page is never looked at, so it does not need its pictures.**
+///
+/// music.apple.com is a large single-page app that fetches artwork, web fonts and
+/// the like as it renders, and a hidden window renders it all the same. Vinilo
+/// draws its own interface from the API and never reads the DOM (CLAUDE.md,
+/// rule 4), so images and fonts are cancelled before they are fetched: less
+/// network, less decoded bitmap memory in the renderer. Scripts, XHR/fetch,
+/// media and licence traffic are untouched — they are what playback is made of.
+///
+/// Off while the window is on screen (Apple's sign-in is the one time anyone
+/// sees it, and a login page with no logo or fonts looks broken), and off with
+/// `VINILO_SIDECAR_FULL_PAGE=1` for anyone chasing a difference.
+const SLIM_PAGE = process.env.VINILO_SIDECAR_FULL_PAGE !== '1' && !DEBUG
+let windowShown = false
+const skipRequest = createSlimPage({ enabled: SLIM_PAGE, shown: () => windowShown })
+
 let win = null
 /** Queued commands that arrived before the hook was ready. */
 let pending = []
@@ -266,6 +283,11 @@ async function createWindow() {
     return { action: 'deny' }
   })
 
+  win.webContents.session.webRequest.onBeforeRequest(
+    { urls: ['http://*/*', 'https://*/*'] },
+    (details, cb) => cb({ cancel: skipRequest(details.resourceType) }),
+  )
+
   // We need audio and nothing else. Deny the rest outright.
   win.webContents.session.setPermissionRequestHandler((_wc, permission, cb) => {
     cb(permission === 'media')
@@ -324,6 +346,7 @@ async function createWindow() {
 /// shell. `concealed` is the fallback: mapped but 1x1, transparent and
 /// click-through, for a compositor that freezes unmapped renderers.
 function conceal() {
+  windowShown = false
   // Tell the OS this process must not be suspended. On its own this does not
   // stop Chromium's per-page freezing, but without it a laptop on battery can
   // suspend the whole sidecar mid-track.
@@ -354,6 +377,12 @@ function conceal() {
 
 /// The inverse, for Apple's sign-in — the one time the user sees this window.
 function reveal() {
+  const wasSlim = SLIM_PAGE && !windowShown
+  windowShown = true
+  // The page loaded without its pictures and fonts; the one person who looks at
+  // it is signing in, so give them the real thing. The navigation re-arms the
+  // hook through `did-start-navigation`.
+  if (wasSlim && win && !win.isDestroyed()) win.webContents.reload()
   win.setOpacity(1)
   win.setIgnoreMouseEvents(false)
   win.setSkipTaskbar(false)

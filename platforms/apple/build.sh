@@ -49,7 +49,7 @@ iconutil -c icns "$iconset" -o "$app/Contents/Resources/Vinilo.icns"
 
 sidecar="$app/Contents/Resources/sidecar"
 mkdir -p "$sidecar"
-cp -R sidecar/package.json sidecar/main.js sidecar/preload.js sidecar/queue-identity.js sidecar/node_modules "$sidecar/"
+cp -R sidecar/package.json sidecar/main.js sidecar/preload.js sidecar/queue-identity.js sidecar/slim-page.js sidecar/node_modules "$sidecar/"
 cp COPYING "$app/Contents/Resources/COPYING"
 
 # Apple Music on a Mac needs the player VMP-signed, and that has to come before the code

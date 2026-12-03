@@ -56,6 +56,25 @@ pub struct LastFmPending {
 /// alone gets its memory back.
 const IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(300);
 
+/// The same, with a window open and paused. Longer, because somebody is looking at
+/// the player and may press play any minute; still bounded, because an open window
+/// that nobody has touched for twenty minutes was holding a whole Chromium for
+/// nothing. Waking costs one extra press of play.
+const WINDOW_IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(1200);
+
+/// How long the sidecar may sit unused, given how many real windows are open.
+///
+/// An observer (the system's Now Playing helper) is not a window: on macOS it
+/// stays attached for as long as the app runs, and counting it would mean the
+/// sidecar never slept at all.
+fn hibernate_after(windows: usize) -> std::time::Duration {
+    if windows > 0 {
+        WINDOW_IDLE_TIMEOUT
+    } else {
+        IDLE_TIMEOUT
+    }
+}
+
 /// How often to ask whether the sidecar is still wanted.
 const IDLE_CHECK: std::time::Duration = std::time::Duration::from_secs(30);
 
@@ -154,10 +173,36 @@ impl Daemon {
         }
     }
 
-    /// Whether the sidecar is worth holding: somebody is listening, or
-    /// something is playing for them to come back to.
-    fn wanted(&self) -> bool {
-        self.clients.get() > 0 || self.model.borrow().player.state.is_playing()
+    /// Windows that draw the player, which is every client but the observers.
+    fn windows(&self) -> usize {
+        self.clients.get().saturating_sub(self.observers.get())
+    }
+
+    /// Whether the sidecar is worth holding right now: something is playing.
+    /// How long to keep it while nothing is depends on who is looking
+    /// ([`hibernate_after`]).
+    fn playing(&self) -> bool {
+        self.model.borrow().player.state.is_playing()
+    }
+
+    /// The sidecar was put down on purpose and is waiting to be asked back.
+    fn asleep(&self) -> bool {
+        self.idle.get() && self.sidecar.borrow().is_none()
+    }
+
+    /// Ask for the sidecar back if it was put down on purpose. Returns whether it
+    /// was asleep, so the caller can say it is connecting instead of dropping a
+    /// command silently.
+    ///
+    /// Only for what a person asked for. Background work that happens to send a
+    /// command (the volume restated on a tick, say) must not call this, or the
+    /// sidecar would never stay down.
+    fn wake_for_request(&self) -> bool {
+        if !self.asleep() {
+            return false;
+        }
+        self.wake.notify_one();
+        true
     }
 
     pub fn publish(&self, event: Event) {
@@ -512,17 +557,18 @@ pub async fn run() -> Result<()> {
                 unwanted_since = None;
                 continue;
             }
-            if idling.wanted() {
+            if idling.playing() {
                 unwanted_since = None;
                 continue;
             }
+            let windows = idling.windows();
             let since = *unwanted_since.get_or_insert_with(std::time::Instant::now);
-            if since.elapsed() < IDLE_TIMEOUT {
+            if since.elapsed() < hibernate_after(windows) {
                 continue;
             }
             unwanted_since = None;
 
-            tracing::info!("no clients and nothing playing — stopping the sidecar");
+            tracing::info!(windows, "nothing playing — stopping the sidecar");
             // Written first: after this the mirror is the only record of what
             // was loaded, and it is about to be emptied.
             save_session(&idling);
@@ -530,8 +576,13 @@ pub async fn run() -> Result<()> {
             // Dropping the handle closes the child's stdin, which is the
             // shutdown signal `main.js` waits on; `kill_on_drop` is the backstop.
             idling.sidecar.borrow_mut().take();
-            idling.model.borrow_mut().stage = Stage::Connecting;
-            idling.publish(Event::Stage(Stage::Connecting));
+            // With a window open the browsing stays usable (it is plain HTTPS
+            // from this process), so the stage stays put and only a request that
+            // needs the player wakes it.
+            if windows == 0 {
+                idling.model.borrow_mut().stage = Stage::Connecting;
+                idling.publish(Event::Stage(Stage::Connecting));
+            }
         }
     });
 
@@ -594,8 +645,14 @@ pub async fn run() -> Result<()> {
                     tracing::warn!(%line, "sidecar sent a line we could not parse")
                 }
                 Incoming::Died(why) => {
-                    tracing::error!(%why, "sidecar died");
-                    daemon.publish(Event::Stage(Stage::Broken { detail: why }));
+                    // Put down on purpose is not a fault, and a window that is
+                    // still open must not be told the player broke.
+                    if daemon.idle.get() {
+                        tracing::info!(%why, "sidecar stopped");
+                    } else {
+                        tracing::error!(%why, "sidecar died");
+                        daemon.publish(Event::Stage(Stage::Broken { detail: why }));
+                    }
                     break;
                 }
             }
@@ -1330,6 +1387,11 @@ fn answer(
                         .into(),
                 });
             }
+            if daemon.wake_for_request() {
+                return Some(Event::Error {
+                    detail: vinilo_core::i18n::t(vinilo_core::i18n::Key::Connecting).into(),
+                });
+            }
             tracing::info!(count = songs.len(), next, "enqueueing");
             daemon.send(if next {
                 Command::PlayNext { songs }
@@ -1827,6 +1889,23 @@ pub(crate) fn route_transport(daemon: &Rc<Daemon>, transport: Transport) {
         || daemon.source.is_catalog()
     {
         route_local_transport(daemon, transport);
+        return;
+    }
+    // Put down for being idle, with a window left open: this is the press that
+    // asks for the player back. The command itself has nowhere to go yet, so say
+    // so rather than let a button do nothing.
+    if matches!(
+        transport,
+        Transport::Play
+            | Transport::PlayPause
+            | Transport::Next
+            | Transport::Previous
+            | Transport::Seek { .. }
+    ) && daemon.wake_for_request()
+    {
+        daemon.publish(Event::Error {
+            detail: vinilo_core::i18n::t(vinilo_core::i18n::Key::Connecting).into(),
+        });
         return;
     }
     if matches!(
@@ -4588,5 +4667,59 @@ mod tests {
 
         assert!((daemon.local.borrow().volume() - 0.25).abs() < f64::EPSILON);
         assert!((daemon.model.borrow().volume - 0.25).abs() < f64::EPSILON);
+    }
+
+    #[test]
+    fn an_open_window_keeps_the_player_longer_but_not_for_ever() {
+        assert!(hibernate_after(1) > hibernate_after(0));
+        assert!(hibernate_after(3) <= std::time::Duration::from_secs(3600));
+        assert_eq!(hibernate_after(0), IDLE_TIMEOUT);
+    }
+
+    #[test]
+    fn an_observer_is_not_a_window() {
+        let d = daemon();
+        d.clients.set(1);
+        d.observers.set(1);
+        assert_eq!(d.windows(), 0);
+        d.clients.set(2);
+        assert_eq!(d.windows(), 1);
+        d.clients.set(0);
+        d.observers.set(1);
+        assert_eq!(d.windows(), 0, "never underflows");
+    }
+
+    #[test]
+    fn only_a_sidecar_put_down_on_purpose_is_woken() {
+        let d = daemon();
+        // No sidecar and not put down on purpose: a crash waiting out its
+        // backoff. A press must not cut the backoff short.
+        assert!(!d.wake_for_request());
+        d.idle.set(true);
+        assert!(d.wake_for_request());
+    }
+
+    #[test]
+    fn play_on_a_sleeping_player_says_it_is_connecting_instead_of_dropping() {
+        let d = daemon();
+        let mut events = d.events.subscribe();
+        d.idle.set(true);
+
+        route_transport(&d, Transport::Play);
+
+        assert!(
+            matches!(events.try_recv(), Ok(Event::Error { .. })),
+            "the press is answered"
+        );
+    }
+
+    #[test]
+    fn volume_on_a_sleeping_player_does_not_wake_it() {
+        let d = daemon();
+        d.idle.set(true);
+
+        route_transport(&d, Transport::SetVolume { volume: 0.5 });
+
+        assert!(d.asleep(), "a slider is not a request for the player");
     }
 }
