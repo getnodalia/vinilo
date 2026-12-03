@@ -284,7 +284,7 @@ async function createWindow() {
   })
 
   win.webContents.session.webRequest.onBeforeRequest(
-    { urls: ['http://*/*', 'https://*/*'] },
+    { urls: ['https://*/*'] },
     (details, cb) => cb({ cancel: skipRequest(details.resourceType) }),
   )
 
