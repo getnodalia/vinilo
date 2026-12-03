@@ -6,10 +6,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 <div align="center">
   <a href="https://getnodalia.com">
-    <img src="https://raw.githubusercontent.com/danielmigueltejedor/nodalia-web/main/assets/brand/nodalia-wordmark-badge.svg" width="150" alt="Nodalia">
+    <img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/brand/nodalia-wordmark-badge.svg" width="150" alt="Nodalia">
   </a>
   <br><br>
-  <img src="https://raw.githubusercontent.com/danielmigueltejedor/vinilo/main/data/icons/hicolor/512x512/apps/dev.danielmiguelt.Vinilo.png" width="192" alt="Vinilo">
+  <img src="https://raw.githubusercontent.com/getnodalia/vinilo/main/data/icons/hicolor/512x512/apps/dev.danielmiguelt.Vinilo.png" width="192" alt="Vinilo">
   <h1>Vinilo</h1>
   <p><strong>A native music player for Linux, drawn in the Nodalia Design Language.</strong></p>
 
@@ -126,7 +126,7 @@ into `~/.local` (no `sudo`).
 2. Clone and install:
 
    ```bash
-   git clone https://github.com/danielmigueltejedor/vinilo.git
+   git clone https://github.com/getnodalia/vinilo.git
    cd vinilo
    make install
    ```
@@ -164,7 +164,7 @@ identifiers and their own settings, so they install side by side:
 | `Vinilo-<version>-nodalia-macos-arm64.dmg` | **Vinilo Nodalia** | the GTK interface in the Nodalia Design Language, the same as on Linux |
 
 Download one from the
-[latest release](https://github.com/danielmigueltejedor/vinilo/releases/latest),
+[latest release](https://github.com/getnodalia/vinilo/releases/latest),
 open it and drag it to Applications. The apps are signed ad-hoc, not
 notarized, so the first time macOS refuses to open one: right-click it in
 Applications, choose **Open**, and confirm. See
@@ -305,7 +305,7 @@ tag is unsupported.
 
 ## Support
 
-- Use [GitHub Issues](https://github.com/danielmigueltejedor/vinilo/issues) for
+- Use [GitHub Issues](https://github.com/getnodalia/vinilo/issues) for
   reproducible bugs and focused feature requests.
 - Include your installed Vinilo version, distribution, GTK version
   and the source (Apple Music, local, Spotify, YouTube Music or Tidal).
