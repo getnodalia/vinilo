@@ -242,7 +242,7 @@ Vinilo does not strip DRM, cache decrypted audio, or offer downloads.
 | Constraint | Why |
 | --- | --- |
 | No offline Apple Music | Linux Widevine cannot persist licences |
-| ~200 MB Chromium sidecar | Only if you use Apple Music |
+| ~200 MB Chromium sidecar | Only if you use Apple Music. It starts with Vinilo, never loads the page's pictures or fonts, and is put down after 5 minutes with no window open and nothing playing, or 20 minutes with a window open and the player paused. Pressing play (or playing or enqueueing something) wakes it and the request runs once it is back, a few seconds later |
 | x86_64 only for Apple Music | Linux ARM Widevine is not a stable target |
 | Spotify and Apple Music are ready; YouTube Music is **Beta**; Tidal is **Alpha** | Catalogue clients are still settling |
 | Karaoke voice attenuation is catalogue / local only | MusicKit never hands Vinilo samples |

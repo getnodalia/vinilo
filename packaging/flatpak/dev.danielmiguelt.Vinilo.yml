@@ -106,6 +106,7 @@ modules:
       - install -Dm644 sidecar/main.js /app/share/vinilo/sidecar/main.js
       - install -Dm644 sidecar/preload.js /app/share/vinilo/sidecar/preload.js
       - install -Dm644 sidecar/queue-identity.js /app/share/vinilo/sidecar/queue-identity.js
+      - install -Dm644 sidecar/slim-page.js /app/share/vinilo/sidecar/slim-page.js
       - mkdir -p /app/share/vinilo/sidecar/node_modules/electron/dist
       - cp -a electron-dist/. /app/share/vinilo/sidecar/node_modules/electron/dist/
       # zypak has to be the *direct* parent of Chromium, and Chromium is the

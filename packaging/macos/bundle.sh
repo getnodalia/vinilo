@@ -76,7 +76,7 @@ GDK_PIXBUF_MODULEDIR="$pixbuf/loaders" gdk-pixbuf-query-loaders "$pixbuf"/loader
 # The sidecar, with the castLabs Electron for this machine.
 sidecar="$app/Contents/Resources/sidecar"
 mkdir -p "$sidecar"
-cp -R sidecar/package.json sidecar/main.js sidecar/preload.js sidecar/queue-identity.js sidecar/node_modules "$sidecar/"
+cp -R sidecar/package.json sidecar/main.js sidecar/preload.js sidecar/queue-identity.js sidecar/slim-page.js sidecar/node_modules "$sidecar/"
 
 cp COPYING "$app/Contents/Resources/COPYING"
 

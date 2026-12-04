@@ -34,7 +34,7 @@ for icon in data/icons/hicolor/symbolic/actions/*.svg; do
 done
 
 install -d "$ROOT/usr/share/vinilo/sidecar"
-cp -a sidecar/package.json sidecar/main.js sidecar/preload.js sidecar/queue-identity.js sidecar/node_modules "$ROOT/usr/share/vinilo/sidecar/"
+cp -a sidecar/package.json sidecar/main.js sidecar/preload.js sidecar/queue-identity.js sidecar/slim-page.js sidecar/node_modules "$ROOT/usr/share/vinilo/sidecar/"
 
 install -Dm644 COPYING "$ROOT/usr/share/licenses/vinilo/COPYING"
 install -Dm644 README.md "$ROOT/usr/share/doc/vinilo/README.md"
