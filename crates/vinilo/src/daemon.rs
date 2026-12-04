@@ -81,8 +81,8 @@ fn daemon_path() -> PathBuf {
 
 /// Starts the Now Playing bridge that ships beside this binary in the macOS app, once per run.
 ///
-/// GTK cannot speak to macOS's Now Playing or the media keys, so `vinilo-nowplaying` (Swift, the
-/// same code Vinilo Native uses) mirrors the player there as an observer of the daemon, and ends
+/// GTK cannot speak to macOS's Now Playing or the media keys, so `vinilo-nowplaying` (Swift, in
+/// `platforms/apple`) mirrors the player there as an observer of the daemon, and ends
 /// when this process does. Missing in a build from the tree: then there is nothing to start.
 #[cfg(target_os = "macos")]
 fn start_now_playing_bridge() {

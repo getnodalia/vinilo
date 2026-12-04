@@ -4,7 +4,7 @@
 // Vinilo Nodalia's bridge to macOS: the GTK app cannot speak to Now Playing and the media keys,
 // so this small process, started by it from the same bundle, mirrors its player there. It joins
 // the daemon as an observer (it never keeps the player from quitting), uses the same Now Playing
-// code as Vinilo Native, and ends when the app that started it ends.
+// code as the rest of platforms/apple, and ends when the app that started it ends.
 
 import AppKit
 import ViniloKit

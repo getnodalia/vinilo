@@ -3,7 +3,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Build "Vinilo Nodalia.app" (the GTK edition) from a release build and Homebrew's GTK.
-# The SwiftUI edition is built by platforms/apple/build.sh, with its own bundle and identifier.
 # Usage: packaging/macos/bundle.sh <out-dir>   (run from the repository root,
 # after `cargo build --release` and `make sidecar`)
 set -euo pipefail
@@ -16,8 +15,8 @@ brew="$(brew --prefix)"
 version="$(awk -F\" '/^version = / {print $2; exit}' Cargo.toml)"
 min_macos="${MACOSX_DEPLOYMENT_TARGET:-$(sw_vers -productVersion | cut -d. -f1).0}"
 appid="dev.danielmiguelt.Vinilo"
-# What the edition is called to people. The identifier stays the one every Nodalia-edition
-# install already has, so settings and caches do not move; the other edition has its own.
+# What it is called to people. The identifier is the one every install already has, so settings
+# and caches do not move.
 name="Vinilo Nodalia"
 
 [[ -x target/release/vinilo && -x target/release/vinilod ]] || { echo "build first: cargo build --release" >&2; exit 1; }
@@ -31,7 +30,7 @@ sed -e "s|@NAME@|$name|g" -e "s|@VERSION@|$version|g" -e "s|@MIN_MACOS@|$min_mac
 install -m755 "$here/launcher.sh" "$app/Contents/MacOS/Vinilo"
 install -m755 target/release/vinilo target/release/vinilod "$app/Contents/MacOS/"
 # The Now Playing bridge: Control Center and the media keys, which GTK cannot reach. Swift, the
-# same code as Vinilo Native (platforms/apple), started by vinilo and ended with it.
+# Swift in platforms/apple, started by vinilo and ended with it.
 swift build -c release --package-path platforms/apple --product ViniloNowPlaying
 install -m755 "$(swift build -c release --package-path platforms/apple --show-bin-path)/ViniloNowPlaying" \
     "$app/Contents/MacOS/vinilo-nowplaying"

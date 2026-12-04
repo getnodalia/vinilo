@@ -23,7 +23,7 @@ public enum L10n {
         case loading, refresh, refreshing, dismiss
         case recentlyPlayed, madeForYou, recentlyAdded, charts, topSongs
         case unavailable, tracks, album, artist, playlist, song
-        case notifications, notificationsBody, edition, editionBody
+        case notifications, notificationsBody
         case close, expand, progress
         case playback, volumeUp, volumeDown, signOut, reloadLibrary, settingsLibrary
     }
@@ -73,9 +73,6 @@ public enum L10n {
         .artist: "Artist", .playlist: "Playlist", .song: "Song",
         .notifications: "Notify when the song changes",
         .notificationsBody: "Only while Vinilo is in the background. macOS asks the first time.",
-        .edition: "Vinilo Native",
-        .editionBody:
-            "This is the SwiftUI edition. Vinilo Nodalia, the other edition, can stay installed beside it; each keeps its own settings.",
         .close: "Close", .expand: "Open Now Playing", .progress: "Playback position",
         .playback: "Playback", .volumeUp: "Volume up", .volumeDown: "Volume down",
         .signOut: "Sign out of Apple Music", .reloadLibrary: "Reload the library",
@@ -131,9 +128,6 @@ public enum L10n {
         .notifications: "Avisar cuando cambie la canción",
         .notificationsBody:
             "Solo cuando Vinilo está en segundo plano. macOS lo pregunta la primera vez.",
-        .edition: "Vinilo Native",
-        .editionBody:
-            "Esta es la edición SwiftUI. Vinilo Nodalia, la otra edición, puede seguir instalada a su lado; cada una guarda sus propios ajustes.",
         .close: "Cerrar", .expand: "Abrir En reproducción", .progress: "Posición de reproducción",
         .playback: "Reproducción", .volumeUp: "Subir volumen", .volumeDown: "Bajar volumen",
         .signOut: "Cerrar sesión de Apple Music", .reloadLibrary: "Recargar la biblioteca",
