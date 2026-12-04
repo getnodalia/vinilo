@@ -16,7 +16,7 @@ A version with no notes file is not released. Nobody pushes a tag by hand. The *
 written** check (`scripts/check-release-notes.sh`) fails a pull request whose notes are missing or
 incomplete.
 
-A fix for one platform only (a z version for the macOS editions, say) adds this line to its notes:
+A fix for one platform only (a z version for macOS, say) adds this line to its notes:
 
 ```markdown
 <!-- platforms: macos -->

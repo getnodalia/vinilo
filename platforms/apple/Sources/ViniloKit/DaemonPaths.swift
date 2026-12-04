@@ -3,12 +3,12 @@
 
 import Foundation
 
-/// Which build of Vinilo a process belongs to. The two macOS editions share the daemon's code and
-/// are installed side by side, so every file one writes or locks is named after it.
+/// Which build of Vinilo a process belongs to. Every file a build writes or locks is named after
+/// it, so two can be installed side by side. Only `nodalia` ships today; see `edition.rs`.
 public enum Edition: String, Sendable {
     /// The GTK interface. Keeps the names it has always had.
     case nodalia
-    /// The SwiftUI interface.
+    /// A second front end, which no release ships.
     case native
 
     /// What `VINILO_EDITION` is set to for the daemon. The default edition sets nothing.

@@ -3,7 +3,7 @@
 
 //! The daemon's wire format, written down as files the other frontends are tested against.
 //!
-//! `platforms/apple` decodes `events.jsonl` and encodes into `requests.jsonl` in its own tests,
+//! `platforms/apple` (the macOS Now Playing bridge) decodes `events.jsonl` and encodes into `requests.jsonl` in its own tests,
 //! so a field renamed here fails *this* test first, with the instruction to regenerate, and the
 //! Swift tests then fail until its models follow. Regenerate with:
 //!
