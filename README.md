@@ -58,13 +58,13 @@ closing the window does not stop the music.
 ## Preview
 
 <p align="center">
-  <img src="docs/screenshots/player.webp" width="48%" alt="The open player, tinted with the cover's colour from the headers down, in the dark theme">
-  <img src="docs/screenshots/queue.webp" width="48%" alt="The queue inside the open player, in the light theme">
+  <img src="docs/screenshots/library-dark.webp" width="48%" alt="The library in the dark theme: songs with their covers, the flat sidebar and the player with its controls centred">
+  <img src="docs/screenshots/discover-light.webp" width="48%" alt="Listen Now in the light theme: covers that grow under the pointer, with no gradients or shadows behind them">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/preferences.webp" width="48%" alt="Preferences: language, source, theme, accent and window controls">
-  <img src="docs/screenshots/about.webp" width="48%" alt="About Vinilo">
+  <img src="docs/screenshots/album-dark.webp" width="48%" alt="An album page in the dark theme, with a flat tint taken from the cover and the play and shuffle buttons">
+  <img src="docs/screenshots/album-light.webp" width="48%" alt="The same album page in the light theme, with the track list below">
 </p>
 
 <sub>The music in these screenshots is a demo collection made for them: invented albums and

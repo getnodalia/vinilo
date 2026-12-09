@@ -19,10 +19,10 @@ cp data/icons/hicolor/128x128/apps/dev.danielmiguelt.Vinilo.png docs/screenshots
 
 | File | Shows |
 | --- | --- |
-| `player.webp` | The open player, dark theme: the cover's colour from the headers down |
-| `queue.webp` | The queue inside the open player, light theme |
-| `preferences.webp` | Preferences, dark theme |
-| `about.webp` | About, dark theme |
+| `library-dark.webp` | The library, dark theme: songs, the flat sidebar and the player |
+| `discover-light.webp` | Listen Now, light theme |
+| `album-dark.webp` | An album page, dark theme, with the flat cover tint |
+| `album-light.webp` | The same album page, light theme |
 
 The music in them is a demo collection: invented albums with covers drawn for the
 shots, so no account, real cover art or personal library appears.
