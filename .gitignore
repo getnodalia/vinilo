@@ -26,5 +26,5 @@ packaging/flatpak/.flatpak-cargo-generator.py
 
 CLAUDE.local.md
 
-# Native release build output
+# Release build output
 /dist/
