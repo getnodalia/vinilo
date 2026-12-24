@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Keresés
+Songs	Dalok
+Albums	Albumok
+Artists	Előadók
+Playlists	Lejátszási listák
+Listen Now	Hallgatás most
+Listening	Hallgatás
+No listening history yet	Még nincs hallgatási előzmény
+Play something and it will show up here.	Indíts el valamit, és itt fog megjelenni.
+Time listened	Hallgatási idő
+Most played	Legtöbbet játszott
+Crossfade	Átfedés
+Overlap catalogue tracks when skipping or advancing.	Katalógusszámok átfedése átugráskor vagy előreléptetéskor.
+Playback	Lejátszás
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Hangerő — csökkentsd az énekes eltávolításához (katalógus / helyi)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Küldd a lejátszásokat a Last.fm-nek, hogy a hallgatási statisztikáid online is követhessenek. Hozz létre API-fiókot a last.fm/api/account/create címen, illeszd be a kulcsot és a megosztott titkot, majd csatlakozz.
+API key	API-kulcs
+Shared secret	Megosztott titok
+Connect	Csatlakozás
+Connected as {}	Csatlakozva mint: {}
+Disconnect	Leválasztás
+I authorized Vinilo	Engedélyeztem a Vinilót
+Authorize Vinilo in the browser, then come back here.	Engedélyezd a Vinilót a böngészőben, majd térj vissza ide.
+Last.fm could not connect	A Last.fm-hez nem sikerült csatlakozni
+Recently Played	Nemrég lejátszott
+Made for You	Neked ajánlott
+Songs for You	Dalok neked
+Recently Added	Nemrég hozzáadott
+Charts	Slágerlisták
+Loading recommendations	Ajánlások betöltése
+Nothing to discover yet	Még nincs mit felfedezni
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Indíts el valamit, és a Vinilo itt megjeleníti, a forrás ajánlott lejátszási listáival és dalaival együtt.
+Library	Könyvtár
+All	Összes
+Queue	Várólista
+Apple Music	Apple Music
+Main Menu	Főmenü
+Toggle Sidebar	Oldalsáv be/ki
+Show sidebar	Oldalsáv megjelenítése
+Hide sidebar	Oldalsáv elrejtése
+Reload	Újratöltés
+Sort	Rendezés
+What to search for	Mit keressünk
+Play	Lejátszás
+Pause	Szünet
+Shuffle	Véletlen sorrend
+Repeat	Ismétlés
+Repeat: off	Ismétlés: ki
+Repeat: all	Ismétlés: mind
+Repeat: this track	Ismétlés: ez a szám
+Previous	Előző
+Next	Következő
+Volume	Hangerő
+Clear the queue	Várólista ürítése
+Nothing queued	Nincs semmi a várólistán
+Remove from queue	Eltávolítás a várólistáról
+Track options	Számbeállítások
+Play _Next	Lejátszás _következőként
+Add to _Queue	Hozzáadás a _várólistához
+Add to _Library	Hozzáadás a _könyvtárhoz
+_Remove from Library	_Eltávolítás a könyvtárból
+_Favourite	_Kedvenc
+Remove _Favourite	Eltávolítás a _kedvencek közül
+Go to _Album	Ugrás az _albumra
+Go to A_rtist	Ugrás az _előadóra
+_Preferences	_Beállítások
+_Keyboard Shortcuts	_Billentyűparancsok
+_About Vinilo	A _Vinilóról
+Check for _Updates…	_Frissítések keresése…
+Check for updates	Frissítések keresése
+Once a day when Vinilo starts. Nothing is installed without asking	Naponta egyszer, a Vinilo indulásakor. Kérdezés nélkül semmi nem települ
+_Sign Out	_Kijelentkezés
+_Quit	_Kilépés
+View	Nézet
+Window	Ablak
+Help	Súgó
+Play or Pause	Lejátszás vagy szünet
+Volume Up	Hangerő növelése
+Volume Down	Hangerő csökkentése
+Close Window	Ablak bezárása
+Appearance	Megjelenés
+Theme	Téma
+Follow System	Rendszer szerint
+Light	Világos
+Dark	Sötét
+Accent Colour	Kiemelőszín
+Nodalia Teal	Nodalia-kékeszöld
+Apple Music Red	Apple Music-piros
+Blue	Kék
+Purple	Lila
+Green	Zöld
+Orange	Narancs
+Colour from the cover	Szín a borítóból
+A wash of the album's main colour behind the player	Az album fő színének halvány árnyalata a lejátszó mögött
+Tint from music source	Szín a zenei forrásból
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music-piros, Spotify-zöld, YouTube-piros, Tidal-ciánkék
+Desktop window controls	Asztali ablakvezérlők
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Az asztali minimalizáló, maximalizáló és bezáró gombok használata a Nodalia gombjai helyett. A Vinilo újraindítása után lép érvénybe
+Language	Nyelv
+Interface language. Takes effect immediately.	A felület nyelve. Azonnal érvénybe lép.
+System	Rendszer
+Music source	Zenei forrás
+Where Vinilo searches and plays.	Hol keressen és játsszon le a Vinilo.
+Where is your music?	Hol van a zenéd?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Válassz katalógust. Az Apple Music és a Spotify készen áll; a YouTube Music béta; a Tidal alfa. Az ezen a számítógépen lévő fájlok mindig lejátszhatók.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	A könyvtárad és a katalógus. Jól működik; a rejtett lejátszó továbbra is teljes Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	macOS-en még nem: aláírásra van szükség, amire a Vinilo vár. Addig a Mac csak 90 másodperces előnézeteket játszik le.
+This computer	Ez a számítógép
+Files you open, and folders you drop on Vinilo	Az általad megnyitott fájlok és a Vinilóra húzott mappák
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Könyvtár és keresés bejelentkezés után. A natív lejátszáshoz Spotify Premium kell.
+YouTube Music (Beta)	YouTube Music (béta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Könyvtár és keresés bejelentkezés után. A hang magától a YouTube Musictól érkezik.
+Tidal (Alpha)	Tidal (alfa)
+Search after you sign in. Playback still goes through yt-dlp.	Keresés bejelentkezés után. A lejátszás továbbra is a yt-dlp-n keresztül megy.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Ezt később a beállításokban módosíthatod. A béta források működnek; az alfa használható, de nem kész. A Spotify Premium a librespot-on keresztül játszik le; enélkül a yt-dlp a tartalék.
+Could not switch source while another Vinilo window is open.	Nem lehet forrást váltani, amíg másik Vinilo-ablak van nyitva.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Jelentkezz be, hogy a Vinilo használhassa a munkameneted ehhez a katalógushoz. Egy ablak nyílik meg, ahogy az Apple Music esetében is.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Bejelentkezés után keress rá egy dalra, és kattints rá. A YouTube Music az InnerTube hangot részesíti előnyben; a Tidalhoz továbbra is kell a yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	A yt-dlp nincs a PATH-on. A YouTube Music lehetőség szerint továbbra is az InnerTube-ról játszik le. A Tidalhoz yt-dlp és ffmpeg kell: macOS-en brew install yt-dlp ffmpeg, Linuxon a disztribúciód csomagjai.
+Sign In	Bejelentkezés
+Choose another source	Másik forrás választása
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	A bejelentkezési oldal külön ablakban nyílik meg, beleértve a kétlépcsős azonosítást is, ha a fiókod használja. Bejelentkezés után bezárul.
+Done	Kész
+Open in browser	Megnyitás a böngészőben
+Sign in in the browser window that just opened, then come back and press Done.	Jelentkezz be a most megnyílt böngészőablakban, majd térj vissza, és nyomd meg a Kész gombot.
+Sign out of this catalogue?	Kijelentkezel ebből a katalógusból?
+Vinilo will forget this session. Signing back in opens the login window again.	A Vinilo elfelejti ezt a munkamenetet. Az újbóli bejelentkezés újra megnyitja a bejelentkező ablakot.
+Find a Spotify track and click it to play.	Keress egy Spotify-számot, és kattints rá a lejátszáshoz.
+Find a YouTube Music track and click it to play.	Keress egy YouTube Music-számot, és kattints rá a lejátszáshoz.
+Find a Tidal track and click it to play.	Keress egy Tidal-számot, és kattints rá a lejátszáshoz.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Nyiss meg egy hangfájlt a Vinilóval, húzz egy mappát az ablakra, vagy állítsd be a Vinilót alapértelmezett zenelejátszónak a GNOME-beállításokban.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Ennek a fióknak a kedvelt dalai, albumai és lejátszási listái itt jelennek meg. Ha üres marad, jelentkezz be újra a menüből.
+Notifications	Értesítések
+Notify on track change	Értesítés számváltáskor
+When a new song starts and Vinilo is not in focus	Amikor új dal indul, és a Vinilo nincs fókuszban
+Welcome to Vinilo	Üdvözöl a Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	A Vinilo natívan játssza le az Apple Music-könyvtáradat Linuxon. Aktív Apple Music-előfizetés szükséges hozzá.
+Sign In to Apple Music	Bejelentkezés az Apple Music-be
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Az Apple saját bejelentkezési oldala külön ablakban nyílik meg, beleértve a kétlépcsős azonosítást is, ha a fiókod használja. Bejelentkezés után véglegesen bezárul.
+Sign out of Apple Music?	Kijelentkezel az Apple Music-ből?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	A Vinilo elfelejti ezt a munkamenetet. Az újbóli bejelentkezés újra megnyitja az Apple bejelentkező ablakát.
+Cancel	Mégse
+Starting the playback engine	Lejátszómotor indítása
+Connecting to Apple Music	Csatlakozás az Apple Music-hez
+Playback unavailable	A lejátszás nem érhető el
+Ready	Kész
+Nothing playing	Nincs lejátszás
+Search Apple Music	Keresés az Apple Music-ben
+Find songs from the whole catalogue, not just your library.	Keress dalokat a teljes katalógusból, ne csak a saját könyvtáradból.
+Search Spotify	Keresés a Spotify-ban
+Search YouTube Music	Keresés a YouTube Music-ban
+Search Tidal	Keresés a Tidalban
+Nothing here yet	Még nincs itt semmi
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	A Vinilo bejelentkezés után frissíti a könyvtáradat. Próbáld újra az Újratöltés gombbal. Megnyithatsz fájlt is ezen a számítógépen — a Vinilo azokat is lejátssza.
+No matches	Nincs találat
+Loading your library	A könyvtár betöltése
+Loading your albums	Az albumok betöltése
+Loading your artists	Az előadók betöltése
+Loading your playlists	A lejátszási listák betöltése
+Searching Apple Music	Keresés az Apple Music-ben
+Search your library	Keresés a könyvtárban
+Search albums	Albumok keresése
+Search artists	Előadók keresése
+Search playlists	Lejátszási listák keresése
+Title	Cím
+Artist	Előadó
+Album	Album
+Year	Év
+Recently Updated	Legutóbb frissítve
+_Reverse Order	_Fordított sorrend
+Everything	Mind
+Could not load this page	Ez az oldal nem tölthető be
+Pin Playlists	Lejátszási listák rögzítése
+Pin a playlist	Lejátszási lista rögzítése
+Pin All	Összes rögzítése
+Unpin All	Összes rögzítésének feloldása
+_Add to the Sidebar	_Hozzáadás az oldalsávhoz
+_Remove from the Sidebar	_Eltávolítás az oldalsávról
+Unavailable	Nem elérhető
+Your library has no playlists yet, or it has not finished loading.	A könyvtáradban még nincsenek lejátszási listák, vagy a betöltés nem fejeződött be.
+General	Általános
+Play or pause	Lejátszás vagy szünet
+Next track	Következő szám
+Previous track	Előző szám
+Volume up	Hangerő növelése
+Volume down	Hangerő csökkentése
+Close the window	Ablak bezárása
+Toggle the sidebar	Oldalsáv be/ki
+Toggle the queue	Várólista be/ki
+Preferences	Beállítások
+Keyboard shortcuts	Billentyűparancsok
+Quit	Kilépés
+1 earlier	1 korábbi
+Hide the tracks before this one	Az ezt megelőző számok elrejtése
+Show the tracks before this one	Az ezt megelőző számok megjelenítése
+1 track	1 szám
+album	album
+artist	előadó
+playlist	lejátszási lista
+song	dal
+songs	dal
+This album has no songs.	Ennek az albumnak nincsenek dalai.
+This artist has no albums.	Ennek az előadónak nincsenek albumai.
+This playlist has no songs.	Ennek a lejátszási listának nincsenek dalai.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Natív zenelejátszó Linuxhoz és macOS-hez.\n\nAz Apple Music az Apple MusicKit lejátszóján keresztül szól, a Google Widevine CDM-jével, egy rejtett segédfolyamatban. Az ezen a számítógépen lévő fájlok natívan játszódnak le. A Spotify librespot-on keresztül játszik Premiummal; a YouTube Music (béta) az InnerTube hangot részesíti előnyben; a Tidal (alfa) továbbra is a yt-dlp-t használja. Minden katalógus cookie-alapú bejelentkezést tart meg a könyvtárhoz és a kereséshez.
+Refreshing library…	Könyvtár frissítése…
+Adding to your library…	Hozzáadás a könyvtárhoz…
+Favouriting…	Kedvencekhez adás…
+Removing from your library…	Eltávolítás a könyvtárból…
+Removing favourite…	Kedvencek közül eltávolítás…
+That track is no longer in the queue	Ez a szám már nincs a várólistán
+Nothing here can be streamed	Itt semmi nem streamelhető
+Liked Songs	Kedvelt dalok
+Your Top Tracks	A legnépszerűbb számaid
+Spotify is not signed in. Open Sign In from the menu and log in again.	Nem vagy bejelentkezve a Spotify-ba. Nyisd meg a Bejelentkezés menüpontot, és jelentkezz be újra.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	A Spotify nem adott ki tokent. Ha ez ismétlődik, jelentkezz be újra a menüből.
+Could not keep the session. Stay on the signed-in page, then press Done.	A munkamenetet nem sikerült fenntartani. Maradj a bejelentkezési oldalon, majd nyomd meg a Kész gombot.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Ennek a katalógusnak a könyvtárát nem sikerült betölteni. Próbáld az Frissítés gombot, vagy jelentkezz be újra, ha a forrás ezt igényli.
+None of these tracks are available to stream	Egyik szám sem streamelhető
+Another Vinilo client is still open	Egy másik Vinilo-kliens még nyitva van
+Those tracks belong to another music source	Ezek a számok egy másik zenei forráshoz tartoznak
+Can't add Apple Music tracks to a file that's playing	Apple Music-számok nem adhatók hozzá lejátszás alatt álló fájlhoz
+Can't remove the track that's playing	A lejátszás alatt álló szám nem távolítható el
+Not signed in yet	Még nem vagy bejelentkezve
+Playback stopped responding — the player was restarted	A lejátszás nem válaszol — a lejátszó újraindult
+No cache directory	Nincs gyorsítótár-könyvtár
+That track is not on the Spotify queue	Ez a szám nincs a Spotify várólistáján
+Spotify Premium is required for native playback	A natív lejátszáshoz Spotify Premium szükséges
+That is not a Spotify track	Ez nem Spotify-szám
+The Spotify queue is empty	A Spotify várólistája üres
+Spotify asked us to wait. Try Reload in a minute.	A Spotify várakozást kért. Egy perc múlva próbáld az Újratöltés gombot.
+Spotify did not answer in time. Try again.	A Spotify nem válaszolt időben. Próbáld újra.
+Spotify's catalogue API changed. Sign in again, then Reload.	A Spotify katalógus-API-ja megváltozott. Jelentkezz be újra, majd töltsd újra.
+New _playlist	_Új lejátszási lista
+New playlist	Új lejátszási lista
+Playlist name	Lejátszási lista neve
+Create	Létrehozás
+Add to _playlist	Hozzáadás a _lejátszási listához
+Creating playlist…	Lejátszási lista létrehozása…
+Adding to playlist…	Hozzáadás a lejátszási listához…
+That item belongs to another music source.	Ez az elem egy másik zenei forráshoz tartozik.
+Lyrics	Dalszöveg
+Loading lyrics…	Dalszöveg betöltése…
+No lyrics for this song	Ehhez a dalhoz nincs dalszöveg
+{n} earlier	{n} korábbi
+{n} tracks	{n} szám
+{n} plays	{n} lejátszás
+{n} views	{n} megtekintés
+Sign In to {name}	Bejelentkezés ide: {name}
+Searching {name}	Keresés itt: {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	A könyvtáradban nincs találat erre: „{query}”. Próbálj keresni az Apple Music-ben.
+No album in your library matches “{query}”.	A könyvtáradban nincs album, amely erre illik: „{query}”.
+No artist in your library matches “{query}”.	A könyvtáradban nincs előadó, amely erre illik: „{query}”.
+No playlist in your library matches “{query}”.	A könyvtáradban nincs lejátszási lista, amely erre illik: „{query}”.
+{name} has nothing matching “{query}”.	A(z) {name} forrásban nincs semmi, ami erre illik: „{query}”.
+1 album	1 album
+{n} albums	{n} album
+Playlist	Lejátszási lista
+Vinilo {version} is available	Elérhető a Vinilo {version} verzió
+A new version of Vinilo is ready to install.	A Vinilo új verziója telepítésre kész.
+Install and restart	Telepítés és újraindítás
+Later	Később
+View release	Kiadás megtekintése
+Downloading Vinilo {version}…	A Vinilo {version} letöltése…
+Installing Vinilo {version} and restarting…	A Vinilo {version} telepítése és újraindítás…
+Vinilo is up to date ({version}).	A Vinilo naprakész ({version}).
+Could not check for updates: {why}	Nem sikerült frissítéseket keresni: {why}
+The update was not installed: {why}	A frissítés nem települt: {why}
+The last update was not installed. {reason}	Az utolsó frissítés nem települt. {reason}
+Vinilo did not close in time, so nothing was changed.	A Vinilo nem záródott be időben, ezért semmi nem változott.
+The downloaded disk image could not be opened.	A letöltött lemezkép nem nyitható meg.
+The downloaded disk image does not contain Vinilo.	A letöltött lemezkép nem tartalmazza a Vinilót.
+The new version could not be copied next to the installed one.	Az új verziót nem sikerült a telepített mellé másolni.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	A macOS nem engedte lecserélni az alkalmazást. Engedélyezd a Vinilót a Rendszerbeállítások → Adatvédelem és biztonság → App-kezelés menüpontban, vagy telepítsd a lemezképet kézzel.
+The update helper stopped unexpectedly.	A frissítősegéd váratlanul leállt.
+Sign Out	Kijelentkezés

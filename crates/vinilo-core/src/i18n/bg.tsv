@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Търсене
+Songs	Песни
+Albums	Албуми
+Artists	Изпълнители
+Playlists	Плейлисти
+Listen Now	Слушай сега
+Listening	Слушане
+No listening history yet	Все още няма история на слушане
+Play something and it will show up here.	Пусни нещо и то ще се появи тук.
+Time listened	Време на слушане
+Most played	Най-слушани
+Crossfade	Плавен преход
+Overlap catalogue tracks when skipping or advancing.	Припокриване на каталожните песни при прескачане или преминаване напред.
+Playback	Възпроизвеждане
+Karaoke	Караоке
+Voice level — turn down to remove the singer (catalogue / local)	Ниво на гласа — намалете, за да премахнете певеца (каталог / локално)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Изпращайте възпроизвежданията към Last.fm, за да следват статистиките ви онлайн. Създайте API акаунт на last.fm/api/account/create, поставете ключа и споделената тайна, след което се свържете.
+API key	API ключ
+Shared secret	Споделена тайна
+Connect	Свързване
+Connected as {}	Свързан като {}
+Disconnect	Прекъсване на връзката
+I authorized Vinilo	Упълномощих Vinilo
+Authorize Vinilo in the browser, then come back here.	Упълномощете Vinilo в браузъра, след което се върнете тук.
+Last.fm could not connect	Last.fm не можа да се свърже
+Recently Played	Наскоро слушани
+Made for You	Препоръчано за вас
+Songs for You	Песни за вас
+Recently Added	Наскоро добавени
+Charts	Класации
+Loading recommendations	Зареждане на препоръки
+Nothing to discover yet	Все още няма какво да откриете
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Пуснете нещо и Vinilo ще го покаже тук, заедно с плейлисти и песни, препоръчани от този източник.
+Library	Библиотека
+All	Всички
+Queue	Опашка
+Apple Music	Apple Music
+Main Menu	Главно меню
+Toggle Sidebar	Показване/скриване на страничната лента
+Show sidebar	Показване на страничната лента
+Hide sidebar	Скриване на страничната лента
+Reload	Презареждане
+Sort	Сортиране
+What to search for	Какво да търсите
+Play	Пусни
+Pause	Пауза
+Shuffle	Разбъркване
+Repeat	Повторение
+Repeat: off	Повторение: изкл.
+Repeat: all	Повторение: всички
+Repeat: this track	Повторение: това парче
+Previous	Предишно
+Next	Следващо
+Volume	Сила на звука
+Clear the queue	Изчистване на опашката
+Nothing queued	Няма нищо в опашката
+Remove from queue	Премахване от опашката
+Track options	Опции за парче
+Play _Next	Пусни _следващо
+Add to _Queue	Добави в _опашката
+Add to _Library	Добави в _библиотеката
+_Remove from Library	_Премахни от библиотеката
+_Favourite	_Любими
+Remove _Favourite	Премахни от _любими
+Go to _Album	Към _албума
+Go to A_rtist	Към _изпълнителя
+_Preferences	_Предпочитания
+_Keyboard Shortcuts	_Клавишни комбинации
+_About Vinilo	_Относно Vinilo
+Check for _Updates…	Провери за _актуализации…
+Check for updates	Провери за актуализации
+Once a day when Vinilo starts. Nothing is installed without asking	Веднъж на ден при стартиране на Vinilo. Нищо не се инсталира без питане
+_Sign Out	_Изход от акаунта
+_Quit	_Изход
+View	Изглед
+Window	Прозорец
+Help	Помощ
+Play or Pause	Пусни или пауза
+Volume Up	Увеличи звука
+Volume Down	Намали звука
+Close Window	Затвори прозореца
+Appearance	Външен вид
+Theme	Тема
+Follow System	Според системата
+Light	Светла
+Dark	Тъмна
+Accent Colour	Акцентен цвят
+Nodalia Teal	Nodalia Teal
+Apple Music Red	Apple Music червено
+Blue	Синьо
+Purple	Лилаво
+Green	Зелено
+Orange	Оранжево
+Colour from the cover	Цвят от обложката
+A wash of the album's main colour behind the player	Лек нюанс на основния цвят на албума зад плейъра
+Tint from music source	Оцветяване според музикалния източник
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music червено, Spotify зелено, YouTube червено, Tidal циан
+Desktop window controls	Контроли на прозореца на работния плот
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Използвайте бутоните за минимизиране, максимизиране и затваряне на работния плот вместо тези на Nodalia. Влиза в сила след рестартиране на Vinilo
+Language	Език
+Interface language. Takes effect immediately.	Език на интерфейса. Влиза в сила веднага.
+System	Системен
+Music source	Музикален източник
+Where Vinilo searches and plays.	Къде Vinilo търси и възпроизвежда.
+Where is your music?	Къде е вашата музика?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Изберете каталог. Apple Music и Spotify са готови; YouTube Music е в бета; Tidal е в алфа. Файловете на този компютър винаги се възпроизвеждат.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Вашата библиотека и каталогът. Работи добре; скритият плейър все още е пълноценен Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Още не на macOS: нужен е подпис, който Vinilo очаква. Дотогава Mac възпроизвежда само 90-секундни преглеждания.
+This computer	Този компютър
+Files you open, and folders you drop on Vinilo	Файлове, които отваряте, и папки, които пускате във Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Библиотека и търсене след вписване. Оригиналният звук изисква Spotify Premium.
+YouTube Music (Beta)	YouTube Music (бета)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Библиотека и търсене след вписване. Звукът идва от самия YouTube Music.
+Tidal (Alpha)	Tidal (алфа)
+Search after you sign in. Playback still goes through yt-dlp.	Търсене след вписване. Възпроизвеждането все още минава през yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Можете да промените това по-късно в Предпочитания. Бета източниците работят; алфа е използваема, но не е завършена. Spotify Premium се възпроизвежда през librespot; без него резервният вариант е yt-dlp.
+Could not switch source while another Vinilo window is open.	Източникът не може да бъде сменен, докато е отворен друг прозорец на Vinilo.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Впишете се, за да може Vinilo да използва сесията ви с този каталог. Отваря се прозорец, както при Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	След вписване потърсете песен и щракнете върху нея. YouTube Music предпочита InnerTube аудио; Tidal все още изисква yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp не е в PATH. YouTube Music пак се възпроизвежда от InnerTube, когато може. Tidal изисква yt-dlp и ffmpeg: brew install yt-dlp ffmpeg на macOS, пакетите на вашата дистрибуция на Linux.
+Sign In	Вписване
+Choose another source	Избор на друг източник
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Страницата за вписване се отваря в отделен прозорец, включително двуфакторно удостоверяване, ако акаунтът ви го използва. Затваря се, след като влезете.
+Done	Готово
+Open in browser	Отвори в браузъра
+Sign in in the browser window that just opened, then come back and press Done.	Впишете се в прозореца на браузъра, който се отвори, след което се върнете и натиснете Готово.
+Sign out of this catalogue?	Да излезете ли от този каталог?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo ще забрави тази сесия. Ново вписване отваря отново прозореца за вход.
+Find a Spotify track and click it to play.	Намерете песен от Spotify и щракнете, за да я пуснете.
+Find a YouTube Music track and click it to play.	Намерете песен от YouTube Music и щракнете, за да я пуснете.
+Find a Tidal track and click it to play.	Намерете песен от Tidal и щракнете, за да я пуснете.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Отворете аудио файл с Vinilo, пуснете папка върху прозореца или задайте Vinilo като подразбиращ се плейър за музика в настройките на GNOME.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Харесаните песни, албуми и плейлисти от този акаунт ще се появят тук. Ако остане празно, впишете се отново от менюто.
+Notifications	Известия
+Notify on track change	Известие при смяна на парче
+When a new song starts and Vinilo is not in focus	Когато започне нова песен и Vinilo не е във фокус
+Welcome to Vinilo	Добре дошли във Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo възпроизвежда вашата библиотека от Apple Music директно на Linux. Изисква активен абонамент за Apple Music.
+Sign In to Apple Music	Вписване в Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Страницата за вписване на Apple се отваря в отделен прозорец, включително двуфакторно удостоверяване, ако акаунтът ви го използва. Затваря се окончателно, след като влезете.
+Sign out of Apple Music?	Да излезете от Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo ще забрави тази сесия. Ново вписване отваря отново прозореца за вход на Apple.
+Cancel	Отказ
+Starting the playback engine	Стартиране на двигателя за възпроизвеждане
+Connecting to Apple Music	Свързване с Apple Music
+Playback unavailable	Възпроизвеждането не е налично
+Ready	Готово
+Nothing playing	Нищо не се възпроизвежда
+Search Apple Music	Търсене в Apple Music
+Find songs from the whole catalogue, not just your library.	Намерете песни от целия каталог, а не само от вашата библиотека.
+Search Spotify	Търсене в Spotify
+Search YouTube Music	Търсене в YouTube Music
+Search Tidal	Търсене в Tidal
+Nothing here yet	Все още няма нищо тук
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo обновява библиотеката ви след вписване. Използвайте Презареждане, за да опитате отново. Можете също да отворите файл на този компютър — Vinilo възпроизвежда и тях.
+No matches	Няма съвпадения
+Loading your library	Зареждане на вашата библиотека
+Loading your albums	Зареждане на вашите албуми
+Loading your artists	Зареждане на вашите изпълнители
+Loading your playlists	Зареждане на вашите плейлисти
+Searching Apple Music	Търсене в Apple Music
+Search your library	Търсене в библиотеката
+Search albums	Търсене на албуми
+Search artists	Търсене на изпълнители
+Search playlists	Търсене на плейлисти
+Title	Заглавие
+Artist	Изпълнител
+Album	Албум
+Year	Година
+Recently Updated	Наскоро обновени
+_Reverse Order	_Обратен ред
+Everything	Всичко
+Could not load this page	Страницата не можа да се зареди
+Pin Playlists	Закачане на плейлисти
+Pin a playlist	Закачане на плейлист
+Pin All	Закачане на всички
+Unpin All	Откачане на всички
+_Add to the Sidebar	_Добави в страничната лента
+_Remove from the Sidebar	_Премахни от страничната лента
+Unavailable	Няма налично
+Your library has no playlists yet, or it has not finished loading.	Библиотеката ви още няма плейлисти или не е приключила зареждането.
+General	Общи
+Play or pause	Пусни или пауза
+Next track	Следващо парче
+Previous track	Предишно парче
+Volume up	Увеличи звука
+Volume down	Намали звука
+Close the window	Затвори прозореца
+Toggle the sidebar	Показване/скриване на страничната лента
+Toggle the queue	Показване/скриване на опашката
+Preferences	Предпочитания
+Keyboard shortcuts	Клавишни комбинации
+Quit	Изход
+1 earlier	1 по-рано
+Hide the tracks before this one	Скрий парчетата преди това
+Show the tracks before this one	Покажи парчетата преди това
+1 track	1 парче
+album	албум
+artist	изпълнител
+playlist	плейлист
+song	песен
+songs	песни
+This album has no songs.	Този албум няма песни.
+This artist has no albums.	Този изпълнител няма албуми.
+This playlist has no songs.	Този плейлист няма песни.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Музикален плейър за Linux и macOS.\n\nApple Music се възпроизвежда през плейъра MusicKit на Apple с Widevine CDM на Google, в скрит помощен процес. Файловете на този компютър се възпроизвеждат директно. Spotify се възпроизвежда през librespot при Premium абонамент; YouTube Music (бета) предпочита InnerTube аудио; Tidal (алфа) все още използва yt-dlp. Всеки каталог запазва вписване с бисквитка за библиотеката и търсенето.
+Refreshing library…	Обновяване на библиотеката…
+Adding to your library…	Добавяне към библиотеката ви…
+Favouriting…	Добавяне в любими…
+Removing from your library…	Премахване от библиотеката ви…
+Removing favourite…	Премахване от любими…
+That track is no longer in the queue	Това парче вече не е в опашката
+Nothing here can be streamed	Нищо тук не може да се стриймва
+Liked Songs	Харесани песни
+Your Top Tracks	Вашите топ парчета
+Spotify is not signed in. Open Sign In from the menu and log in again.	Не сте вписани в Spotify. Отворете Вписване от менюто и влезте отново.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify не издаде токен. Вписнете се отново от менюто, ако това продължава.
+Could not keep the session. Stay on the signed-in page, then press Done.	Сесията не можа да се запази. Останете на страницата за вписан потребител и натиснете Готово.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Библиотеката на този каталог не можа да се зареди. Опитайте Опресняване или се впишете отново, ако този източник го изисква.
+None of these tracks are available to stream	Нито едно от тези парчета не е налично за стрийминг
+Another Vinilo client is still open	Друг клиент на Vinilo все още е отворен
+Those tracks belong to another music source	Тези парчета принадлежат към друг музикален източник
+Can't add Apple Music tracks to a file that's playing	Не може да се добавят парчета от Apple Music към файл, който се възпроизвежда
+Can't remove the track that's playing	Не може да се премахне парчето, което се възпроизвежда
+Not signed in yet	Все още не сте вписани
+Playback stopped responding — the player was restarted	Възпроизвеждането спря да отговаря — плейърът беше рестартиран
+No cache directory	Няма директория за кеша
+That track is not on the Spotify queue	Това парче не е в опашката на Spotify
+Spotify Premium is required for native playback	За възпроизвеждане през приложението е нужен Spotify Premium
+That is not a Spotify track	Това не е парче от Spotify
+The Spotify queue is empty	Опашката на Spotify е празна
+Spotify asked us to wait. Try Reload in a minute.	Spotify поиска да изчакаме. Опитайте Презареждане след минута.
+Spotify did not answer in time. Try again.	Spotify не отговори навреме. Опитайте отново.
+Spotify's catalogue API changed. Sign in again, then Reload.	API на каталога на Spotify се промени. Вписнете се отново и после Презаредете.
+New _playlist	_Нов плейлист
+New playlist	Нов плейлист
+Playlist name	Име на плейлиста
+Create	Създай
+Add to _playlist	Добави в _плейлист
+Creating playlist…	Създаване на плейлист…
+Adding to playlist…	Добавяне към плейлиста…
+That item belongs to another music source.	Този елемент принадлежи към друг музикален източник.
+Lyrics	Текст на песента
+Loading lyrics…	Зареждане на текста…
+No lyrics for this song	Няма текст за тази песен
+{n} earlier	{n} по-рано
+{n} tracks	{n} парчета
+{n} plays	{n} възпроизвеждания
+{n} views	{n} гледания
+Sign In to {name}	Вписване в {name}
+Searching {name}	Търсене в {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Нищо във вашата библиотека не съвпада с „{query}“. Опитайте търсене в Apple Music.
+No album in your library matches “{query}”.	Нито един албум във вашата библиотека не съвпада с „{query}“.
+No artist in your library matches “{query}”.	Нито един изпълнител във вашата библиотека не съвпада с „{query}“.
+No playlist in your library matches “{query}”.	Нито един плейлист във вашата библиотека не съвпада с „{query}“.
+{name} has nothing matching “{query}”.	В {name} няма нищо, което да съвпада с „{query}“.
+1 album	1 албум
+{n} albums	{n} албума
+Playlist	Плейлист
+Vinilo {version} is available	Vinilo {version} е наличен
+A new version of Vinilo is ready to install.	Нова версия на Vinilo е готова за инсталиране.
+Install and restart	Инсталиране и рестартиране
+Later	По-късно
+View release	Преглед на версията
+Downloading Vinilo {version}…	Изтегляне на Vinilo {version}…
+Installing Vinilo {version} and restarting…	Инсталиране на Vinilo {version} и рестартиране…
+Vinilo is up to date ({version}).	Vinilo е актуален ({version}).
+Could not check for updates: {why}	Не можа да се провери за актуализации: {why}
+The update was not installed: {why}	Актуализацията не беше инсталирана: {why}
+The last update was not installed. {reason}	Последната актуализация не беше инсталирана. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo не затвори навреме, затова нищо не беше променено.
+The downloaded disk image could not be opened.	Изтегленият диск образ не можа да се отвори.
+The downloaded disk image does not contain Vinilo.	Изтегленият диск образ не съдържа Vinilo.
+The new version could not be copied next to the installed one.	Новата версия не можа да се копира до инсталираната.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS не позволи замяна на приложението. Разрешете Vinilo в Системни настройки → Поверителност и сигурност → Управление на приложения или инсталирайте диск образа ръчно.
+The update helper stopped unexpectedly.	Помощникът за актуализация спря неочаквано.
+Sign Out	Изход

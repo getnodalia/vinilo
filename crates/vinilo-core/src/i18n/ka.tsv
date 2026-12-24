@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	ძიება
+Songs	სიმღერები
+Albums	ალბომები
+Artists	შემსრულებლები
+Playlists	დასაკრავი სიები
+Listen Now	მოუსმინე ახლა
+Listening	მოსმენა
+No listening history yet	მოსმენის ისტორია ჯერ არ არის
+Play something and it will show up here.	დაუკარი რამე და აქ გამოჩნდება.
+Time listened	მოსმენის დრო
+Most played	ყველაზე ხშირად დაკრული
+Crossfade	კროსფეიდი
+Overlap catalogue tracks when skipping or advancing.	კატალოგის სიმღერების გადაფარვა გადახტომისას ან წინ გადახვევისას.
+Playback	დაკვრა
+Karaoke	კარაოკე
+Voice level — turn down to remove the singer (catalogue / local)	ხმის დონე — დაწიე მომღერლის მოსაშორებლად (კატალოგი / ლოკალური)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	გაგზავნე დაკვრები Last.fm-ზე, რომ შენი მოსმენის სტატისტიკა ონლაინ გაყვეს. შექმენი API ანგარიში მისამართზე last.fm/api/account/create, ჩასვი გასაღები და საერთო საიდუმლო, შემდეგ დაუკავშირდი.
+API key	API გასაღები
+Shared secret	საერთო საიდუმლო
+Connect	დაკავშირება
+Connected as {}	დაკავშირებულია როგორც {}
+Disconnect	გათიშვა
+I authorized Vinilo	Vinilo-ს ავტორიზაცია მოვახდინე
+Authorize Vinilo in the browser, then come back here.	ავტორიზაცია გაუკეთე Vinilo-ს ბრაუზერში, შემდეგ დაბრუნდი აქ.
+Last.fm could not connect	Last.fm-თან დაკავშირება ვერ მოხერხდა
+Recently Played	ახლახან დაკრული
+Made for You	შენთვის
+Songs for You	სიმღერები შენთვის
+Recently Added	ახლახან დამატებული
+Charts	ჩარტები
+Loading recommendations	რეკომენდაციების ჩატვირთვა
+Nothing to discover yet	ჯერ აღმოსაჩენი არაფერია
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	დაუკარი რამე და Vinilo აქ გამოაჩენს მას, ამ წყაროს მიერ რეკომენდებულ დასაკრავ სიებსა და სიმღერებთან ერთად.
+Library	ბიბლიოთეკა
+All	ყველა
+Queue	რიგი
+Apple Music	Apple Music
+Main Menu	მთავარი მენიუ
+Toggle Sidebar	გვერდითა პანელის გადართვა
+Show sidebar	გვერდითა პანელის ჩვენება
+Hide sidebar	გვერდითა პანელის დამალვა
+Reload	თავიდან ჩატვირთვა
+Sort	დალაგება
+What to search for	რის მოძებნა
+Play	დაკვრა
+Pause	პაუზა
+Shuffle	შემთხვევითი რიგი
+Repeat	გამეორება
+Repeat: off	გამეორება: გამორთული
+Repeat: all	გამეორება: ყველა
+Repeat: this track	გამეორება: ეს სიმღერა
+Previous	წინა
+Next	შემდეგი
+Volume	ხმა
+Clear the queue	რიგის გასუფთავება
+Nothing queued	რიგში არაფერია
+Remove from queue	რიგიდან ამოღება
+Track options	სიმღერის პარამეტრები
+Play _Next	შემდეგად _დაკვრა
+Add to _Queue	_რიგში დამატება
+Add to _Library	_ბიბლიოთეკაში დამატება
+_Remove from Library	ბიბლიოთეკიდან _ამოღება
+_Favourite	_რჩეული
+Remove _Favourite	რჩეულებიდან _ამოღება
+Go to _Album	_ალბომზე გადასვლა
+Go to A_rtist	_შემსრულებელზე გადასვლა
+_Preferences	_პარამეტრები
+_Keyboard Shortcuts	კლავიატურის _მალსახმობები
+_About Vinilo	Vinilo-ს _შესახებ
+Check for _Updates…	_განახლებების შემოწმება…
+Check for updates	განახლებების შემოწმება
+Once a day when Vinilo starts. Nothing is installed without asking	დღეში ერთხელ, Vinilo-ს გაშვებისას. მომხმარებლის კითხვის გარეშე არაფერი დაინსტალირდება
+_Sign Out	_გასვლა
+_Quit	_დახურვა
+View	ხედი
+Window	ფანჯარა
+Help	დახმარება
+Play or Pause	დაკვრა ან პაუზა
+Volume Up	ხმის გაზრდა
+Volume Down	ხმის დაწევა
+Close Window	ფანჯრის დახურვა
+Appearance	გარეგნობა
+Theme	თემა
+Follow System	სისტემის მიყოლა
+Light	ნათელი
+Dark	მუქი
+Accent Colour	აქცენტის ფერი
+Nodalia Teal	Nodalia ცისფერი
+Apple Music Red	Apple Music წითელი
+Blue	ლურჯი
+Purple	იისფერი
+Green	მწვანე
+Orange	ნარინჯისფერი
+Colour from the cover	ფერი ყდიდან
+A wash of the album's main colour behind the player	ალბომის მთავარი ფერის ნაზი ელფერი დამკვრელის უკან
+Tint from music source	ფერი მუსიკის წყაროდან
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music წითელი, Spotify მწვანე, YouTube წითელი, Tidal ციანი
+Desktop window controls	სამუშაო მაგიდის ფანჯრის მართვა
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	გამოიყენე შენი სამუშაო მაგიდის მინიმიზაციის, მაქსიმიზაციისა და დახურვის ღილაკები Nodalia-ს ნაცვლად. ძალაში შედის Vinilo-ს გადატვირთვის შემდეგ
+Language	ენა
+Interface language. Takes effect immediately.	ინტერფეისის ენა. მოქმედებს დაუყოვნებლივ.
+System	სისტემური
+Music source	მუსიკის წყარო
+Where Vinilo searches and plays.	სად ეძებს და უკრავს Vinilo.
+Where is your music?	სად არის შენი მუსიკა?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	აირჩიე კატალოგი. Apple Music და Spotify მზადაა; YouTube Music ბეტაშია; Tidal ალფაშია. ამ კომპიუტერის ფაილები ყოველთვის იკვრება.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	შენი ბიბლიოთეკა და კატალოგი. კარგად მუშაობს; დამალული დამკვრელი მაინც სრული Chromium-ია.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	macOS-ზე ჯერ არ არის: საჭიროა ხელმოწერა, რომელსაც Vinilo ელოდება. მანამდე Mac მხოლოდ 90-წამიან გადახედვებს უკრავს.
+This computer	ეს კომპიუტერი
+Files you open, and folders you drop on Vinilo	შენს მიერ გახსნილი ფაილები და Vinilo-ზე გადმოგდებული საქაღალდეები
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	ბიბლიოთეკა და ძიება შესვლის შემდეგ. ორიგინალური ხმისთვის საჭიროა Spotify Premium.
+YouTube Music (Beta)	YouTube Music (ბეტა)
+Library and search after sign-in. Audio comes from YouTube Music itself.	ბიბლიოთეკა და ძიება შესვლის შემდეგ. ხმა თავად YouTube Music-იდან მოდის.
+Tidal (Alpha)	Tidal (ალფა)
+Search after you sign in. Playback still goes through yt-dlp.	ძიება შესვლის შემდეგ. დაკვრა მაინც yt-dlp-ის გავლით მიდის.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	ამის შეცვლა მოგვიანებით შეგიძლია პარამეტრებში. ბეტა წყაროები მუშაობს; ალფა გამოსადეგია, მაგრამ დაუმთავრებელი. Spotify Premium librespot-ით უკრავს; მის გარეშე სარეზერვოა yt-dlp.
+Could not switch source while another Vinilo window is open.	წყაროს შეცვლა შეუძლებელია, სანამ Vinilo-ს სხვა ფანჯარა ღიაა.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	შედი, რომ Vinilo-მ შეძლოს შენი სესიის გამოყენება ამ კატალოგთან. გაიხსნება ფანჯარა, ისევე როგორც Apple Music-ში.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	შესვლის შემდეგ მოძებნე სიმღერა და დააწკაპუნე მასზე. YouTube Music უპირატესობას ანიჭებს InnerTube ხმას; Tidal მაინც საჭიროებს yt-dlp-ს.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp PATH-ზე არ არის. YouTube Music მაინც უკრავს InnerTube-იდან, როცა შეუძლია. Tidal-ს სჭირდება yt-dlp და ffmpeg: macOS-ზე brew install yt-dlp ffmpeg, Linux-ზე შენი დისტრიბუციის პაკეტები.
+Sign In	შესვლა
+Choose another source	სხვა წყაროს არჩევა
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	შესვლის გვერდი ცალკე ფანჯარაში გაიხსნება, ორფაქტორიანი ავთენტიფიკაციის ჩათვლით, თუ შენი ანგარიში მას იყენებს. შესვლის შემდეგ დაიხურება.
+Done	მზადაა
+Open in browser	ბრაუზერში გახსნა
+Sign in in the browser window that just opened, then come back and press Done.	შედი ახლად გახსნილ ბრაუზერის ფანჯარაში, შემდეგ დაბრუნდი და დააჭირე მზადაა.
+Sign out of this catalogue?	გახვიდე ამ კატალოგიდან?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo ამ სესიას დაივიწყებს. ხელახალი შესვლა ისევ გახსნის შესვლის ფანჯარას.
+Find a Spotify track and click it to play.	იპოვე Spotify-ის სიმღერა და დააწკაპუნე მის დასაკრავად.
+Find a YouTube Music track and click it to play.	იპოვე YouTube Music-ის სიმღერა და დააწკაპუნე მის დასაკრავად.
+Find a Tidal track and click it to play.	იპოვე Tidal-ის სიმღერა და დააწკაპუნე მის დასაკრავად.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	გახსენი აუდიო ფაილი Vinilo-თი, გადმოაგდე საქაღალდე ფანჯარაზე ან დააყენე Vinilo ნაგულისხმევ მუსიკის დამკვრელად GNOME-ის პარამეტრებში.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	ამ ანგარიშის მოწონებული სიმღერები, ალბომები და დასაკრავი სიები აქ გამოჩნდება. თუ ცარიელი დარჩება, ხელახლა შედი მენიუდან.
+Notifications	შეტყობინებები
+Notify on track change	შეატყობინე სიმღერის შეცვლისას
+When a new song starts and Vinilo is not in focus	როცა ახალი სიმღერა იწყება და Vinilo ფოკუსში არ არის
+Welcome to Vinilo	მოგესალმებით Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo ნატიურად უკრავს შენს Apple Music ბიბლიოთეკას Linux-ზე. საჭიროა აქტიური Apple Music გამოწერა.
+Sign In to Apple Music	Apple Music-ში შესვლა
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Apple-ის საკუთარი შესვლის გვერდი ცალკე ფანჯარაში გაიხსნება, ორფაქტორიანი ავთენტიფიკაციის ჩათვლით, თუ შენი ანგარიში მას იყენებს. შესვლის შემდეგ საბოლოოდ დაიხურება.
+Sign out of Apple Music?	გახვიდე Apple Music-იდან?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo ამ სესიას დაივიწყებს. ხელახალი შესვლა ისევ გახსნის Apple-ის შესვლის ფანჯარას.
+Cancel	გაუქმება
+Starting the playback engine	დაკვრის ძრავის გაშვება
+Connecting to Apple Music	Apple Music-თან დაკავშირება
+Playback unavailable	დაკვრა მიუწვდომელია
+Ready	მზადაა
+Nothing playing	არაფერი იკვრება
+Search Apple Music	Apple Music-ში ძიება
+Find songs from the whole catalogue, not just your library.	იპოვე სიმღერები მთელი კატალოგიდან და არა მხოლოდ შენი ბიბლიოთეკიდან.
+Search Spotify	Spotify-ში ძიება
+Search YouTube Music	YouTube Music-ში ძიება
+Search Tidal	Tidal-ში ძიება
+Nothing here yet	აქ ჯერ არაფერია
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo შესვლის შემდეგ განაახლებს შენს ბიბლიოთეკას. ხელახლა საცდელად გამოიყენე თავიდან ჩატვირთვა. ასევე შეგიძლია გახსნა ფაილი ამ კომპიუტერზე — Vinilo მათაც უკრავს.
+No matches	დამთხვევა არ არის
+Loading your library	შენი ბიბლიოთეკის ჩატვირთვა
+Loading your albums	შენი ალბომების ჩატვირთვა
+Loading your artists	შენი შემსრულებლების ჩატვირთვა
+Loading your playlists	შენი დასაკრავი სიების ჩატვირთვა
+Searching Apple Music	Apple Music-ში ძიება
+Search your library	ძებნა შენს ბიბლიოთეკაში
+Search albums	ალბომების ძიება
+Search artists	შემსრულებლების ძიება
+Search playlists	დასაკრავი სიების ძიება
+Title	სათაური
+Artist	შემსრულებელი
+Album	ალბომი
+Year	წელი
+Recently Updated	ბოლოს განახლებული
+_Reverse Order	_საპირისპირო რიგი
+Everything	ყველა
+Could not load this page	ამ გვერდის ჩატვირთვა ვერ მოხერხდა
+Pin Playlists	დასაკრავი სიების დამაგრება
+Pin a playlist	დასაკრავი სიის დამაგრება
+Pin All	ყველას დამაგრება
+Unpin All	ყველას მოხსნა
+_Add to the Sidebar	_გვერდით პანელში დამატება
+_Remove from the Sidebar	_გვერდითი პანელიდან ამოღება
+Unavailable	მიუწვდომელი
+Your library has no playlists yet, or it has not finished loading.	შენს ბიბლიოთეკას ჯერ არ აქვს დასაკრავი სიები, ან ჩატვირთვა არ დასრულებულა.
+General	ზოგადი
+Play or pause	დაკვრა ან პაუზა
+Next track	შემდეგი ჩანაწერი
+Previous track	წინა ჩანაწერი
+Volume up	ხმის გაზრდა
+Volume down	ხმის დაწევა
+Close the window	ფანჯრის დახურვა
+Toggle the sidebar	გვერდითი პანელის გადართვა
+Toggle the queue	რიგის გადართვა
+Preferences	პარამეტრები
+Keyboard shortcuts	კლავიატურის მალსახმობები
+Quit	დახურვა
+1 earlier	1 უფრო ადრე
+Hide the tracks before this one	ამაზე ადრინდელი სიმღერების დამალვა
+Show the tracks before this one	ამაზე ადრინდელი სიმღერების ჩვენება
+1 track	1 სიმღერა
+album	ალბომი
+artist	შემსრულებელი
+playlist	დასაკრავი სია
+song	სიმღერა
+songs	სიმღერა
+This album has no songs.	ამ ალბომში სიმღერები არ არის.
+This artist has no albums.	ამ შემსრულებელს ალბომები არ აქვს.
+This playlist has no songs.	ამ დასაკრავ სიაში სიმღერები არ არის.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	ნატიური მუსიკალური დამკვრელი Linux-ისა და macOS-ისთვის.\n\nApple Music იკვრება Apple-ის MusicKit დამკვრელით Google-ის Widevine CDM-ით, დამალულ დამხმარე პროცესში. ამ კომპიუტერის ფაილები ნატიურად იკვრება. Spotify იკვრება librespot-ით Premium-ით; YouTube Music (ბეტა) უპირატესობას ანიჭებს InnerTube ხმას; Tidal (ალფა) მაინც yt-dlp-ს იყენებს. თითოეული კატალოგი ინახავს cookie-ზე დაფუძნებულ შესვლას ბიბლიოთეკისა და ძიებისთვის.
+Refreshing library…	ბიბლიოთეკის განახლება…
+Adding to your library…	შენს ბიბლიოთეკაში დამატება…
+Favouriting…	რჩეულებში დამატება…
+Removing from your library…	შენი ბიბლიოთეკიდან ამოღება…
+Removing favourite…	რჩეულებიდან ამოღება…
+That track is no longer in the queue	ეს სიმღერა აღარ არის რიგში
+Nothing here can be streamed	აქ არაფერი შეიძლება სტრიმინგი
+Liked Songs	მოწონებული სიმღერები
+Your Top Tracks	შენი ტოპ სიმღერები
+Spotify is not signed in. Open Sign In from the menu and log in again.	Spotify-ში არ ხარ შესული. მენიუდან გახსენი შესვლა და ხელახლა შედი.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify ტოკენს არ გასცემს. თუ ეს მეორდება, ხელახლა შედი მენიუდან.
+Could not keep the session. Stay on the signed-in page, then press Done.	სესიის შენარჩუნება ვერ მოხერხდა. დარჩი შესვლის გვერდზე და დააჭირე მზადაა.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	ამ კატალოგის ბიბლიოთეკის ჩატვირთვა ვერ მოხერხდა. სცადე განახლება, ან ხელახლა შედი, თუ წყარო ამას მოითხოვს.
+None of these tracks are available to stream	ამ სიმღერებიდან არცერთი არ არის სტრიმინგისთვის ხელმისაწვდომი
+Another Vinilo client is still open	Vinilo-ს სხვა კლიენტი ჯერ კიდევ ღიაა
+Those tracks belong to another music source	ეს სიმღერები სხვა მუსიკის წყაროს ეკუთვნის
+Can't add Apple Music tracks to a file that's playing	Apple Music-ის სიმღერების დამატება მოსმენადი ფაილისთვის შეუძლებელია
+Can't remove the track that's playing	მოსმენადი სიმღერის ამოღება შეუძლებელია
+Not signed in yet	ჯერ არ ხარ შესული
+Playback stopped responding — the player was restarted	დაკვრამ რეაგირება შეწყვიტა — დამკვრელი გადაიტვირთა
+No cache directory	ქეშის დირექტორია არ არსებობს
+That track is not on the Spotify queue	ეს სიმღერა Spotify-ის რიგში არ არის
+Spotify Premium is required for native playback	ნატიური დაკვრისთვის საჭიროა Spotify Premium
+That is not a Spotify track	ეს Spotify-ის სიმღერა არ არის
+The Spotify queue is empty	Spotify-ის რიგი ცარიელია
+Spotify asked us to wait. Try Reload in a minute.	Spotify-მ მოგვთხოვა ლოდინი. სცადე თავიდან ჩატვირთვა ერთი წუთის შემდეგ.
+Spotify did not answer in time. Try again.	Spotify დროულად არ უპასუხა. სცადე ხელახლა.
+Spotify's catalogue API changed. Sign in again, then Reload.	Spotify-ის კატალოგის API შეიცვალა. შედი ხელახლა და შემდეგ თავიდან ჩატვირთე.
+New _playlist	_ახალი დასაკრავი სია
+New playlist	ახალი დასაკრავი სია
+Playlist name	დასაკრავი სიის სახელი
+Create	შექმნა
+Add to _playlist	_დასაკრავ სიაში დამატება
+Creating playlist…	დასაკრავი სიის შექმნა…
+Adding to playlist…	დასაკრავ სიაში დამატება…
+That item belongs to another music source.	ეს ელემენტი სხვა მუსიკის წყაროს ეკუთვნის.
+Lyrics	ტექსტი
+Loading lyrics…	ტექსტის ჩატვირთვა…
+No lyrics for this song	ამ სიმღერის ტექსტი არ არის
+{n} earlier	{n} უფრო ადრე
+{n} tracks	{n} სიმღერა
+{n} plays	{n} დაკვრა
+{n} views	{n} ნახვა
+Sign In to {name}	შესვლა {name}-ში
+Searching {name}	{name}-ში ძიება
+Nothing in your library matches “{query}”. Try searching Apple Music.	შენს ბიბლიოთეკაში „{query}“-ს შესაბამისი არაფერია. სცადე ძიება Apple Music-ში.
+No album in your library matches “{query}”.	შენს ბიბლიოთეკაში „{query}“-ს შესაბამისი ალბომი არ არის.
+No artist in your library matches “{query}”.	შენს ბიბლიოთეკაში „{query}“-ს შესაბამისი შემსრულებელი არ არის.
+No playlist in your library matches “{query}”.	შენს ბიბლიოთეკაში „{query}“-ს შესაბამისი დასაკრავი სია არ არის.
+{name} has nothing matching “{query}”.	{name}-ში „{query}“-ს შესაბამისი არაფერია.
+1 album	1 ალბომი
+{n} albums	{n} ალბომი
+Playlist	დასაკრავი სია
+Vinilo {version} is available	ხელმისაწვდომია Vinilo {version}
+A new version of Vinilo is ready to install.	Vinilo-ს ახალი ვერსია დასაინსტალირებლად მზადაა.
+Install and restart	დაინსტალირება და გადატვირთვა
+Later	მოგვიანებით
+View release	გამოშვების ნახვა
+Downloading Vinilo {version}…	Vinilo {version}-ის ჩამოტვირთვა…
+Installing Vinilo {version} and restarting…	Vinilo {version}-ის ინსტალაცია და გადატვირთვა…
+Vinilo is up to date ({version}).	Vinilo განახლებულია ({version}).
+Could not check for updates: {why}	განახლებების შემოწმება ვერ მოხერხდა: {why}
+The update was not installed: {why}	განახლება არ დაინსტალირდა: {why}
+The last update was not installed. {reason}	ბოლო განახლება არ დაინსტალირდა. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo დროულად არ დაიხურა, ამიტომ არაფერი შეცვლილა.
+The downloaded disk image could not be opened.	ჩამოტვირთული დისკის სურათის გახსნა ვერ მოხერხდა.
+The downloaded disk image does not contain Vinilo.	ჩამოტვირთული დისკის სურათი Vinilo-ს არ შეიცავს.
+The new version could not be copied next to the installed one.	ახალი ვერსიის დაინსტალირებულის გვერდით კოპირება ვერ მოხერხდა.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS-მა აპლიკაციის ჩანაცვლება არ დაუშვა. დართე Vinilo-ს ნება სისტემის პარამეტრებში → კონფიდენციალურობა და უსაფრთხოება → აპლიკაციების მართვა, ან დააინსტალირე დისკის სურათი ხელით.
+The update helper stopped unexpectedly.	განახლების დამხმარე მოულოდნელად გაჩერდა.
+Sign Out	გასვლა

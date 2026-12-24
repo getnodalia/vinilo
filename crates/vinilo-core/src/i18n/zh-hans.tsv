@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	搜索
+Songs	歌曲
+Albums	专辑
+Artists	艺人
+Playlists	播放列表
+Listen Now	立即收听
+Listening	正在收听
+No listening history yet	还没有收听记录
+Play something and it will show up here.	播放点什么，它就会出现在这里。
+Time listened	收听时长
+Most played	播放最多
+Crossfade	交叉淡化
+Overlap catalogue tracks when skipping or advancing.	跳过或切换到下一首时，重叠播放曲库中的曲目。
+Playback	播放
+Karaoke	卡拉 OK
+Voice level — turn down to remove the singer (catalogue / local)	人声音量 — 调低以消除歌手声音（曲库 / 本地）
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	将播放记录同步到 Last.fm，让你的收听统计在网上也能延续。请在 last.fm/api/account/create 创建 API 账户，粘贴密钥和共享密钥，然后连接。
+API key	API 密钥
+Shared secret	共享密钥
+Connect	连接
+Connected as {}	已连接为 {}
+Disconnect	断开连接
+I authorized Vinilo	我已授权 Vinilo
+Authorize Vinilo in the browser, then come back here.	请在浏览器中授权 Vinilo，然后回到这里。
+Last.fm could not connect	无法连接 Last.fm
+Recently Played	最近播放
+Made for You	为你推荐
+Songs for You	为你推荐的歌曲
+Recently Added	最近添加
+Charts	排行榜
+Loading recommendations	正在加载推荐内容
+Nothing to discover yet	暂时没有可发现的内容
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	播放点什么，Vinilo 会在这里显示它，以及此音乐来源推荐的播放列表和歌曲。
+Library	资料库
+All	全部
+Queue	队列
+Apple Music	Apple Music
+Main Menu	主菜单
+Toggle Sidebar	切换侧边栏
+Show sidebar	显示侧边栏
+Hide sidebar	隐藏侧边栏
+Reload	刷新
+Sort	排序
+What to search for	搜索内容
+Play	播放
+Pause	暂停
+Shuffle	随机播放
+Repeat	重复
+Repeat: off	重复：关
+Repeat: all	重复：全部
+Repeat: this track	重复：当前曲目
+Previous	上一首
+Next	下一首
+Volume	音量
+Clear the queue	清空队列
+Nothing queued	队列为空
+Remove from queue	从队列中移除
+Track options	曲目选项
+Play _Next	下一首播放(_N)
+Add to _Queue	添加到队列(_Q)
+Add to _Library	添加到资料库(_L)
+_Remove from Library	从资料库移除(_R)
+_Favourite	收藏(_F)
+Remove _Favourite	取消收藏(_F)
+Go to _Album	转到专辑(_A)
+Go to A_rtist	转到艺人(_R)
+_Preferences	偏好设置(_P)
+_Keyboard Shortcuts	键盘快捷键(_K)
+_About Vinilo	关于 Vinilo(_A)
+Check for _Updates…	检查更新(_U)…
+Check for updates	检查更新
+Once a day when Vinilo starts. Nothing is installed without asking	每天一次，在 Vinilo 启动时检查。未经询问不会安装任何内容
+_Sign Out	退出登录(_S)
+_Quit	退出(_Q)
+View	显示
+Window	窗口
+Help	帮助
+Play or Pause	播放或暂停
+Volume Up	增大音量
+Volume Down	减小音量
+Close Window	关闭窗口
+Appearance	外观
+Theme	主题
+Follow System	跟随系统
+Light	浅色
+Dark	深色
+Accent Colour	强调色
+Nodalia Teal	Nodalia 青色
+Apple Music Red	Apple Music 红色
+Blue	蓝色
+Purple	紫色
+Green	绿色
+Orange	橙色
+Colour from the cover	取自封面的颜色
+A wash of the album's main colour behind the player	在播放器后方铺上专辑主色的淡淡色调
+Tint from music source	取自音乐来源的颜色
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music 红、Spotify 绿、YouTube 红、Tidal 青色
+Desktop window controls	桌面窗口控件
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	使用桌面的最小化、最大化和关闭按钮，而不是 Nodalia 的按钮。重启 Vinilo 后生效
+Language	语言
+Interface language. Takes effect immediately.	界面语言。立即生效。
+System	系统
+Music source	音乐来源
+Where Vinilo searches and plays.	Vinilo 搜索和播放内容的来源。
+Where is your music?	你的音乐在哪里？
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	请选择一个曲库。Apple Music 和 Spotify 已就绪；YouTube Music 为测试版；Tidal 为 Alpha 版。本机上的文件始终可以播放。
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	你的资料库和曲库。运行良好；隐藏的播放器仍然是完整的 Chromium。
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	macOS 上尚不可用：需要 Vinilo 正在等待的签名。在此之前，Mac 只能播放 90 秒的预览。
+This computer	本机
+Files you open, and folders you drop on Vinilo	你打开的文件，以及拖放到 Vinilo 上的文件夹
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	登录后可使用资料库和搜索。原生音频需要 Spotify Premium。
+YouTube Music (Beta)	YouTube Music（测试版）
+Library and search after sign-in. Audio comes from YouTube Music itself.	登录后可使用资料库和搜索。音频直接来自 YouTube Music。
+Tidal (Alpha)	Tidal（Alpha 版）
+Search after you sign in. Playback still goes through yt-dlp.	登录后可搜索。播放仍通过 yt-dlp 进行。
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	你之后可以在偏好设置中更改。测试版来源可以使用；Alpha 版可用但尚未完成。Spotify Premium 通过 librespot 播放；没有 Premium 时，备用方案为 yt-dlp。
+Could not switch source while another Vinilo window is open.	打开其他 Vinilo 窗口时无法切换音乐来源。
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	请登录，以便 Vinilo 使用你在此曲库中的会话。将打开一个窗口，与 Apple Music 的方式相同。
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	登录后，搜索一首歌曲并点击它。YouTube Music 优先使用 InnerTube 音频；Tidal 仍需要 yt-dlp。
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	PATH 中找不到 yt-dlp。YouTube Music 在可行时仍可通过 InnerTube 播放。Tidal 需要 yt-dlp 和 ffmpeg：macOS 上请运行 brew install yt-dlp ffmpeg，Linux 上请使用发行版的软件包。
+Sign In	登录
+Choose another source	选择其他来源
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	登录页面会在单独的窗口中打开，如果你的账户启用了两步验证，也会在此窗口中完成。登录完成后窗口会自动关闭。
+Done	完成
+Open in browser	在浏览器中打开
+Sign in in the browser window that just opened, then come back and press Done.	请在刚打开的浏览器窗口中登录，然后返回并点按“完成”。
+Sign out of this catalogue?	要退出此曲库吗？
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo 将忘记此会话。重新登录时会再次打开登录窗口。
+Find a Spotify track and click it to play.	搜索一首 Spotify 歌曲，点击即可播放。
+Find a YouTube Music track and click it to play.	搜索一首 YouTube Music 歌曲，点击即可播放。
+Find a Tidal track and click it to play.	搜索一首 Tidal 歌曲，点击即可播放。
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	用 Vinilo 打开音频文件，将文件夹拖到窗口上，或在 GNOME 设置中将 Vinilo 设为默认音乐播放器。
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	此账户中喜欢的歌曲、专辑和播放列表会显示在这里。如果一直为空，请从菜单重新登录。
+Notifications	通知
+Notify on track change	切换曲目时通知
+When a new song starts and Vinilo is not in focus	新歌曲开始播放且 Vinilo 不在焦点时
+Welcome to Vinilo	欢迎使用 Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo 在 Linux 上原生播放你的 Apple Music 资料库。需要有效的 Apple Music 订阅。
+Sign In to Apple Music	登录 Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Apple 的登录页面会在单独的窗口中打开，如果你的账户启用了两步验证，也会在此窗口中完成。登录完成后窗口会永久关闭。
+Sign out of Apple Music?	要退出 Apple Music 吗？
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo 将忘记此会话。重新登录时会再次打开 Apple 的登录窗口。
+Cancel	取消
+Starting the playback engine	正在启动播放引擎
+Connecting to Apple Music	正在连接 Apple Music
+Playback unavailable	无法播放
+Ready	就绪
+Nothing playing	没有正在播放的内容
+Search Apple Music	搜索 Apple Music
+Find songs from the whole catalogue, not just your library.	在整个曲库中查找歌曲，而不只是你的资料库。
+Search Spotify	搜索 Spotify
+Search YouTube Music	搜索 YouTube Music
+Search Tidal	搜索 Tidal
+Nothing here yet	这里还没有内容
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	登录后，Vinilo 会刷新你的资料库。使用“刷新”可重试。你也可以打开本机上的文件，Vinilo 同样可以播放这些文件。
+No matches	没有匹配项
+Loading your library	正在加载你的资料库
+Loading your albums	正在加载你的专辑
+Loading your artists	正在加载你的艺人
+Loading your playlists	正在加载你的播放列表
+Searching Apple Music	正在搜索 Apple Music
+Search your library	搜索你的资料库
+Search albums	搜索专辑
+Search artists	搜索艺人
+Search playlists	搜索播放列表
+Title	标题
+Artist	艺人
+Album	专辑
+Year	年份
+Recently Updated	最近更新
+_Reverse Order	倒序(_R)
+Everything	全部
+Could not load this page	无法加载此页面
+Pin Playlists	固定播放列表
+Pin a playlist	固定一个播放列表
+Pin All	全部固定
+Unpin All	全部取消固定
+_Add to the Sidebar	添加到侧边栏(_A)
+_Remove from the Sidebar	从侧边栏移除(_R)
+Unavailable	不可用
+Your library has no playlists yet, or it has not finished loading.	你的资料库中还没有播放列表，或者尚未加载完成。
+General	通用
+Play or pause	播放或暂停
+Next track	下一曲目
+Previous track	上一曲目
+Volume up	增大音量
+Volume down	减小音量
+Close the window	关闭窗口
+Toggle the sidebar	切换侧边栏
+Toggle the queue	切换队列
+Preferences	偏好设置
+Keyboard shortcuts	键盘快捷键
+Quit	退出
+1 earlier	前面 1 首
+Hide the tracks before this one	隐藏此曲目之前的曲目
+Show the tracks before this one	显示此曲目之前的曲目
+1 track	1 首曲目
+album	专辑
+artist	艺人
+playlist	播放列表
+song	歌曲
+songs	首歌曲
+This album has no songs.	这张专辑没有歌曲。
+This artist has no albums.	这位艺人没有专辑。
+This playlist has no songs.	这个播放列表没有歌曲。
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	适用于 Linux 和 macOS 的原生音乐播放器。\n\nApple Music 通过 Apple 的 MusicKit 播放器播放，使用 Google 的 Widevine CDM，运行在隐藏的辅助进程中。本机上的文件原生播放。拥有 Premium 时，Spotify 通过 librespot 播放；YouTube Music（测试版）优先使用 InnerTube 音频；Tidal（Alpha 版）仍使用 yt-dlp。每个曲库都保留用于资料库和搜索的 Cookie 登录。
+Refreshing library…	正在刷新资料库…
+Adding to your library…	正在添加到你的资料库…
+Favouriting…	正在收藏…
+Removing from your library…	正在从你的资料库移除…
+Removing favourite…	正在取消收藏…
+That track is no longer in the queue	该曲目已不在队列中
+Nothing here can be streamed	这里没有可流式播放的内容
+Liked Songs	喜欢的歌曲
+Your Top Tracks	你的热门曲目
+Spotify is not signed in. Open Sign In from the menu and log in again.	Spotify 未登录。请从菜单打开“登录”，然后重新登录。
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify 未能发放令牌。如果此问题持续出现，请从菜单重新登录。
+Could not keep the session. Stay on the signed-in page, then press Done.	无法保持会话。请停留在已登录页面，然后点按“完成”。
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	无法加载此曲库的资料库。请尝试“刷新”，如果此来源需要，请重新登录。
+None of these tracks are available to stream	这些曲目都无法流式播放
+Another Vinilo client is still open	另一个 Vinilo 客户端仍在运行
+Those tracks belong to another music source	这些曲目属于另一个音乐来源
+Can't add Apple Music tracks to a file that's playing	无法将 Apple Music 曲目添加到正在播放的文件中
+Can't remove the track that's playing	无法移除正在播放的曲目
+Not signed in yet	尚未登录
+Playback stopped responding — the player was restarted	播放已停止响应，播放器已重新启动
+No cache directory	没有缓存目录
+That track is not on the Spotify queue	该曲目不在 Spotify 队列中
+Spotify Premium is required for native playback	原生播放需要 Spotify Premium
+That is not a Spotify track	这不是 Spotify 曲目
+The Spotify queue is empty	Spotify 队列为空
+Spotify asked us to wait. Try Reload in a minute.	Spotify 要求稍候。请一分钟后再试“刷新”。
+Spotify did not answer in time. Try again.	Spotify 未能及时响应。请重试。
+Spotify's catalogue API changed. Sign in again, then Reload.	Spotify 的曲库 API 已更改。请重新登录，然后刷新。
+New _playlist	新建播放列表(_P)
+New playlist	新建播放列表
+Playlist name	播放列表名称
+Create	创建
+Add to _playlist	添加到播放列表(_P)
+Creating playlist…	正在创建播放列表…
+Adding to playlist…	正在添加到播放列表…
+That item belongs to another music source.	该项目属于另一个音乐来源。
+Lyrics	歌词
+Loading lyrics…	正在加载歌词…
+No lyrics for this song	这首歌没有歌词
+{n} earlier	前面 {n} 首
+{n} tracks	{n} 首曲目
+{n} plays	{n} 次播放
+{n} views	{n} 次观看
+Sign In to {name}	登录 {name}
+Searching {name}	正在搜索 {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	你的资料库中没有与“{query}”匹配的内容。请尝试搜索 Apple Music。
+No album in your library matches “{query}”.	你的资料库中没有与“{query}”匹配的专辑。
+No artist in your library matches “{query}”.	你的资料库中没有与“{query}”匹配的艺人。
+No playlist in your library matches “{query}”.	你的资料库中没有与“{query}”匹配的播放列表。
+{name} has nothing matching “{query}”.	{name} 中没有与“{query}”匹配的内容。
+1 album	1 张专辑
+{n} albums	{n} 张专辑
+Playlist	播放列表
+Vinilo {version} is available	Vinilo {version} 已可用
+A new version of Vinilo is ready to install.	Vinilo 的新版本已准备好安装。
+Install and restart	安装并重启
+Later	稍后
+View release	查看发行说明
+Downloading Vinilo {version}…	正在下载 Vinilo {version}…
+Installing Vinilo {version} and restarting…	正在安装 Vinilo {version} 并重启…
+Vinilo is up to date ({version}).	Vinilo 已是最新版本（{version}）。
+Could not check for updates: {why}	无法检查更新：{why}
+The update was not installed: {why}	未安装更新：{why}
+The last update was not installed. {reason}	上次更新未安装。{reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo 未能及时关闭，因此未做任何更改。
+The downloaded disk image could not be opened.	无法打开已下载的磁盘映像。
+The downloaded disk image does not contain Vinilo.	已下载的磁盘映像不包含 Vinilo。
+The new version could not be copied next to the installed one.	无法将新版本复制到已安装版本旁边。
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS 不允许替换该应用。请在“系统设置”→“隐私与安全性”→“App 管理”中允许 Vinilo，或手动安装磁盘映像。
+The update helper stopped unexpectedly.	更新辅助程序意外停止。
+Sign Out	退出登录

@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Haku
+Songs	Kappaleet
+Albums	Albumit
+Artists	Esittäjät
+Playlists	Soittolistat
+Listen Now	Kuuntele nyt
+Listening	Kuuntelu
+No listening history yet	Kuunteluhistoriaa ei vielä ole
+Play something and it will show up here.	Soita jotain, niin se näkyy tässä.
+Time listened	Kuunteluaika
+Most played	Eniten soitetut
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Päällekkäistä katalogikappaleet ohitettaessa tai eteenpäin siirryttäessä.
+Playback	Toisto
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Äänenvoimakkuus — laske, jotta laulu poistuu (katalogi / paikallinen)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Lähetä toistot Last.fm-palveluun, jotta kuunteluhistoriasi seuraa sinua verkossa. Luo API-tili osoitteessa last.fm/api/account/create, liitä avain ja jaettu salaisuus ja yhdistä.
+API key	API-avain
+Shared secret	Jaettu salaisuus
+Connect	Yhdistä
+Connected as {}	Yhdistetty käyttäjänä {}
+Disconnect	Katkaise yhteys
+I authorized Vinilo	Valtuutin Vinilon
+Authorize Vinilo in the browser, then come back here.	Valtuuta Vinilo selaimessa ja palaa sitten tänne.
+Last.fm could not connect	Last.fm-yhteyttä ei voitu muodostaa
+Recently Played	Viimeksi soitetut
+Made for You	Suosittelemme
+Songs for You	Kappaleita sinulle
+Recently Added	Viimeksi lisätyt
+Charts	Listat
+Loading recommendations	Ladataan suosituksia
+Nothing to discover yet	Ei vielä löydettävää
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Soita jotain, niin Vinilo näyttää sen tässä yhdessä tämän lähteen suosittelemien soittolistojen ja kappaleiden kanssa.
+Library	Kirjasto
+All	Kaikki
+Queue	Jono
+Apple Music	Apple Music
+Main Menu	Päävalikko
+Toggle Sidebar	Näytä tai piilota sivupalkki
+Show sidebar	Näytä sivupalkki
+Hide sidebar	Piilota sivupalkki
+Reload	Lataa uudelleen
+Sort	Lajittele
+What to search for	Mitä haetaan
+Play	Toista
+Pause	Tauko
+Shuffle	Satunnaistoisto
+Repeat	Toista uudelleen
+Repeat: off	Toisto uudelleen: pois
+Repeat: all	Toisto uudelleen: kaikki
+Repeat: this track	Toisto uudelleen: tämä kappale
+Previous	Edellinen
+Next	Seuraava
+Volume	Äänenvoimakkuus
+Clear the queue	Tyhjennä jono
+Nothing queued	Jonossa ei ole mitään
+Remove from queue	Poista jonosta
+Track options	Kappaleen asetukset
+Play _Next	Toista _seuraavaksi
+Add to _Queue	Lisää _jonoon
+Add to _Library	Lisää _kirjastoon
+_Remove from Library	Poista _kirjastosta
+_Favourite	_Suosikki
+Remove _Favourite	Poista _suosikeista
+Go to _Album	Siirry _albumiin
+Go to A_rtist	Siirry _esittäjään
+_Preferences	_Asetukset
+_Keyboard Shortcuts	_Pikanäppäimet
+_About Vinilo	_Tietoja Viniloista
+Check for _Updates…	Tarkista _päivitykset…
+Check for updates	Tarkista päivitykset
+Once a day when Vinilo starts. Nothing is installed without asking	Kerran päivässä Vinilon käynnistyessä. Mitään ei asenneta kysymättä
+_Sign Out	Kirjaudu _ulos
+_Quit	_Lopeta
+View	Näytä
+Window	Ikkuna
+Help	Ohje
+Play or Pause	Toista tai keskeytä
+Volume Up	Lisää äänenvoimakkuutta
+Volume Down	Vähennä äänenvoimakkuutta
+Close Window	Sulje ikkuna
+Appearance	Ulkoasu
+Theme	Teema
+Follow System	Järjestelmän mukaan
+Light	Vaalea
+Dark	Tumma
+Accent Colour	Korostusväri
+Nodalia Teal	Nodalia-sinivihreä
+Apple Music Red	Apple Music -punainen
+Blue	Sininen
+Purple	Violetti
+Green	Vihreä
+Orange	Oranssi
+Colour from the cover	Väri kannesta
+A wash of the album's main colour behind the player	Vihjaus albumin pääväristä soittimen takana
+Tint from music source	Väri musiikkilähteestä
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music -punainen, Spotify-vihreä, YouTube-punainen, Tidal-syaani
+Desktop window controls	Työpöydän ikkunanhallinta
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Käytä työpöytäsi minimointi-, maksimointi- ja sulkemispainikkeita Nodalian painikkeiden sijaan. Tulee voimaan Vinilon uudelleenkäynnistyksen jälkeen
+Language	Kieli
+Interface language. Takes effect immediately.	Käyttöliittymän kieli. Tulee voimaan heti.
+System	Järjestelmän mukainen
+Music source	Musiikkilähde
+Where Vinilo searches and plays.	Mistä Vinilo hakee ja missä se soittaa.
+Where is your music?	Missä musiikkisi on?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Valitse katalogi. Apple Music ja Spotify ovat valmiita; YouTube Music on beta-vaiheessa; Tidal on alfa-vaiheessa. Tämän tietokoneen tiedostot toistuvat aina.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Kirjastosi ja katalogi. Toimii hyvin; piilotettu soitin on yhä täysi Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Ei vielä macOS:ssä: se tarvitsee allekirjoituksen, jota Vinilo odottaa. Siihen asti Mac toistaa vain 90 sekunnin esikatseluja.
+This computer	Tämä tietokone
+Files you open, and folders you drop on Vinilo	Avaamasi tiedostot ja Viniloon pudottamasi kansiot
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Kirjasto ja haku kirjautumisen jälkeen. Alkuperäinen ääni vaatii Spotify Premiumin.
+YouTube Music (Beta)	YouTube Music (beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Kirjasto ja haku kirjautumisen jälkeen. Ääni tulee suoraan YouTube Musicista.
+Tidal (Alpha)	Tidal (alfa)
+Search after you sign in. Playback still goes through yt-dlp.	Haku kirjautumisen jälkeen. Toisto kulkee yhä yt-dlp:n kautta.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Voit muuttaa tätä myöhemmin asetuksissa. Beta-lähteet toimivat; alfa on käytettävissä, mutta keskeneräinen. Spotify Premium toistuu librespot-palvelun kautta; ilman sitä varavaihtoehto on yt-dlp.
+Could not switch source while another Vinilo window is open.	Lähdettä ei voi vaihtaa, kun toinen Vinilo-ikkuna on auki.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Kirjaudu, jotta Vinilo voi käyttää istuntoasi tässä katalogissa. Ikkuna avautuu samalla tavalla kuin Apple Musicissa.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Kirjautumisen jälkeen hae kappale ja napsauta sitä. YouTube Music suosii InnerTube-ääntä; Tidal tarvitsee yhä yt-dlp:n.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp ei ole PATH-polulla. YouTube Music toistuu yhä InnerTuben kautta, kun se on mahdollista. Tidal tarvitsee yt-dlp:n ja ffmpeg:n: brew install yt-dlp ffmpeg macOS:llä, jakelusi paketit Linuxilla.
+Sign In	Kirjaudu sisään
+Choose another source	Valitse toinen lähde
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Kirjautumissivu avautuu erilliseen ikkunaan, mukaan lukien kaksivaiheinen tunnistautuminen, jos tiliäsi käytetään sen kanssa. Se sulkeutuu, kun olet kirjautunut.
+Done	Valmis
+Open in browser	Avaa selaimessa
+Sign in in the browser window that just opened, then come back and press Done.	Kirjaudu juuri avautuneeseen selainikkunaan, palaa sitten tänne ja paina Valmis.
+Sign out of this catalogue?	Kirjaudutaanko ulos tältä katalogilta?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo unohtaa tämän istunnon. Kirjautuminen uudelleen avaa kirjautumisikkunan.
+Find a Spotify track and click it to play.	Etsi Spotify-kappale ja napsauta sitä toistaaksesi.
+Find a YouTube Music track and click it to play.	Etsi YouTube Music -kappale ja napsauta sitä toistaaksesi.
+Find a Tidal track and click it to play.	Etsi Tidal-kappale ja napsauta sitä toistaaksesi.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Avaa äänitiedosto Vinilolla, pudota kansio ikkunaan tai aseta Vinilo musiikin oletussoittimeksi GNOME-asetuksissa.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Tämän tilin tykätyt kappaleet, albumit ja soittolistat näkyvät täällä. Jos tämä pysyy tyhjänä, kirjaudu uudelleen valikosta.
+Notifications	Ilmoitukset
+Notify on track change	Ilmoita kappaleen vaihtuessa
+When a new song starts and Vinilo is not in focus	Kun uusi kappale alkaa eikä Vinilo ole aktiivinen
+Welcome to Vinilo	Tervetuloa Viniloon
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo toistaa Apple Music -kirjastosi natiivisti Linuxilla. Se vaatii aktiivisen Apple Music -tilauksen.
+Sign In to Apple Music	Kirjaudu Apple Musicin
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Applen oma kirjautumissivu avautuu erilliseen ikkunaan, mukaan lukien kaksivaiheinen tunnistautuminen, jos tiliäsi käytetään sen kanssa. Se sulkeutuu lopullisesti, kun olet kirjautunut.
+Sign out of Apple Music?	Kirjaudutaanko ulos Apple Musicista?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo unohtaa tämän istunnon. Kirjautuminen uudelleen avaa Applen kirjautumisikkunan.
+Cancel	Peruuta
+Starting the playback engine	Käynnistetään toistomoottoria
+Connecting to Apple Music	Yhdistetään Apple Musicin
+Playback unavailable	Toisto ei ole käytettävissä
+Ready	Valmis
+Nothing playing	Ei toistettavaa
+Search Apple Music	Hae Apple Musicista
+Find songs from the whole catalogue, not just your library.	Etsi kappaleita koko katalogista, et vain omasta kirjastostasi.
+Search Spotify	Hae Spotifysta
+Search YouTube Music	Hae YouTube Musicista
+Search Tidal	Hae Tidalista
+Nothing here yet	Täällä ei ole vielä mitään
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo päivittää kirjastosi kirjautumisen jälkeen. Yritä uudelleen painamalla Lataa uudelleen. Voit myös avata tämän tietokoneen tiedoston — Vinilo toistaa nekin.
+No matches	Ei osumia
+Loading your library	Ladataan kirjastoasi
+Loading your albums	Ladataan albumeitasi
+Loading your artists	Ladataan esittäjiäsi
+Loading your playlists	Ladataan soittolistojasi
+Searching Apple Music	Haetaan Apple Musicista
+Search your library	Hae kirjastostasi
+Search albums	Hae albumeita
+Search artists	Hae esittäjiä
+Search playlists	Hae soittolistoja
+Title	Nimi
+Artist	Esittäjä
+Album	Albumi
+Year	Vuosi
+Recently Updated	Viimeksi päivitetty
+_Reverse Order	_Käänteinen järjestys
+Everything	Kaikki
+Could not load this page	Tätä sivua ei voitu ladata
+Pin Playlists	Kiinnitä soittolistat
+Pin a playlist	Kiinnitä soittolista
+Pin All	Kiinnitä kaikki
+Unpin All	Poista kaikki kiinnitykset
+_Add to the Sidebar	_Lisää sivupalkkiin
+_Remove from the Sidebar	_Poista sivupalkista
+Unavailable	Ei saatavilla
+Your library has no playlists yet, or it has not finished loading.	Kirjastossasi ei ole vielä soittolistoja tai lataus ei ole valmis.
+General	Yleiset
+Play or pause	Toista tai keskeytä
+Next track	Seuraava kappale
+Previous track	Edellinen kappale
+Volume up	Lisää äänenvoimakkuutta
+Volume down	Vähennä äänenvoimakkuutta
+Close the window	Sulje ikkuna
+Toggle the sidebar	Näytä tai piilota sivupalkki
+Toggle the queue	Näytä tai piilota jono
+Preferences	Asetukset
+Keyboard shortcuts	Pikanäppäimet
+Quit	Lopeta
+1 earlier	1 aiempi
+Hide the tracks before this one	Piilota tätä edeltävät kappaleet
+Show the tracks before this one	Näytä tätä edeltävät kappaleet
+1 track	1 kappale
+album	albumi
+artist	esittäjä
+playlist	soittolista
+song	kappale
+songs	kappaletta
+This album has no songs.	Tässä albumissa ei ole kappaleita.
+This artist has no albums.	Tällä esittäjällä ei ole albumeita.
+This playlist has no songs.	Tässä soittolistassa ei ole kappaleita.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Natiivi musiikkisoitin Linuxille ja macOS:lle.\n\nApple Music toistuu Applen MusicKit-soittimen kautta Googlen Widevine CDM:n avulla piilotetussa apuprosessissa. Tämän tietokoneen tiedostot toistuvat natiivisti. Spotify toistuu librespot-palvelun kautta Premiumilla; YouTube Music (beta) suosii InnerTube-ääntä; Tidal (alfa) käyttää yhä yt-dlp:tä. Jokainen katalogi säilyttää kirjautumisen evästeellä kirjastoa ja hakua varten.
+Refreshing library…	Päivitetään kirjastoa…
+Adding to your library…	Lisätään kirjastoosi…
+Favouriting…	Lisätään suosikkeihin…
+Removing from your library…	Poistetaan kirjastostasi…
+Removing favourite…	Poistetaan suosikeista…
+That track is no longer in the queue	Tuo kappale ei ole enää jonossa
+Nothing here can be streamed	Täältä ei voi suoratoistaa mitään
+Liked Songs	Tykätyt kappaleet
+Your Top Tracks	Suosituimmat kappaleesi
+Spotify is not signed in. Open Sign In from the menu and log in again.	Et ole kirjautunut Spotifyyn. Avaa valikosta Kirjaudu sisään ja kirjaudu uudelleen.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify ei myöntänyt tunnusta. Kirjaudu uudelleen valikosta, jos tämä toistuu.
+Could not keep the session. Stay on the signed-in page, then press Done.	Istuntoa ei voitu säilyttää. Pysy kirjautumissivulla ja paina Valmis.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Tämän katalogin kirjastoa ei voitu ladata. Kokeile Päivitä-toimintoa tai kirjaudu uudelleen, jos lähde sitä vaatii.
+None of these tracks are available to stream	Mitään näistä kappaleista ei voi suoratoistaa
+Another Vinilo client is still open	Toinen Vinilo-asiakas on yhä auki
+Those tracks belong to another music source	Nuo kappaleet kuuluvat toiseen musiikkilähteeseen
+Can't add Apple Music tracks to a file that's playing	Apple Music -kappaleita ei voi lisätä toistettavana olevaan tiedostoon
+Can't remove the track that's playing	Toistettavana olevaa kappaletta ei voi poistaa
+Not signed in yet	Et ole vielä kirjautunut sisään
+Playback stopped responding — the player was restarted	Toisto lakkasi vastaamasta — soitin käynnistettiin uudelleen
+No cache directory	Välimuistihakemistoa ei ole
+That track is not on the Spotify queue	Tuo kappale ei ole Spotifyn jonossa
+Spotify Premium is required for native playback	Natiivi toisto vaatii Spotify Premiumin
+That is not a Spotify track	Tämä ei ole Spotify-kappale
+The Spotify queue is empty	Spotifyn jono on tyhjä
+Spotify asked us to wait. Try Reload in a minute.	Spotify pyysi odottamaan. Kokeile Lataa uudelleen hetken päästä.
+Spotify did not answer in time. Try again.	Spotify ei vastannut ajoissa. Yritä uudelleen.
+Spotify's catalogue API changed. Sign in again, then Reload.	Spotifyn katalogi-API muuttui. Kirjaudu uudelleen sisään ja lataa sitten uudelleen.
+New _playlist	_Uusi soittolista
+New playlist	Uusi soittolista
+Playlist name	Soittolistan nimi
+Create	Luo
+Add to _playlist	Lisää _soittolistaan
+Creating playlist…	Luodaan soittolistaa…
+Adding to playlist…	Lisätään soittolistaan…
+That item belongs to another music source.	Tuo kohde kuuluu toiseen musiikkilähteeseen.
+Lyrics	Sanat
+Loading lyrics…	Ladataan sanoja…
+No lyrics for this song	Tälle kappaleelle ei ole sanoja
+{n} earlier	{n} aiempaa
+{n} tracks	{n} kappaletta
+{n} plays	{n} toistoa
+{n} views	{n} katselukertaa
+Sign In to {name}	Kirjaudu palveluun {name}
+Searching {name}	Haetaan palvelusta {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Kirjastostasi ei löydy hakua „{query}“ vastaavaa. Kokeile hakua Apple Musicista.
+No album in your library matches “{query}”.	Kirjastostasi ei löydy albumia, joka vastaa hakua „{query}“.
+No artist in your library matches “{query}”.	Kirjastostasi ei löydy esittäjää, joka vastaa hakua „{query}“.
+No playlist in your library matches “{query}”.	Kirjastostasi ei löydy soittolistaa, joka vastaa hakua „{query}“.
+{name} has nothing matching “{query}”.	Palvelussa {name} ei ole mitään hakua „{query}“ vastaavaa.
+1 album	1 albumi
+{n} albums	{n} albumia
+Playlist	Soittolista
+Vinilo {version} is available	Vinilo {version} on saatavilla
+A new version of Vinilo is ready to install.	Uusi Vinilon versio on valmis asennettavaksi.
+Install and restart	Asenna ja käynnistä uudelleen
+Later	Myöhemmin
+View release	Näytä julkaisu
+Downloading Vinilo {version}…	Ladataan Vinilo {version}…
+Installing Vinilo {version} and restarting…	Asennetaan Vinilo {version} ja käynnistetään uudelleen…
+Vinilo is up to date ({version}).	Vinilo on ajan tasalla ({version}).
+Could not check for updates: {why}	Päivityksiä ei voitu tarkistaa: {why}
+The update was not installed: {why}	Päivitystä ei asennettu: {why}
+The last update was not installed. {reason}	Viimeisintä päivitystä ei asennettu. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo ei sulkeutunut ajoissa, joten mitään ei muutettu.
+The downloaded disk image could not be opened.	Ladattua levykuvaa ei voitu avata.
+The downloaded disk image does not contain Vinilo.	Ladattu levykuva ei sisällä Viniloa.
+The new version could not be copied next to the installed one.	Uutta versiota ei voitu kopioida asennetun viereen.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS ei sallinut sovelluksen korvaamista. Salli Vinilo kohdassa Järjestelmäasetukset → Yksityisyys ja turvallisuus → Sovellushallinta tai asenna levykuva käsin.
+The update helper stopped unexpectedly.	Päivitysapuohjelma pysähtyi odottamatta.
+Sign Out	Kirjaudu ulos

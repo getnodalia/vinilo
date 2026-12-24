@@ -103,10 +103,7 @@ impl PageKind {
             Self::Artist(_) | Self::LibraryArtist(_) => {
                 vinilo_core::i18n::t(vinilo_core::i18n::Key::SortArtist)
             }
-            Self::Playlist(_) | Self::LibraryPlaylist(_) => match vinilo_core::i18n::current() {
-                vinilo_core::i18n::Language::English => "Playlist",
-                vinilo_core::i18n::Language::Spanish => "Lista",
-            },
+            Self::Playlist(_) | Self::LibraryPlaylist(_) => vinilo_core::i18n::playlist_kind(),
         }
     }
 }

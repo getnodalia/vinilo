@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	検索
+Songs	曲
+Albums	アルバム
+Artists	アーティスト
+Playlists	プレイリスト
+Listen Now	今すぐ聴く
+Listening	再生中
+No listening history yet	再生履歴はまだありません
+Play something and it will show up here.	何かを再生すると、ここに表示されます。
+Time listened	再生時間
+Most played	よく再生する曲
+Crossfade	クロスフェード
+Overlap catalogue tracks when skipping or advancing.	スキップや早送りの際、カタログの曲を重ねて再生します。
+Playback	再生
+Karaoke	カラオケ
+Voice level — turn down to remove the singer (catalogue / local)	ボーカルの音量 — 下げるとボーカルを抑えます（カタログ / ローカル）
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	再生履歴を Last.fm に送信すると、オンラインでも再生統計が追跡されます。last.fm/api/account/create で API アカウントを作成し、キーと共有シークレットを貼り付けてから接続してください。
+API key	API キー
+Shared secret	共有シークレット
+Connect	接続
+Connected as {}	{} として接続済み
+Disconnect	切断
+I authorized Vinilo	Vinilo を承認しました
+Authorize Vinilo in the browser, then come back here.	ブラウザで Vinilo を承認してから、ここに戻ってください。
+Last.fm could not connect	Last.fm に接続できませんでした
+Recently Played	最近再生した曲
+Made for You	あなたにおすすめ
+Songs for You	あなたへの曲
+Recently Added	最近追加した曲
+Charts	チャート
+Loading recommendations	おすすめを読み込んでいます
+Nothing to discover yet	まだ見つけられるものがありません
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	何かを再生すると、このソースが推奨するプレイリストや曲とともに Vinilo がここに表示します。
+Library	ライブラリ
+All	すべて
+Queue	キュー
+Apple Music	Apple Music
+Main Menu	メインメニュー
+Toggle Sidebar	サイドバーの切り替え
+Show sidebar	サイドバーを表示
+Hide sidebar	サイドバーを隠す
+Reload	再読み込み
+Sort	並べ替え
+What to search for	検索する内容
+Play	再生
+Pause	一時停止
+Shuffle	シャッフル
+Repeat	リピート
+Repeat: off	リピート: オフ
+Repeat: all	リピート: すべて
+Repeat: this track	リピート: この曲
+Previous	前へ
+Next	次へ
+Volume	音量
+Clear the queue	キューを消去
+Nothing queued	キューに何もありません
+Remove from queue	キューから削除
+Track options	曲のオプション
+Play _Next	次に再生(_N)
+Add to _Queue	キューに追加(_Q)
+Add to _Library	ライブラリに追加(_A)
+_Remove from Library	ライブラリから削除(_R)
+_Favourite	お気に入り(_F)
+Remove _Favourite	お気に入りから削除(_F)
+Go to _Album	アルバムへ移動(_A)
+Go to A_rtist	アーティストへ移動(_R)
+_Preferences	環境設定(_P)
+_Keyboard Shortcuts	キーボードショートカット(_K)
+_About Vinilo	Vinilo について(_A)
+Check for _Updates…	アップデートを確認(_U)…
+Check for updates	アップデートを確認
+Once a day when Vinilo starts. Nothing is installed without asking	Vinilo の起動時に 1 日 1 回。確認なしにインストールされることはありません
+_Sign Out	サインアウト(_S)
+_Quit	終了(_Q)
+View	表示
+Window	ウインドウ
+Help	ヘルプ
+Play or Pause	再生 / 一時停止
+Volume Up	音量を上げる
+Volume Down	音量を下げる
+Close Window	ウインドウを閉じる
+Appearance	外観
+Theme	テーマ
+Follow System	システムに従う
+Light	ライト
+Dark	ダーク
+Accent Colour	アクセントカラー
+Nodalia Teal	Nodalia ティール
+Apple Music Red	Apple Music レッド
+Blue	ブルー
+Purple	パープル
+Green	グリーン
+Orange	オレンジ
+Colour from the cover	カバーの色
+A wash of the album's main colour behind the player	プレーヤー背面にアルバムの主要色をうっすら表示します
+Tint from music source	音楽ソースの色
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music レッド、Spotify グリーン、YouTube レッド、Tidal シアン
+Desktop window controls	デスクトップのウインドウ操作ボタン
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Nodalia のボタンではなく、デスクトップの最小化・最大化・閉じるボタンを使います。Vinilo の再起動後に反映されます
+Language	言語
+Interface language. Takes effect immediately.	表示言語。すぐに反映されます。
+System	システム
+Music source	音楽ソース
+Where Vinilo searches and plays.	Vinilo が検索および再生を行う場所。
+Where is your music?	音楽はどこにありますか？
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	カタログを選んでください。Apple Music と Spotify は利用可能です。YouTube Music はベータ版、Tidal はアルファ版です。このコンピュータ上のファイルは常に再生できます。
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	ライブラリとカタログ。よく動作します。非表示のプレーヤーは完全な Chromium のままです。
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	macOS では未対応です。Vinilo が待っている署名が必要です。それまで Mac では 90 秒のプレビューのみ再生できます。
+This computer	このコンピュータ
+Files you open, and folders you drop on Vinilo	開いたファイルと、Vinilo にドロップしたフォルダ
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	サインイン後にライブラリと検索が使えます。ネイティブ再生には Spotify Premium が必要です。
+YouTube Music (Beta)	YouTube Music（ベータ）
+Library and search after sign-in. Audio comes from YouTube Music itself.	サインイン後にライブラリと検索が使えます。音声は YouTube Music 自体から供給されます。
+Tidal (Alpha)	Tidal（アルファ）
+Search after you sign in. Playback still goes through yt-dlp.	サインイン後に検索できます。再生には引き続き yt-dlp を使用します。
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	この設定は後で環境設定から変更できます。ベータ版のソースは動作します。アルファ版は使用できますが未完成です。Spotify Premium は librespot 経由で再生します。Premium がない場合は yt-dlp が代替になります。
+Could not switch source while another Vinilo window is open.	別の Vinilo ウインドウが開いている間は、ソースを切り替えられません。
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	このカタログのセッションを Vinilo が利用できるようにサインインしてください。Apple Music と同じように、ウインドウが開きます。
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	サインイン後、曲を検索してクリックしてください。YouTube Music は InnerTube の音声を優先します。Tidal は引き続き yt-dlp が必要です。
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp が PATH にありません。YouTube Music は可能な場合 InnerTube から再生されます。Tidal には yt-dlp と ffmpeg が必要です。macOS では brew install yt-dlp ffmpeg、Linux ではディストリビューションのパッケージを使ってください。
+Sign In	サインイン
+Choose another source	別のソースを選択
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	サインインページが別のウインドウで開きます。アカウントで使用している場合は二段階認証も含まれます。サインインすると閉じます。
+Done	完了
+Open in browser	ブラウザで開く
+Sign in in the browser window that just opened, then come back and press Done.	開いたばかりのブラウザウインドウでサインインし、戻って「完了」を押してください。
+Sign out of this catalogue?	このカタログからサインアウトしますか？
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo はこのセッションを忘れます。再びサインインすると、ログインウインドウが再度開きます。
+Find a Spotify track and click it to play.	Spotify の曲を検索し、クリックして再生します。
+Find a YouTube Music track and click it to play.	YouTube Music の曲を検索し、クリックして再生します。
+Find a Tidal track and click it to play.	Tidal の曲を検索し、クリックして再生します。
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Vinilo で音声ファイルを開くか、フォルダをウインドウにドロップするか、GNOME の設定で Vinilo を既定の音楽プレーヤーにしてください。
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	このアカウントで「いいね」した曲、アルバム、プレイリストがここに表示されます。空のままの場合は、メニューから再度サインインしてください。
+Notifications	通知
+Notify on track change	曲が変わったときに通知
+When a new song starts and Vinilo is not in focus	新しい曲が始まり、Vinilo がフォーカスされていないとき
+Welcome to Vinilo	Vinilo へようこそ
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo は Linux 上で Apple Music のライブラリをネイティブに再生します。有効な Apple Music のサブスクリプションが必要です。
+Sign In to Apple Music	Apple Music にサインイン
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	アカウントで使用している場合は二段階認証も含め、Apple のサインインページが別のウインドウで開きます。サインインすると完全に閉じます。
+Sign out of Apple Music?	Apple Music からサインアウトしますか？
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo はこのセッションを忘れます。再びサインインすると、Apple のログインウインドウが再度開きます。
+Cancel	キャンセル
+Starting the playback engine	再生エンジンを起動しています
+Connecting to Apple Music	Apple Music に接続しています
+Playback unavailable	再生できません
+Ready	準備完了
+Nothing playing	再生していません
+Search Apple Music	Apple Music を検索
+Find songs from the whole catalogue, not just your library.	ライブラリだけでなく、カタログ全体から曲を探せます。
+Search Spotify	Spotify を検索
+Search YouTube Music	YouTube Music を検索
+Search Tidal	Tidal を検索
+Nothing here yet	まだ何もありません
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	サインイン後、Vinilo がライブラリを更新します。再試行するには再読み込みを使ってください。このコンピュータ上のファイルを開くこともできます。Vinilo はそれらも再生します。
+No matches	一致する項目はありません
+Loading your library	ライブラリを読み込んでいます
+Loading your albums	アルバムを読み込んでいます
+Loading your artists	アーティストを読み込んでいます
+Loading your playlists	プレイリストを読み込んでいます
+Searching Apple Music	Apple Music を検索しています
+Search your library	ライブラリを検索
+Search albums	アルバムを検索
+Search artists	アーティストを検索
+Search playlists	プレイリストを検索
+Title	タイトル
+Artist	アーティスト
+Album	アルバム
+Year	年
+Recently Updated	最近更新
+_Reverse Order	逆順(_R)
+Everything	すべて
+Could not load this page	このページを読み込めませんでした
+Pin Playlists	プレイリストをピン留め
+Pin a playlist	プレイリストをピン留め
+Pin All	すべてをピン留め
+Unpin All	すべてのピン留めを解除
+_Add to the Sidebar	サイドバーに追加(_A)
+_Remove from the Sidebar	サイドバーから削除(_R)
+Unavailable	利用できません
+Your library has no playlists yet, or it has not finished loading.	ライブラリにはまだプレイリストがないか、読み込みが完了していません。
+General	一般
+Play or pause	再生 / 一時停止
+Next track	次の曲
+Previous track	前の曲
+Volume up	音量を上げる
+Volume down	音量を下げる
+Close the window	ウインドウを閉じる
+Toggle the sidebar	サイドバーの切り替え
+Toggle the queue	キューの切り替え
+Preferences	環境設定
+Keyboard shortcuts	キーボードショートカット
+Quit	終了
+1 earlier	前に 1 件
+Hide the tracks before this one	この曲より前の曲を隠す
+Show the tracks before this one	この曲より前の曲を表示
+1 track	1 曲
+album	アルバム
+artist	アーティスト
+playlist	プレイリスト
+song	曲
+songs	曲
+This album has no songs.	このアルバムには曲がありません。
+This artist has no albums.	このアーティストのアルバムはありません。
+This playlist has no songs.	このプレイリストには曲がありません。
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Linux と macOS 向けのネイティブ音楽プレーヤーです。\n\nApple Music は、隠れたヘルパープロセス内で Google の Widevine CDM を使い、Apple の MusicKit プレーヤーを通して再生します。このコンピュータ上のファイルはネイティブに再生されます。Spotify は Premium があれば librespot 経由で再生されます。YouTube Music（ベータ）は InnerTube の音声を優先し、Tidal（アルファ）は引き続き yt-dlp を使用します。各カタログは、ライブラリと検索のために Cookie によるサインインを保持します。
+Refreshing library…	ライブラリを更新しています…
+Adding to your library…	ライブラリに追加しています…
+Favouriting…	お気に入りに追加しています…
+Removing from your library…	ライブラリから削除しています…
+Removing favourite…	お気に入りから削除しています…
+That track is no longer in the queue	その曲はもうキューにありません
+Nothing here can be streamed	ここにあるものはストリーミングできません
+Liked Songs	いいねした曲
+Your Top Tracks	トップトラック
+Spotify is not signed in. Open Sign In from the menu and log in again.	Spotify にサインインしていません。メニューから「サインイン」を開き、もう一度サインインしてください。
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify がトークンを発行しませんでした。繰り返す場合はメニューから再度サインインしてください。
+Could not keep the session. Stay on the signed-in page, then press Done.	セッションを維持できませんでした。サインインページに留まり、「完了」を押してください。
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	このカタログのライブラリを読み込めませんでした。「更新」を試すか、ソースが必要とする場合は再度サインインしてください。
+None of these tracks are available to stream	これらの曲はいずれもストリーミングできません
+Another Vinilo client is still open	別の Vinilo クライアントがまだ開いています
+Those tracks belong to another music source	これらの曲は別の音楽ソースのものです
+Can't add Apple Music tracks to a file that's playing	再生中のファイルに Apple Music の曲を追加することはできません
+Can't remove the track that's playing	再生中の曲は削除できません
+Not signed in yet	まだサインインしていません
+Playback stopped responding — the player was restarted	再生が応答しなくなったため、プレーヤーを再起動しました
+No cache directory	キャッシュフォルダがありません
+That track is not on the Spotify queue	その曲は Spotify のキューにありません
+Spotify Premium is required for native playback	ネイティブ再生には Spotify Premium が必要です
+That is not a Spotify track	Spotify の曲ではありません
+The Spotify queue is empty	Spotify のキューは空です
+Spotify asked us to wait. Try Reload in a minute.	Spotify から待つよう求められました。少し待ってから「再読み込み」を試してください。
+Spotify did not answer in time. Try again.	Spotify が時間内に応答しませんでした。もう一度お試しください。
+Spotify's catalogue API changed. Sign in again, then Reload.	Spotify のカタログ API が変更されました。もう一度サインインしてから再読み込みしてください。
+New _playlist	新規プレイリスト(_N)
+New playlist	新規プレイリスト
+Playlist name	プレイリスト名
+Create	作成
+Add to _playlist	プレイリストに追加(_P)
+Creating playlist…	プレイリストを作成しています…
+Adding to playlist…	プレイリストに追加しています…
+That item belongs to another music source.	その項目は別の音楽ソースのものです。
+Lyrics	歌詞
+Loading lyrics…	歌詞を読み込んでいます…
+No lyrics for this song	この曲の歌詞はありません
+{n} earlier	前に {n} 件
+{n} tracks	{n} 曲
+{n} plays	{n} 回再生
+{n} views	{n} 回視聴
+Sign In to {name}	{name} にサインイン
+Searching {name}	{name} を検索しています
+Nothing in your library matches “{query}”. Try searching Apple Music.	ライブラリに「{query}」に一致するものはありません。Apple Music を検索してみてください。
+No album in your library matches “{query}”.	ライブラリに「{query}」に一致するアルバムはありません。
+No artist in your library matches “{query}”.	ライブラリに「{query}」に一致するアーティストはありません。
+No playlist in your library matches “{query}”.	ライブラリに「{query}」に一致するプレイリストはありません。
+{name} has nothing matching “{query}”.	{name} に「{query}」に一致するものはありません。
+1 album	1 枚のアルバム
+{n} albums	{n} 枚のアルバム
+Playlist	プレイリスト
+Vinilo {version} is available	Vinilo {version} が利用可能です
+A new version of Vinilo is ready to install.	Vinilo の新しいバージョンをインストールする準備ができました。
+Install and restart	インストールして再起動
+Later	後で
+View release	リリースを表示
+Downloading Vinilo {version}…	Vinilo {version} をダウンロードしています…
+Installing Vinilo {version} and restarting…	Vinilo {version} をインストールして再起動しています…
+Vinilo is up to date ({version}).	Vinilo は最新です（{version}）。
+Could not check for updates: {why}	アップデートを確認できませんでした: {why}
+The update was not installed: {why}	アップデートはインストールされませんでした: {why}
+The last update was not installed. {reason}	前回のアップデートはインストールされませんでした。{reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo が時間内に終了しなかったため、何も変更されませんでした。
+The downloaded disk image could not be opened.	ダウンロードしたディスクイメージを開けませんでした。
+The downloaded disk image does not contain Vinilo.	ダウンロードしたディスクイメージに Vinilo が含まれていません。
+The new version could not be copied next to the installed one.	新しいバージョンを、インストール済みのバージョンの隣にコピーできませんでした。
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS がアプリの置き換えを許可しませんでした。システム設定 → プライバシーとセキュリティ → アプリ管理 で Vinilo を許可するか、ディスクイメージを手動でインストールしてください。
+The update helper stopped unexpectedly.	アップデートヘルパーが予期せず停止しました。
+Sign Out	サインアウト
