@@ -8,6 +8,5 @@ Parts of its source were written by Miguel Rincon and are
 Copyright (C) 2026 Miguel Rincon, under the same licence. Those files keep
 their SPDX copyright headers.
 
-The app icon is a drawing of Ludwig van Beethoven in front of a record, after Joseph Karl
-Stieler's painting of 1820 (public domain), "Joseph Karl Stieler's Beethoven mit dem Manuskript der
-Missa solemnis.jpg" on Wikimedia Commons.
+The app icon is the face of Ludwig van Beethoven with the grooves of a record in his hair, an original
+drawing by Nodalia written in code (nodalia-design, packages/app-icon).

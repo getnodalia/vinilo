@@ -719,6 +719,16 @@ impl AppModel {
             appearance.add(&controls);
         }
 
+        let code = vinilo_core::i18n::current().code();
+        let icon = ndl::PreferencesGroup::builder()
+            .title(nodalia_app_icon::texts(code).title)
+            .build();
+        icon.add(&ndl::app_icon_picker(
+            &nodalia_app_icon::apps::VINILO,
+            Some(crate::settings::dir()),
+            code,
+        ));
+
         let language = ndl::PreferencesGroup::builder()
             .title(t(Key::Language))
             .build();
@@ -940,6 +950,7 @@ impl AppModel {
         page.add(&language);
         page.add(&source);
         page.add(&appearance);
+        page.add(&icon);
         page.add(&playback);
         page.add(&lastfm);
         page.add(&notifications);

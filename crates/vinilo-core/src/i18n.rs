@@ -92,6 +92,14 @@ pub enum Language {
 }
 
 impl Language {
+    /// The language's code, for texts that come from outside this module.
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::English => "en",
+            Self::Spanish => "es",
+        }
+    }
+
     /// Always in the language itself, so the combo is readable before you pick.
     pub fn native_name(self) -> &'static str {
         match self {
