@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Cari
+Songs	Lagu
+Albums	Album
+Artists	Artis
+Playlists	Daftar Putar
+Listen Now	Dengarkan Sekarang
+Listening	Mendengarkan
+No listening history yet	Belum ada riwayat mendengarkan
+Play something and it will show up here.	Putar sesuatu dan akan muncul di sini.
+Time listened	Waktu mendengarkan
+Most played	Paling sering diputar
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Tumpang-tindihkan lagu katalog saat melompat atau maju.
+Playback	Pemutaran
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Tingkat suara — turunkan untuk menghapus vokal (katalog / lokal)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Kirim pemutaran ke Last.fm agar statistik mendengarkanmu ikut kamu di internet. Buat akun API di last.fm/api/account/create, tempel kunci dan secret bersama, lalu hubungkan.
+API key	Kunci API
+Shared secret	Secret bersama
+Connect	Hubungkan
+Connected as {}	Terhubung sebagai {}
+Disconnect	Putuskan
+I authorized Vinilo	Saya sudah mengotorisasi Vinilo
+Authorize Vinilo in the browser, then come back here.	Otorisasi Vinilo di peramban, lalu kembali ke sini.
+Last.fm could not connect	Last.fm tidak dapat terhubung
+Recently Played	Baru Diputar
+Made for You	Untukmu
+Songs for You	Lagu untukmu
+Recently Added	Baru Ditambahkan
+Charts	Tangga Lagu
+Loading recommendations	Memuat rekomendasi
+Nothing to discover yet	Belum ada yang bisa ditemukan
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Putar sesuatu dan Vinilo akan menampilkannya di sini, beserta daftar putar dan lagu yang direkomendasikan sumber ini.
+Library	Pustaka
+All	Semua
+Queue	Antrean
+Apple Music	Apple Music
+Main Menu	Menu Utama
+Toggle Sidebar	Tampilkan/Sembunyikan Bilah Sisi
+Show sidebar	Tampilkan bilah sisi
+Hide sidebar	Sembunyikan bilah sisi
+Reload	Muat Ulang
+Sort	Urutkan
+What to search for	Yang dicari
+Play	Putar
+Pause	Jeda
+Shuffle	Acak
+Repeat	Ulangi
+Repeat: off	Ulangi: mati
+Repeat: all	Ulangi: semua
+Repeat: this track	Ulangi: lagu ini
+Previous	Sebelumnya
+Next	Berikutnya
+Volume	Volume
+Clear the queue	Kosongkan antrean
+Nothing queued	Tidak ada yang diantrekan
+Remove from queue	Hapus dari antrean
+Track options	Opsi lagu
+Play _Next	Putar _Berikutnya
+Add to _Queue	Tambahkan ke _Antrean
+Add to _Library	Tambahkan ke _Pustaka
+_Remove from Library	_Hapus dari Pustaka
+_Favourite	_Favorit
+Remove _Favourite	Hapus _Favorit
+Go to _Album	Buka _Album
+Go to A_rtist	Buka _Artis
+_Preferences	_Preferensi
+_Keyboard Shortcuts	_Pintasan Papan Ketik
+_About Vinilo	_Tentang Vinilo
+Check for _Updates…	Periksa _Pembaruan…
+Check for updates	Periksa pembaruan
+Once a day when Vinilo starts. Nothing is installed without asking	Sekali sehari saat Vinilo dibuka. Tidak ada yang dipasang tanpa bertanya
+_Sign Out	_Keluar Akun
+_Quit	_Keluar
+View	Tampilan
+Window	Jendela
+Help	Bantuan
+Play or Pause	Putar atau Jeda
+Volume Up	Naikkan Volume
+Volume Down	Turunkan Volume
+Close Window	Tutup Jendela
+Appearance	Tampilan
+Theme	Tema
+Follow System	Ikuti Sistem
+Light	Terang
+Dark	Gelap
+Accent Colour	Warna Aksen
+Nodalia Teal	Teal Nodalia
+Apple Music Red	Merah Apple Music
+Blue	Biru
+Purple	Ungu
+Green	Hijau
+Orange	Oranye
+Colour from the cover	Warna dari sampul
+A wash of the album's main colour behind the player	Sapuan warna utama album di belakang pemutar
+Tint from music source	Warna dari sumber musik
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Merah Apple Music, hijau Spotify, merah YouTube, sian Tidal
+Desktop window controls	Kontrol jendela desktop
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Gunakan tombol minimalkan, maksimalkan, dan tutup dari desktopmu, bukan milik Nodalia. Berlaku setelah Vinilo dimulai ulang
+Language	Bahasa
+Interface language. Takes effect immediately.	Bahasa antarmuka. Langsung berlaku.
+System	Sistem
+Music source	Sumber musik
+Where Vinilo searches and plays.	Tempat Vinilo mencari dan memutar.
+Where is your music?	Di mana musikmu?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Pilih katalog. Apple Music dan Spotify sudah siap; YouTube Music masih Beta; Tidal masih Alpha. Berkas di komputer ini selalu bisa diputar.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Pustakamu dan katalog. Berfungsi baik; pemutar tersembunyi tetap Chromium penuh.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Belum tersedia di macOS: butuh tanda tangan yang sedang ditunggu Vinilo. Sampai saat itu, Mac hanya memutar pratinjau 90 detik.
+This computer	Komputer ini
+Files you open, and folders you drop on Vinilo	Berkas yang kamu buka, dan folder yang kamu seret ke Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Pustaka dan pencarian setelah masuk. Pemutaran asli memerlukan Spotify Premium.
+YouTube Music (Beta)	YouTube Music (Beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Pustaka dan pencarian setelah masuk. Audio berasal dari YouTube Music sendiri.
+Tidal (Alpha)	Tidal (Alpha)
+Search after you sign in. Playback still goes through yt-dlp.	Pencarian setelah masuk. Pemutaran tetap melalui yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Kamu bisa mengubahnya nanti di Preferensi. Sumber Beta berfungsi; Alpha bisa dipakai tetapi belum selesai. Spotify Premium diputar lewat librespot; tanpanya, yt-dlp menjadi cadangan.
+Could not switch source while another Vinilo window is open.	Tidak bisa mengganti sumber selagi jendela Vinilo lain terbuka.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Masuk agar Vinilo bisa memakai sesimu dengan katalog ini. Sebuah jendela akan terbuka, sama seperti Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Setelah masuk, cari lagu dan klik. YouTube Music lebih memilih audio InnerTube; Tidal tetap memerlukan yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp tidak ada di PATH. YouTube Music tetap bisa diputar dari InnerTube bila memungkinkan. Tidal memerlukan yt-dlp dan ffmpeg: brew install yt-dlp ffmpeg di macOS, paket distribusimu di Linux.
+Sign In	Masuk
+Choose another source	Pilih sumber lain
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Halaman masuk akan terbuka di jendela terpisah, termasuk verifikasi dua langkah jika akunmu memakainya. Halaman ini tertutup setelah kamu masuk.
+Done	Selesai
+Open in browser	Buka di peramban
+Sign in in the browser window that just opened, then come back and press Done.	Masuk di jendela peramban yang baru terbuka, lalu kembali dan tekan Selesai.
+Sign out of this catalogue?	Keluar dari katalog ini?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo akan melupakan sesi ini. Masuk lagi akan membuka jendela login kembali.
+Find a Spotify track and click it to play.	Cari lagu Spotify lalu klik untuk memutarnya.
+Find a YouTube Music track and click it to play.	Cari lagu YouTube Music lalu klik untuk memutarnya.
+Find a Tidal track and click it to play.	Cari lagu Tidal lalu klik untuk memutarnya.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Buka berkas audio dengan Vinilo, seret folder ke jendela, atau jadikan Vinilo pemutar musik bawaan di Pengaturan GNOME.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Lagu, album, dan daftar putar yang kamu sukai dari akun ini akan muncul di sini. Jika tetap kosong, masuk lagi dari menu.
+Notifications	Notifikasi
+Notify on track change	Beri tahu saat lagu berganti
+When a new song starts and Vinilo is not in focus	Saat lagu baru dimulai dan Vinilo tidak sedang aktif
+Welcome to Vinilo	Selamat datang di Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo memutar pustaka Apple Music-mu secara asli di Linux. Diperlukan langganan Apple Music yang aktif.
+Sign In to Apple Music	Masuk ke Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Halaman masuk Apple akan terbuka di jendela terpisah, termasuk verifikasi dua langkah jika akunmu memakainya. Halaman ini tertutup permanen setelah kamu masuk.
+Sign out of Apple Music?	Keluar dari Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo akan melupakan sesi ini. Masuk lagi akan membuka jendela login Apple kembali.
+Cancel	Batal
+Starting the playback engine	Memulai mesin pemutaran
+Connecting to Apple Music	Menghubungkan ke Apple Music
+Playback unavailable	Pemutaran tidak tersedia
+Ready	Siap
+Nothing playing	Tidak ada yang diputar
+Search Apple Music	Cari di Apple Music
+Find songs from the whole catalogue, not just your library.	Temukan lagu dari seluruh katalog, bukan hanya pustakamu.
+Search Spotify	Cari di Spotify
+Search YouTube Music	Cari di YouTube Music
+Search Tidal	Cari di Tidal
+Nothing here yet	Belum ada apa-apa di sini
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo menyegarkan pustakamu setelah masuk. Gunakan Muat Ulang untuk mencoba lagi. Kamu juga bisa membuka berkas di komputer ini — Vinilo juga memutarnya.
+No matches	Tidak ada yang cocok
+Loading your library	Memuat pustakamu
+Loading your albums	Memuat album-mu
+Loading your artists	Memuat artis-mu
+Loading your playlists	Memuat daftar putar-mu
+Searching Apple Music	Mencari di Apple Music
+Search your library	Cari di pustakamu
+Search albums	Cari album
+Search artists	Cari artis
+Search playlists	Cari daftar putar
+Title	Judul
+Artist	Artis
+Album	Album
+Year	Tahun
+Recently Updated	Baru Diperbarui
+_Reverse Order	_Urutan Terbalik
+Everything	Semua
+Could not load this page	Halaman ini tidak dapat dimuat
+Pin Playlists	Sematkan Daftar Putar
+Pin a playlist	Sematkan daftar putar
+Pin All	Sematkan Semua
+Unpin All	Lepas Semua Sematan
+_Add to the Sidebar	_Tambahkan ke Bilah Sisi
+_Remove from the Sidebar	_Hapus dari Bilah Sisi
+Unavailable	Tidak tersedia
+Your library has no playlists yet, or it has not finished loading.	Pustakamu belum punya daftar putar, atau belum selesai dimuat.
+General	Umum
+Play or pause	Putar atau jeda
+Next track	Lagu berikutnya
+Previous track	Lagu sebelumnya
+Volume up	Naikkan volume
+Volume down	Turunkan volume
+Close the window	Tutup jendela
+Toggle the sidebar	Tampilkan/sembunyikan bilah sisi
+Toggle the queue	Tampilkan/sembunyikan antrean
+Preferences	Preferensi
+Keyboard shortcuts	Pintasan papan ketik
+Quit	Keluar
+1 earlier	1 sebelumnya
+Hide the tracks before this one	Sembunyikan lagu sebelum ini
+Show the tracks before this one	Tampilkan lagu sebelum ini
+1 track	1 lagu
+album	album
+artist	artis
+playlist	daftar putar
+song	lagu
+songs	lagu
+This album has no songs.	Album ini tidak memiliki lagu.
+This artist has no albums.	Artis ini tidak memiliki album.
+This playlist has no songs.	Daftar putar ini tidak memiliki lagu.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Pemutar musik asli untuk Linux dan macOS.\n\nApple Music diputar melalui pemutar MusicKit Apple dengan Widevine CDM dari Google, dalam proses pembantu tersembunyi. Berkas di komputer ini diputar secara asli. Spotify diputar melalui librespot dengan Premium; YouTube Music (Beta) lebih memilih audio InnerTube; Tidal (Alpha) masih memakai yt-dlp. Setiap katalog menyimpan masuk berbasis cookie untuk pustaka dan pencarian.
+Refreshing library…	Menyegarkan pustaka…
+Adding to your library…	Menambahkan ke pustakamu…
+Favouriting…	Menambahkan ke favorit…
+Removing from your library…	Menghapus dari pustakamu…
+Removing favourite…	Menghapus favorit…
+That track is no longer in the queue	Lagu itu tidak lagi ada di antrean
+Nothing here can be streamed	Tidak ada yang di sini bisa di-streaming
+Liked Songs	Lagu yang Disukai
+Your Top Tracks	Lagu Teratasmu
+Spotify is not signed in. Open Sign In from the menu and log in again.	Kamu belum masuk ke Spotify. Buka Masuk dari menu dan masuk lagi.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify tidak menerbitkan token. Masuk lagi dari menu jika ini terus terjadi.
+Could not keep the session. Stay on the signed-in page, then press Done.	Sesi tidak bisa dipertahankan. Tetap di halaman masuk, lalu tekan Selesai.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Pustaka katalog ini tidak dapat dimuat. Coba Segarkan, atau masuk lagi jika sumber ini memerlukannya.
+None of these tracks are available to stream	Tidak ada lagu-lagu ini yang tersedia untuk di-streaming
+Another Vinilo client is still open	Klien Vinilo lain masih terbuka
+Those tracks belong to another music source	Lagu-lagu itu milik sumber musik lain
+Can't add Apple Music tracks to a file that's playing	Lagu Apple Music tidak bisa ditambahkan ke berkas yang sedang diputar
+Can't remove the track that's playing	Lagu yang sedang diputar tidak bisa dihapus
+Not signed in yet	Belum masuk
+Playback stopped responding — the player was restarted	Pemutaran berhenti merespons — pemutar dimulai ulang
+No cache directory	Direktori cache tidak ada
+That track is not on the Spotify queue	Lagu itu tidak ada di antrean Spotify
+Spotify Premium is required for native playback	Spotify Premium diperlukan untuk pemutaran asli
+That is not a Spotify track	Itu bukan lagu Spotify
+The Spotify queue is empty	Antrean Spotify kosong
+Spotify asked us to wait. Try Reload in a minute.	Spotify meminta kami menunggu. Coba Muat Ulang sebentar lagi.
+Spotify did not answer in time. Try again.	Spotify tidak merespons tepat waktu. Coba lagi.
+Spotify's catalogue API changed. Sign in again, then Reload.	API katalog Spotify berubah. Masuk lagi, lalu Muat Ulang.
+New _playlist	_Daftar Putar Baru
+New playlist	Daftar putar baru
+Playlist name	Nama daftar putar
+Create	Buat
+Add to _playlist	Tambahkan ke _daftar putar
+Creating playlist…	Membuat daftar putar…
+Adding to playlist…	Menambahkan ke daftar putar…
+That item belongs to another music source.	Item itu milik sumber musik lain.
+Lyrics	Lirik
+Loading lyrics…	Memuat lirik…
+No lyrics for this song	Tidak ada lirik untuk lagu ini
+{n} earlier	{n} sebelumnya
+{n} tracks	{n} lagu
+{n} plays	{n} pemutaran
+{n} views	{n} tayangan
+Sign In to {name}	Masuk ke {name}
+Searching {name}	Mencari di {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Tidak ada di pustakamu yang cocok dengan “{query}”. Coba cari di Apple Music.
+No album in your library matches “{query}”.	Tidak ada album di pustakamu yang cocok dengan “{query}”.
+No artist in your library matches “{query}”.	Tidak ada artis di pustakamu yang cocok dengan “{query}”.
+No playlist in your library matches “{query}”.	Tidak ada daftar putar di pustakamu yang cocok dengan “{query}”.
+{name} has nothing matching “{query}”.	{name} tidak punya yang cocok dengan “{query}”.
+1 album	1 album
+{n} albums	{n} album
+Playlist	Daftar Putar
+Vinilo {version} is available	Vinilo {version} tersedia
+A new version of Vinilo is ready to install.	Versi baru Vinilo siap dipasang.
+Install and restart	Pasang dan mulai ulang
+Later	Nanti
+View release	Lihat rilis
+Downloading Vinilo {version}…	Mengunduh Vinilo {version}…
+Installing Vinilo {version} and restarting…	Memasang Vinilo {version} dan memulai ulang…
+Vinilo is up to date ({version}).	Vinilo sudah mutakhir ({version}).
+Could not check for updates: {why}	Tidak dapat memeriksa pembaruan: {why}
+The update was not installed: {why}	Pembaruan tidak terpasang: {why}
+The last update was not installed. {reason}	Pembaruan terakhir tidak terpasang. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo tidak tertutup tepat waktu, jadi tidak ada yang diubah.
+The downloaded disk image could not be opened.	Citra disk yang diunduh tidak dapat dibuka.
+The downloaded disk image does not contain Vinilo.	Citra disk yang diunduh tidak berisi Vinilo.
+The new version could not be copied next to the installed one.	Versi baru tidak dapat disalin di samping versi yang terpasang.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS tidak mengizinkan penggantian aplikasi. Izinkan Vinilo di Pengaturan Sistem → Privasi & Keamanan → Manajemen Aplikasi, atau pasang citra disk secara manual.
+The update helper stopped unexpectedly.	Pembantu pembaruan berhenti secara tidak terduga.
+Sign Out	Keluar Akun

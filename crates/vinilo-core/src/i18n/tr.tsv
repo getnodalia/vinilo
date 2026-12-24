@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Ara
+Songs	Şarkılar
+Albums	Albümler
+Artists	Sanatçılar
+Playlists	Çalma listeleri
+Listen Now	Şimdi dinle
+Listening	Dinleme
+No listening history yet	Henüz dinleme geçmişi yok
+Play something and it will show up here.	Bir şey çal, burada görünecek.
+Time listened	Dinleme süresi
+Most played	En çok çalınanlar
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Atlarken veya ilerlerken katalog parçalarını üst üste bindir.
+Playback	Oynatma
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Ses düzeyi — şarkıcıyı kaldırmak için azalt (katalog / yerel)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Dinlemelerini Last.fm'e gönder, böylece dinleme istatistiklerin çevrimiçi de seninle gelsin. last.fm/api/account/create adresinde bir API hesabı oluştur, anahtarı ve paylaşılan sırrı yapıştır, sonra bağlan.
+API key	API anahtarı
+Shared secret	Paylaşılan sır
+Connect	Bağlan
+Connected as {}	{} olarak bağlı
+Disconnect	Bağlantıyı kes
+I authorized Vinilo	Vinilo'ya izin verdim
+Authorize Vinilo in the browser, then come back here.	Tarayıcıda Vinilo'ya izin ver, sonra buraya dön.
+Last.fm could not connect	Last.fm'e bağlanılamadı
+Recently Played	Son çalınanlar
+Made for You	Senin için
+Songs for You	Senin için şarkılar
+Recently Added	Son eklenenler
+Charts	Listeler
+Loading recommendations	Öneriler yükleniyor
+Nothing to discover yet	Henüz keşfedilecek bir şey yok
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Bir şey çal, Vinilo bunu burada, bu kaynağın önerdiği çalma listeleri ve şarkılarla birlikte gösterecek.
+Library	Kitaplık
+All	Tümü
+Queue	Sıra
+Apple Music	Apple Music
+Main Menu	Ana menü
+Toggle Sidebar	Kenar çubuğunu aç/kapat
+Show sidebar	Kenar çubuğunu göster
+Hide sidebar	Kenar çubuğunu gizle
+Reload	Yenile
+Sort	Sırala
+What to search for	Neyi ara
+Play	Çal
+Pause	Duraklat
+Shuffle	Karışık
+Repeat	Tekrarla
+Repeat: off	Tekrar: kapalı
+Repeat: all	Tekrar: tümü
+Repeat: this track	Tekrar: bu parça
+Previous	Önceki
+Next	Sonraki
+Volume	Ses
+Clear the queue	Sırayı temizle
+Nothing queued	Sırada bir şey yok
+Remove from queue	Sıradan kaldır
+Track options	Parça seçenekleri
+Play _Next	_Sonraki olarak çal
+Add to _Queue	_Sıraya ekle
+Add to _Library	_Kitaplığa ekle
+_Remove from Library	Kitaplıktan _kaldır
+_Favourite	_Favorilere ekle
+Remove _Favourite	Favorilerden _kaldır
+Go to _Album	_Albüme git
+Go to A_rtist	Sanatçıya _git
+_Preferences	_Tercihler
+_Keyboard Shortcuts	_Klavye kısayolları
+_About Vinilo	Vinilo _hakkında
+Check for _Updates…	_Güncellemeleri denetle…
+Check for updates	Güncellemeleri denetle
+Once a day when Vinilo starts. Nothing is installed without asking	Vinilo başladığında günde bir kez. Sormadan hiçbir şey yüklenmez
+_Sign Out	Oturumu _kapat
+_Quit	_Çık
+View	Görünüm
+Window	Pencere
+Help	Yardım
+Play or Pause	Çal veya duraklat
+Volume Up	Sesi artır
+Volume Down	Sesi azalt
+Close Window	Pencereyi kapat
+Appearance	Görünüm
+Theme	Tema
+Follow System	Sistemi izle
+Light	Açık
+Dark	Koyu
+Accent Colour	Vurgu rengi
+Nodalia Teal	Nodalia turkuazı
+Apple Music Red	Apple Music kırmızısı
+Blue	Mavi
+Purple	Mor
+Green	Yeşil
+Orange	Turuncu
+Colour from the cover	Kapaktan renk
+A wash of the album's main colour behind the player	Oynatıcının arkasında albümün ana renginden hafif bir ton
+Tint from music source	Müzik kaynağından renk
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music kırmızısı, Spotify yeşili, YouTube kırmızısı, Tidal camgöbeği
+Desktop window controls	Masaüstü pencere denetimleri
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Nodalia yerine masaüstünün küçültme, büyütme ve kapatma düğmelerini kullan. Vinilo yeniden başlatıldıktan sonra uygulanır
+Language	Dil
+Interface language. Takes effect immediately.	Arayüz dili. Hemen uygulanır.
+System	Sistem
+Music source	Müzik kaynağı
+Where Vinilo searches and plays.	Vinilo'nun nerede arayıp çalacağı.
+Where is your music?	Müziğin nerede?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Bir katalog seç. Apple Music ve Spotify hazır; YouTube Music Beta aşamasında. Tidal Alfa aşamasında. Bu bilgisayardaki dosyalar her zaman çalınır.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Kitaplığın ve katalog. İyi çalışıyor; gizli oynatıcı yine de tam bir Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Henüz macOS'te değil: Vinilo'nun beklediği bir imza gerekiyor. O zamana kadar bir Mac yalnızca 90 saniyelik önizlemeleri çalar.
+This computer	Bu bilgisayar
+Files you open, and folders you drop on Vinilo	Açtığın dosyalar ve Vinilo'ya sürüklediğin klasörler
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Giriş yaptıktan sonra kitaplık ve arama. Yerel ses için Spotify Premium gerekir.
+YouTube Music (Beta)	YouTube Music (Beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Giriş yaptıktan sonra kitaplık ve arama. Ses doğrudan YouTube Music'ten gelir.
+Tidal (Alpha)	Tidal (Alfa)
+Search after you sign in. Playback still goes through yt-dlp.	Giriş yaptıktan sonra arama. Oynatma yine yt-dlp üzerinden yapılır.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Bunu daha sonra Tercihler'den değiştirebilirsin. Beta kaynakları çalışır; Alfa kullanılabilir ama tamamlanmış değil. Spotify Premium librespot ile çalar; Premium yoksa yedek olarak yt-dlp kullanılır.
+Could not switch source while another Vinilo window is open.	Başka bir Vinilo penceresi açıkken kaynak değiştirilemiyor.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Vinilo'nun bu katalogla oturumunu kullanabilmesi için giriş yap. Apple Music'teki gibi bir pencere açılır.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Giriş yaptıktan sonra bir şarkı ara ve üzerine tıkla. YouTube Music InnerTube sesini tercih eder; Tidal yine de yt-dlp gerektirir.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp PATH üzerinde değil. Mümkün olduğunda YouTube Music yine InnerTube'dan çalabilir. Tidal, yt-dlp ve ffmpeg gerektirir: macOS'te brew install yt-dlp ffmpeg, Linux'ta dağıtımının paketleri.
+Sign In	Giriş yap
+Choose another source	Başka bir kaynak seç
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Giriş sayfası ayrı bir pencerede açılır; hesabın kullanıyorsa iki adımlı doğrulama da dahil. İçeri girdiğinde kapanır.
+Done	Bitti
+Open in browser	Tarayıcıda aç
+Sign in in the browser window that just opened, then come back and press Done.	Az önce açılan tarayıcı penceresinde giriş yap, sonra geri dön ve Bitti'ye bas.
+Sign out of this catalogue?	Bu katalogdan çıkış yapılsın mı?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo bu oturumu unutacak. Yeniden giriş yapmak giriş penceresini tekrar açar.
+Find a Spotify track and click it to play.	Bir Spotify parçası bul ve çalmak için tıkla.
+Find a YouTube Music track and click it to play.	Bir YouTube Music parçası bul ve çalmak için tıkla.
+Find a Tidal track and click it to play.	Bir Tidal parçası bul ve çalmak için tıkla.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Vinilo ile bir ses dosyası aç, pencereye bir klasör sürükle ya da GNOME Ayarları'nda Vinilo'yu müzik için varsayılan oynatıcı olarak ayarla.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Bu hesaptaki beğenilen şarkılar, albümler ve çalma listeleri burada görünür. Burası boş kalırsa menüden yeniden giriş yap.
+Notifications	Bildirimler
+Notify on track change	Parça değişince bildir
+When a new song starts and Vinilo is not in focus	Yeni bir şarkı başladığında ve Vinilo odakta değilken
+Welcome to Vinilo	Vinilo'ya hoş geldin
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo, Apple Music kitaplığını Linux'ta yerel olarak çalar. Etkin bir Apple Music aboneliği gerekir.
+Sign In to Apple Music	Apple Music'e giriş yap
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Apple'ın kendi giriş sayfası ayrı bir pencerede açılır; hesabın kullanıyorsa iki adımlı doğrulama da dahil. İçeri girdiğinde kalıcı olarak kapanır.
+Sign out of Apple Music?	Apple Music oturumu kapatılsın mı?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo bu oturumu unutacak. Yeniden giriş yapmak Apple'ın giriş penceresini tekrar açar.
+Cancel	İptal
+Starting the playback engine	Oynatma motoru başlatılıyor
+Connecting to Apple Music	Apple Music'e bağlanılıyor
+Playback unavailable	Oynatma kullanılamıyor
+Ready	Hazır
+Nothing playing	Çalan bir şey yok
+Search Apple Music	Apple Music'te ara
+Find songs from the whole catalogue, not just your library.	Yalnızca kitaplığında değil, tüm katalogda şarkı bul.
+Search Spotify	Spotify'da ara
+Search YouTube Music	YouTube Music'te ara
+Search Tidal	Tidal'da ara
+Nothing here yet	Burada henüz bir şey yok
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo giriş yaptıktan sonra kitaplığını yeniler. Yeniden denemek için Yenile'yi kullan. Bu bilgisayardaki bir dosyayı da açabilirsin — Vinilo bunları da çalar.
+No matches	Eşleşme yok
+Loading your library	Kitaplığın yükleniyor
+Loading your albums	Albümlerin yükleniyor
+Loading your artists	Sanatçıların yükleniyor
+Loading your playlists	Çalma listelerin yükleniyor
+Searching Apple Music	Apple Music'te aranıyor
+Search your library	Kitaplığında ara
+Search albums	Albüm ara
+Search artists	Sanatçı ara
+Search playlists	Çalma listesi ara
+Title	Başlık
+Artist	Sanatçı
+Album	Albüm
+Year	Yıl
+Recently Updated	Son güncellenenler
+_Reverse Order	_Ters sıra
+Everything	Tümü
+Could not load this page	Bu sayfa yüklenemedi
+Pin Playlists	Çalma listelerini sabitle
+Pin a playlist	Bir çalma listesini sabitle
+Pin All	Tümünü sabitle
+Unpin All	Tümünün sabitlemesini kaldır
+_Add to the Sidebar	Kenar çubuğuna _ekle
+_Remove from the Sidebar	Kenar çubuğundan _kaldır
+Unavailable	Kullanılamıyor
+Your library has no playlists yet, or it has not finished loading.	Kitaplığında henüz çalma listesi yok ya da yükleme bitmedi.
+General	Genel
+Play or pause	Çal veya duraklat
+Next track	Sonraki parça
+Previous track	Önceki parça
+Volume up	Sesi artır
+Volume down	Sesi azalt
+Close the window	Pencereyi kapat
+Toggle the sidebar	Kenar çubuğunu aç/kapat
+Toggle the queue	Sırayı aç/kapat
+Preferences	Tercihler
+Keyboard shortcuts	Klavye kısayolları
+Quit	Çık
+1 earlier	1 önce
+Hide the tracks before this one	Bundan önceki parçaları gizle
+Show the tracks before this one	Bundan önceki parçaları göster
+1 track	1 parça
+album	albüm
+artist	sanatçı
+playlist	çalma listesi
+song	şarkı
+songs	şarkı
+This album has no songs.	Bu albümde şarkı yok.
+This artist has no albums.	Bu sanatçının albümü yok.
+This playlist has no songs.	Bu çalma listesinde şarkı yok.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Linux ve macOS için yerel bir müzik oynatıcısı.\n\nApple Music, gizli bir yardımcı süreçte Google'ın Widevine CDM'siyle Apple'ın MusicKit oynatıcısı üzerinden çalar. Bu bilgisayardaki dosyalar yerel olarak çalar. Premium'un varsa Spotify librespot ile çalar; YouTube Music (Beta) InnerTube sesini tercih eder; Tidal (Alfa) yine yt-dlp kullanır. Her katalog, kitaplık ve arama için çerez tabanlı bir oturumu korur.
+Refreshing library…	Kitaplık yenileniyor…
+Adding to your library…	Kitaplığına ekleniyor…
+Favouriting…	Favorilere ekleniyor…
+Removing from your library…	Kitaplığından kaldırılıyor…
+Removing favourite…	Favorilerden kaldırılıyor…
+That track is no longer in the queue	Bu parça artık sırada değil
+Nothing here can be streamed	Burada hiçbir şey akış olarak çalınamaz
+Liked Songs	Beğenilen şarkılar
+Your Top Tracks	En çok çaldıkların
+Spotify is not signed in. Open Sign In from the menu and log in again.	Spotify'a giriş yapılmamış. Menüden Giriş yap'ı aç ve yeniden giriş yap.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify bir belirteç veremedi. Bu devam ederse menüden yeniden giriş yap.
+Could not keep the session. Stay on the signed-in page, then press Done.	Oturum sürdürülemedi. Giriş yapılmış sayfada kal, sonra Bitti'ye bas.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Bu kataloğun kitaplığı yüklenemedi. Yenile'yi dene ya da bu kaynak gerektiriyorsa yeniden giriş yap.
+None of these tracks are available to stream	Bu parçaların hiçbiri akış olarak çalınamaz
+Another Vinilo client is still open	Başka bir Vinilo istemcisi hâlâ açık
+Those tracks belong to another music source	Bu parçalar başka bir müzik kaynağına ait
+Can't add Apple Music tracks to a file that's playing	Apple Music parçaları çalan bir dosyaya eklenemez
+Can't remove the track that's playing	Çalan parça kaldırılamaz
+Not signed in yet	Henüz giriş yapılmadı
+Playback stopped responding — the player was restarted	Oynatma yanıt vermeyi bıraktı — oynatıcı yeniden başlatıldı
+No cache directory	Önbellek klasörü yok
+That track is not on the Spotify queue	Bu parça Spotify sırasında değil
+Spotify Premium is required for native playback	Yerel oynatma için Spotify Premium gerekir
+That is not a Spotify track	Bu bir Spotify parçası değil
+The Spotify queue is empty	Spotify sırası boş
+Spotify asked us to wait. Try Reload in a minute.	Spotify bizden beklememizi istedi. Bir dakika sonra Yenile'yi dene.
+Spotify did not answer in time. Try again.	Spotify zamanında yanıt vermedi. Yeniden dene.
+Spotify's catalogue API changed. Sign in again, then Reload.	Spotify'ın katalog API'si değişti. Yeniden giriş yap, sonra Yenile.
+New _playlist	Yeni _çalma listesi
+New playlist	Yeni çalma listesi
+Playlist name	Çalma listesi adı
+Create	Oluştur
+Add to _playlist	_Çalma listesine ekle
+Creating playlist…	Çalma listesi oluşturuluyor…
+Adding to playlist…	Çalma listesine ekleniyor…
+That item belongs to another music source.	Bu öğe başka bir müzik kaynağına ait.
+Lyrics	Şarkı sözleri
+Loading lyrics…	Şarkı sözleri yükleniyor…
+No lyrics for this song	Bu şarkının sözü yok
+{n} earlier	{n} önce
+{n} tracks	{n} parça
+{n} plays	{n} çalma
+{n} views	{n} görüntüleme
+Sign In to {name}	{name} hesabına giriş yap
+Searching {name}	{name} aranıyor
+Nothing in your library matches “{query}”. Try searching Apple Music.	Kitaplığında “{query}” ile eşleşen bir şey yok. Apple Music'te aramayı dene.
+No album in your library matches “{query}”.	Kitaplığında “{query}” ile eşleşen bir albüm yok.
+No artist in your library matches “{query}”.	Kitaplığında “{query}” ile eşleşen bir sanatçı yok.
+No playlist in your library matches “{query}”.	Kitaplığında “{query}” ile eşleşen bir çalma listesi yok.
+{name} has nothing matching “{query}”.	{name} içinde “{query}” ile eşleşen bir şey yok.
+1 album	1 albüm
+{n} albums	{n} albüm
+Playlist	Çalma listesi
+Vinilo {version} is available	Vinilo {version} kullanılabilir
+A new version of Vinilo is ready to install.	Vinilo'nun yeni bir sürümü yüklenmeye hazır.
+Install and restart	Yükle ve yeniden başlat
+Later	Daha sonra
+View release	Sürümü görüntüle
+Downloading Vinilo {version}…	Vinilo {version} indiriliyor…
+Installing Vinilo {version} and restarting…	Vinilo {version} yükleniyor ve yeniden başlatılıyor…
+Vinilo is up to date ({version}).	Vinilo güncel ({version}).
+Could not check for updates: {why}	Güncellemeler denetlenemedi: {why}
+The update was not installed: {why}	Güncelleme yüklenmedi: {why}
+The last update was not installed. {reason}	Son güncelleme yüklenmedi. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo zamanında kapanmadı, bu yüzden hiçbir şey değiştirilmedi.
+The downloaded disk image could not be opened.	İndirilen disk görüntüsü açılamadı.
+The downloaded disk image does not contain Vinilo.	İndirilen disk görüntüsü Vinilo içermiyor.
+The new version could not be copied next to the installed one.	Yeni sürüm, yüklü olanın yanına kopyalanamadı.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS uygulamanın değiştirilmesine izin vermedi. Sistem Ayarları → Gizlilik ve Güvenlik → Uygulama Yönetimi altında Vinilo'ya izin ver veya disk görüntüsünü elle yükle.
+The update helper stopped unexpectedly.	Güncelleme yardımcısı beklenmedik şekilde durdu.
+Sign Out	Oturumu kapat

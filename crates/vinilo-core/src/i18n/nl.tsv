@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Zoeken
+Songs	Nummers
+Albums	Albums
+Artists	Artiesten
+Playlists	Afspeellijsten
+Listen Now	Nu luisteren
+Listening	Luisteren
+No listening history yet	Nog geen luistergeschiedenis
+Play something and it will show up here.	Speel iets af, dan verschijnt het hier.
+Time listened	Geluisterde tijd
+Most played	Meest afgespeeld
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Overlap catalogusnummers bij overslaan of doorgaan.
+Playback	Afspelen
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Stemniveau — draai omlaag om de zanger te verwijderen (catalogus / lokaal)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Stuur afspeelgegevens naar Last.fm, zodat je luisterstatistieken je online blijven volgen. Maak een API-account aan op last.fm/api/account/create, plak de sleutel en het gedeelde geheim en maak verbinding.
+API key	API-sleutel
+Shared secret	Gedeeld geheim
+Connect	Verbinden
+Connected as {}	Verbonden als {}
+Disconnect	Verbinding verbreken
+I authorized Vinilo	Ik heb Vinilo geautoriseerd
+Authorize Vinilo in the browser, then come back here.	Autoriseer Vinilo in de browser en kom daarna hier terug.
+Last.fm could not connect	Last.fm kon geen verbinding maken
+Recently Played	Recent afgespeeld
+Made for You	Voor jou samengesteld
+Songs for You	Nummers voor jou
+Recently Added	Recent toegevoegd
+Charts	Hitlijsten
+Loading recommendations	Aanbevelingen laden
+Nothing to discover yet	Nog niets om te ontdekken
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Speel iets af en Vinilo toont het hier, samen met afspeellijsten en nummers die deze bron aanbeveelt.
+Library	Bibliotheek
+All	Alles
+Queue	Wachtrij
+Apple Music	Apple Music
+Main Menu	Hoofdmenu
+Toggle Sidebar	Zijbalk wisselen
+Show sidebar	Zijbalk tonen
+Hide sidebar	Zijbalk verbergen
+Reload	Vernieuwen
+Sort	Sorteren
+What to search for	Waarnaar zoeken
+Play	Afspelen
+Pause	Pauzeren
+Shuffle	Willekeurig
+Repeat	Herhalen
+Repeat: off	Herhalen: uit
+Repeat: all	Herhalen: alles
+Repeat: this track	Herhalen: dit nummer
+Previous	Vorige
+Next	Volgende
+Volume	Volume
+Clear the queue	Wachtrij leegmaken
+Nothing queued	Niets in de wachtrij
+Remove from queue	Uit wachtrij verwijderen
+Track options	Nummeropties
+Play _Next	Speel _volgende
+Add to _Queue	Toevoegen aan _wachtrij
+Add to _Library	Toevoegen aan _bibliotheek
+_Remove from Library	_Verwijderen uit bibliotheek
+_Favourite	_Favoriet
+Remove _Favourite	_Favoriet verwijderen
+Go to _Album	Naar _album gaan
+Go to A_rtist	Naar _artiest gaan
+_Preferences	_Voorkeuren
+_Keyboard Shortcuts	_Sneltoetsen
+_About Vinilo	_Over Vinilo
+Check for _Updates…	Controleren op _updates…
+Check for updates	Controleren op updates
+Once a day when Vinilo starts. Nothing is installed without asking	Eén keer per dag wanneer Vinilo start. Er wordt niets geïnstalleerd zonder te vragen
+_Sign Out	_Afmelden
+_Quit	_Afsluiten
+View	Weergave
+Window	Venster
+Help	Help
+Play or Pause	Afspelen of pauzeren
+Volume Up	Volume omhoog
+Volume Down	Volume omlaag
+Close Window	Venster sluiten
+Appearance	Uiterlijk
+Theme	Thema
+Follow System	Systeem volgen
+Light	Licht
+Dark	Donker
+Accent Colour	Accentkleur
+Nodalia Teal	Nodalia-groenblauw
+Apple Music Red	Apple Music-rood
+Blue	Blauw
+Purple	Paars
+Green	Groen
+Orange	Oranje
+Colour from the cover	Kleur van de hoes
+A wash of the album's main colour behind the player	Een waas van de belangrijkste kleur van het album achter de speler
+Tint from music source	Kleur van muziekbron
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music-rood, Spotify-groen, YouTube-rood, Tidal-cyaan
+Desktop window controls	Vensterknoppen van het bureaublad
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Gebruik de minimaliseer-, maximaliseer- en sluitknoppen van je bureaublad in plaats van die van Nodalia. Geldt na het herstarten van Vinilo
+Language	Taal
+Interface language. Takes effect immediately.	Taal van de interface. Wordt meteen toegepast.
+System	Systeem
+Music source	Muziekbron
+Where Vinilo searches and plays.	Waar Vinilo zoekt en afspeelt.
+Where is your music?	Waar is je muziek?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Kies een catalogus. Apple Music en Spotify zijn klaar; YouTube Music is Beta. Tidal is Alpha. Bestanden op deze computer worden altijd afgespeeld.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Je bibliotheek en de catalogus. Werkt goed; de verborgen speler is nog steeds een volledige Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Nog niet op macOS: er is een handtekening nodig waar Vinilo op wacht. Tot die tijd speelt een Mac alleen previews van 90 seconden af.
+This computer	Deze computer
+Files you open, and folders you drop on Vinilo	Bestanden die je opent en mappen die je op Vinilo zet
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Bibliotheek en zoeken na aanmelden. Native audio vereist Spotify Premium.
+YouTube Music (Beta)	YouTube Music (Beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Bibliotheek en zoeken na aanmelden. Audio komt van YouTube Music zelf.
+Tidal (Alpha)	Tidal (Alpha)
+Search after you sign in. Playback still goes through yt-dlp.	Zoeken na aanmelden. Afspelen verloopt nog steeds via yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Je kunt dit later wijzigen in Voorkeuren. Beta-bronnen werken; Alpha is bruikbaar, maar niet af. Spotify Premium speelt af via librespot; zonder Premium is yt-dlp de terugvaloptie.
+Could not switch source while another Vinilo window is open.	Kan de bron niet wisselen terwijl een ander Vinilo-venster open is.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Meld je aan zodat Vinilo je sessie met deze catalogus kan gebruiken. Er opent een venster, net zoals bij Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Zoek na het aanmelden een nummer en klik erop. YouTube Music geeft de voorkeur aan InnerTube-audio; Tidal heeft nog steeds yt-dlp nodig.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp staat niet in PATH. YouTube Music speelt nog steeds af via InnerTube wanneer dat kan. Tidal heeft yt-dlp en ffmpeg nodig: brew install yt-dlp ffmpeg op macOS, de pakketten van je distributie op Linux.
+Sign In	Aanmelden
+Choose another source	Kies een andere bron
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	De aanmeldpagina opent in een apart venster, ook voor tweestapsverificatie als je account die gebruikt. Het sluit zodra je binnen bent.
+Done	Klaar
+Open in browser	Openen in browser
+Sign in in the browser window that just opened, then come back and press Done.	Meld je aan in het browservenster dat net is geopend, kom daarna terug en druk op Klaar.
+Sign out of this catalogue?	Afmelden bij deze catalogus?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo vergeet deze sessie. Opnieuw aanmelden opent het inlogvenster weer.
+Find a Spotify track and click it to play.	Zoek een Spotify-nummer en klik erop om af te spelen.
+Find a YouTube Music track and click it to play.	Zoek een YouTube Music-nummer en klik erop om af te spelen.
+Find a Tidal track and click it to play.	Zoek een Tidal-nummer en klik erop om af te spelen.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Open een audiobestand met Vinilo, zet een map op het venster, of stel Vinilo in als standaardspeler voor muziek in de GNOME-instellingen.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Gelikete nummers, albums en afspeellijsten van dit account verschijnen hier. Blijft dit leeg, meld je dan opnieuw aan via het menu.
+Notifications	Meldingen
+Notify on track change	Melden bij nummerwissel
+When a new song starts and Vinilo is not in focus	Wanneer een nieuw nummer begint en Vinilo niet op de voorgrond staat
+Welcome to Vinilo	Welkom bij Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo speelt je Apple Music-bibliotheek native af op Linux. Hiervoor heb je een actief Apple Music-abonnement nodig.
+Sign In to Apple Music	Aanmelden bij Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	De aanmeldpagina van Apple opent in een apart venster, ook voor tweestapsverificatie als je account die gebruikt. Het sluit definitief zodra je binnen bent.
+Sign out of Apple Music?	Afmelden bij Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo vergeet deze sessie. Opnieuw aanmelden opent het inlogvenster van Apple weer.
+Cancel	Annuleren
+Starting the playback engine	De afspeelengine wordt gestart
+Connecting to Apple Music	Verbinden met Apple Music
+Playback unavailable	Afspelen niet beschikbaar
+Ready	Gereed
+Nothing playing	Er wordt niets afgespeeld
+Search Apple Music	Apple Music doorzoeken
+Find songs from the whole catalogue, not just your library.	Zoek nummers in de hele catalogus, niet alleen in je bibliotheek.
+Search Spotify	Spotify doorzoeken
+Search YouTube Music	YouTube Music doorzoeken
+Search Tidal	Tidal doorzoeken
+Nothing here yet	Hier is nog niets
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo vernieuwt je bibliotheek na het aanmelden. Gebruik Vernieuwen om het opnieuw te proberen. Je kunt ook een bestand op deze computer openen — Vinilo speelt die ook af.
+No matches	Geen overeenkomsten
+Loading your library	Je bibliotheek wordt geladen
+Loading your albums	Je albums worden geladen
+Loading your artists	Je artiesten worden geladen
+Loading your playlists	Je afspeellijsten worden geladen
+Searching Apple Music	Apple Music wordt doorzocht
+Search your library	Je bibliotheek doorzoeken
+Search albums	Albums doorzoeken
+Search artists	Artiesten doorzoeken
+Search playlists	Afspeellijsten doorzoeken
+Title	Titel
+Artist	Artiest
+Album	Album
+Year	Jaar
+Recently Updated	Recent bijgewerkt
+_Reverse Order	_Omgekeerde volgorde
+Everything	Alles
+Could not load this page	Deze pagina kon niet worden geladen
+Pin Playlists	Afspeellijsten vastzetten
+Pin a playlist	Een afspeellijst vastzetten
+Pin All	Alles vastzetten
+Unpin All	Alles losmaken
+_Add to the Sidebar	Toevoegen aan de _zijbalk
+_Remove from the Sidebar	Verwijderen uit de _zijbalk
+Unavailable	Niet beschikbaar
+Your library has no playlists yet, or it has not finished loading.	Je bibliotheek heeft nog geen afspeellijsten, of het laden is nog niet klaar.
+General	Algemeen
+Play or pause	Afspelen of pauzeren
+Next track	Volgend nummer
+Previous track	Vorig nummer
+Volume up	Volume omhoog
+Volume down	Volume omlaag
+Close the window	Venster sluiten
+Toggle the sidebar	Zijbalk wisselen
+Toggle the queue	Wachtrij wisselen
+Preferences	Voorkeuren
+Keyboard shortcuts	Sneltoetsen
+Quit	Afsluiten
+1 earlier	1 eerder
+Hide the tracks before this one	Verberg de nummers vóór dit nummer
+Show the tracks before this one	Toon de nummers vóór dit nummer
+1 track	1 nummer
+album	album
+artist	artiest
+playlist	afspeellijst
+song	nummer
+songs	nummers
+This album has no songs.	Dit album heeft geen nummers.
+This artist has no albums.	Deze artiest heeft geen albums.
+This playlist has no songs.	Deze afspeellijst heeft geen nummers.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Een native muziekspeler voor Linux en macOS.\n\nApple Music speelt af via de MusicKit-speler van Apple met Google's Widevine CDM, in een verborgen hulpproces. Bestanden op deze computer spelen native af. Spotify speelt af via librespot als je Premium hebt; YouTube Music (Beta) geeft de voorkeur aan InnerTube-audio; Tidal (Alpha) gebruikt nog steeds yt-dlp. Elke catalogus houdt een cookie-aanmelding aan voor bibliotheek en zoeken.
+Refreshing library…	Bibliotheek vernieuwen…
+Adding to your library…	Toevoegen aan je bibliotheek…
+Favouriting…	Favoriet maken…
+Removing from your library…	Verwijderen uit je bibliotheek…
+Removing favourite…	Favoriet verwijderen…
+That track is no longer in the queue	Dat nummer staat niet meer in de wachtrij
+Nothing here can be streamed	Hier is niets te streamen
+Liked Songs	Gelikete nummers
+Your Top Tracks	Je topnummers
+Spotify is not signed in. Open Sign In from the menu and log in again.	Spotify is niet aangemeld. Open Aanmelden in het menu en log opnieuw in.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify gaf geen token uit. Meld je opnieuw aan via het menu als dit blijft gebeuren.
+Could not keep the session. Stay on the signed-in page, then press Done.	De sessie kon niet worden behouden. Blijf op de aangemelde pagina en druk daarna op Klaar.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	De bibliotheek van deze catalogus kon niet worden geladen. Probeer Vernieuwen, of meld je opnieuw aan als deze bron dat nodig heeft.
+None of these tracks are available to stream	Geen van deze nummers is beschikbaar om te streamen
+Another Vinilo client is still open	Een andere Vinilo-client is nog open
+Those tracks belong to another music source	Die nummers horen bij een andere muziekbron
+Can't add Apple Music tracks to a file that's playing	Apple Music-nummers kunnen niet worden toegevoegd aan een bestand dat wordt afgespeeld
+Can't remove the track that's playing	Het nummer dat wordt afgespeeld kan niet worden verwijderd
+Not signed in yet	Nog niet aangemeld
+Playback stopped responding — the player was restarted	Afspelen reageerde niet meer — de speler is opnieuw gestart
+No cache directory	Geen cachemap
+That track is not on the Spotify queue	Dat nummer staat niet in de Spotify-wachtrij
+Spotify Premium is required for native playback	Spotify Premium is nodig voor native afspelen
+That is not a Spotify track	Dat is geen Spotify-nummer
+The Spotify queue is empty	De Spotify-wachtrij is leeg
+Spotify asked us to wait. Try Reload in a minute.	Spotify vroeg ons te wachten. Probeer over een minuut Vernieuwen.
+Spotify did not answer in time. Try again.	Spotify reageerde niet op tijd. Probeer het opnieuw.
+Spotify's catalogue API changed. Sign in again, then Reload.	De catalogus-API van Spotify is gewijzigd. Meld je opnieuw aan en vernieuw daarna.
+New _playlist	Nieuwe _afspeellijst
+New playlist	Nieuwe afspeellijst
+Playlist name	Naam van afspeellijst
+Create	Maken
+Add to _playlist	Toevoegen aan _afspeellijst
+Creating playlist…	Afspeellijst wordt gemaakt…
+Adding to playlist…	Toevoegen aan afspeellijst…
+That item belongs to another music source.	Dat item hoort bij een andere muziekbron.
+Lyrics	Songtekst
+Loading lyrics…	Songtekst laden…
+No lyrics for this song	Geen songtekst voor dit nummer
+{n} earlier	{n} eerder
+{n} tracks	{n} nummers
+{n} plays	{n} keer afgespeeld
+{n} views	{n} weergaven
+Sign In to {name}	Aanmelden bij {name}
+Searching {name}	{name} doorzoeken
+Nothing in your library matches “{query}”. Try searching Apple Music.	Niets in je bibliotheek komt overeen met “{query}”. Probeer Apple Music te doorzoeken.
+No album in your library matches “{query}”.	Geen album in je bibliotheek komt overeen met “{query}”.
+No artist in your library matches “{query}”.	Geen artiest in je bibliotheek komt overeen met “{query}”.
+No playlist in your library matches “{query}”.	Geen afspeellijst in je bibliotheek komt overeen met “{query}”.
+{name} has nothing matching “{query}”.	{name} heeft niets dat overeenkomt met “{query}”.
+1 album	1 album
+{n} albums	{n} albums
+Playlist	Afspeellijst
+Vinilo {version} is available	Vinilo {version} is beschikbaar
+A new version of Vinilo is ready to install.	Een nieuwe versie van Vinilo staat klaar om te installeren.
+Install and restart	Installeren en opnieuw starten
+Later	Later
+View release	Release bekijken
+Downloading Vinilo {version}…	Vinilo {version} wordt gedownload…
+Installing Vinilo {version} and restarting…	Vinilo {version} wordt geïnstalleerd en opnieuw gestart…
+Vinilo is up to date ({version}).	Vinilo is up-to-date ({version}).
+Could not check for updates: {why}	Kan niet controleren op updates: {why}
+The update was not installed: {why}	De update is niet geïnstalleerd: {why}
+The last update was not installed. {reason}	De laatste update is niet geïnstalleerd. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo is niet op tijd afgesloten, dus er is niets gewijzigd.
+The downloaded disk image could not be opened.	De gedownloade schijfkopie kon niet worden geopend.
+The downloaded disk image does not contain Vinilo.	De gedownloade schijfkopie bevat geen Vinilo.
+The new version could not be copied next to the installed one.	De nieuwe versie kon niet naast de geïnstalleerde versie worden gekopieerd.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS stond niet toe dat de app werd vervangen. Sta Vinilo toe onder Systeeminstellingen → Privacy en beveiliging → App-beheer, of installeer de schijfkopie handmatig.
+The update helper stopped unexpectedly.	De updatehelper is onverwacht gestopt.
+Sign Out	Afmelden

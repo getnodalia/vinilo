@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Tìm kiếm
+Songs	Bài hát
+Albums	Album
+Artists	Nghệ sĩ
+Playlists	Danh sách phát
+Listen Now	Nghe ngay
+Listening	Đang nghe
+No listening history yet	Chưa có lịch sử nghe
+Play something and it will show up here.	Hãy phát một bài và bài đó sẽ hiện ở đây.
+Time listened	Thời gian nghe
+Most played	Phát nhiều nhất
+Crossfade	Chuyển tiếp mờ (Crossfade)
+Overlap catalogue tracks when skipping or advancing.	Chồng lấp các bài trong danh mục khi bỏ qua hoặc chuyển tiếp.
+Playback	Phát lại
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Mức giọng hát — giảm để loại bỏ giọng ca (danh mục / cục bộ)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Gửi lượt phát đến Last.fm để số liệu nghe của bạn theo bạn trên mạng. Tạo tài khoản API tại last.fm/api/account/create, dán khóa và shared secret, rồi kết nối.
+API key	Khóa API
+Shared secret	Bí mật dùng chung
+Connect	Kết nối
+Connected as {}	Đã kết nối với tên {}
+Disconnect	Ngắt kết nối
+I authorized Vinilo	Tôi đã cấp quyền cho Vinilo
+Authorize Vinilo in the browser, then come back here.	Cấp quyền cho Vinilo trong trình duyệt, rồi quay lại đây.
+Last.fm could not connect	Không thể kết nối Last.fm
+Recently Played	Phát gần đây
+Made for You	Dành cho bạn
+Songs for You	Bài hát dành cho bạn
+Recently Added	Mới thêm gần đây
+Charts	Bảng xếp hạng
+Loading recommendations	Đang tải đề xuất
+Nothing to discover yet	Chưa có gì để khám phá
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Hãy phát một bài và Vinilo sẽ hiển thị ở đây, cùng với danh sách phát và bài hát mà nguồn này gợi ý.
+Library	Thư viện
+All	Tất cả
+Queue	Hàng đợi
+Apple Music	Apple Music
+Main Menu	Menu chính
+Toggle Sidebar	Bật/tắt thanh bên
+Show sidebar	Hiện thanh bên
+Hide sidebar	Ẩn thanh bên
+Reload	Tải lại
+Sort	Sắp xếp
+What to search for	Tìm gì
+Play	Phát
+Pause	Tạm dừng
+Shuffle	Phát ngẫu nhiên
+Repeat	Lặp lại
+Repeat: off	Lặp lại: tắt
+Repeat: all	Lặp lại: tất cả
+Repeat: this track	Lặp lại: bài này
+Previous	Trước
+Next	Tiếp
+Volume	Âm lượng
+Clear the queue	Xóa hàng đợi
+Nothing queued	Không có gì trong hàng đợi
+Remove from queue	Xóa khỏi hàng đợi
+Track options	Tùy chọn bài hát
+Play _Next	Phát _tiếp theo
+Add to _Queue	Thêm vào _hàng đợi
+Add to _Library	Thêm vào _thư viện
+_Remove from Library	_Xóa khỏi thư viện
+_Favourite	_Yêu thích
+Remove _Favourite	Bỏ _yêu thích
+Go to _Album	Đến _album
+Go to A_rtist	Đến _nghệ sĩ
+_Preferences	_Tùy chọn
+_Keyboard Shortcuts	_Phím tắt
+_About Vinilo	_Giới thiệu về Vinilo
+Check for _Updates…	Kiểm tra _cập nhật…
+Check for updates	Kiểm tra cập nhật
+Once a day when Vinilo starts. Nothing is installed without asking	Mỗi ngày một lần khi Vinilo khởi động. Không cài đặt gì nếu chưa hỏi bạn
+_Sign Out	_Đăng xuất
+_Quit	_Thoát
+View	Hiển thị
+Window	Cửa sổ
+Help	Trợ giúp
+Play or Pause	Phát hoặc tạm dừng
+Volume Up	Tăng âm lượng
+Volume Down	Giảm âm lượng
+Close Window	Đóng cửa sổ
+Appearance	Giao diện
+Theme	Chủ đề
+Follow System	Theo hệ thống
+Light	Sáng
+Dark	Tối
+Accent Colour	Màu nhấn
+Nodalia Teal	Xanh ngọc Nodalia
+Apple Music Red	Đỏ Apple Music
+Blue	Xanh dương
+Purple	Tím
+Green	Xanh lá
+Orange	Cam
+Colour from the cover	Màu từ ảnh bìa
+A wash of the album's main colour behind the player	Lớp màu nhạt từ màu chính của album phía sau trình phát
+Tint from music source	Màu từ nguồn nhạc
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Đỏ Apple Music, xanh lá Spotify, đỏ YouTube, lục lam Tidal
+Desktop window controls	Nút điều khiển cửa sổ của máy tính
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Dùng nút thu nhỏ, phóng to và đóng của máy tính thay vì của Nodalia. Áp dụng sau khi khởi động lại Vinilo
+Language	Ngôn ngữ
+Interface language. Takes effect immediately.	Ngôn ngữ giao diện. Có hiệu lực ngay.
+System	Hệ thống
+Music source	Nguồn nhạc
+Where Vinilo searches and plays.	Nơi Vinilo tìm kiếm và phát nhạc.
+Where is your music?	Nhạc của bạn ở đâu?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Chọn một danh mục. Apple Music và Spotify đã sẵn sàng; YouTube Music đang ở bản Beta. Tidal đang ở bản Alpha. Các tệp trên máy tính này luôn được phát.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Thư viện và danh mục của bạn. Hoạt động tốt; trình phát ẩn vẫn là một Chromium đầy đủ.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Chưa có trên macOS: cần một chữ ký mà Vinilo đang chờ. Cho đến lúc đó, máy Mac chỉ phát các đoạn xem trước 90 giây.
+This computer	Máy tính này
+Files you open, and folders you drop on Vinilo	Các tệp bạn mở và thư mục bạn kéo vào Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Thư viện và tìm kiếm sau khi đăng nhập. Phát âm thanh gốc cần Spotify Premium.
+YouTube Music (Beta)	YouTube Music (Beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Thư viện và tìm kiếm sau khi đăng nhập. Âm thanh lấy trực tiếp từ YouTube Music.
+Tidal (Alpha)	Tidal (Alpha)
+Search after you sign in. Playback still goes through yt-dlp.	Tìm kiếm sau khi đăng nhập. Việc phát vẫn đi qua yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Bạn có thể đổi sau trong Tùy chọn. Các nguồn Beta hoạt động; Alpha dùng được nhưng chưa hoàn thiện. Spotify Premium phát qua librespot; không có Premium thì yt-dlp là phương án dự phòng.
+Could not switch source while another Vinilo window is open.	Không thể đổi nguồn khi một cửa sổ Vinilo khác đang mở.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Đăng nhập để Vinilo có thể dùng phiên của bạn với danh mục này. Một cửa sổ sẽ mở ra, giống như Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Sau khi đăng nhập, hãy tìm một bài hát và nhấp vào. YouTube Music ưu tiên âm thanh InnerTube; Tidal vẫn cần yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	Không tìm thấy yt-dlp trong PATH. YouTube Music vẫn có thể phát qua InnerTube khi được. Tidal cần yt-dlp và ffmpeg: brew install yt-dlp ffmpeg trên macOS, gói của bản phân phối bạn dùng trên Linux.
+Sign In	Đăng nhập
+Choose another source	Chọn nguồn khác
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Trang đăng nhập mở trong một cửa sổ riêng, kể cả xác minh hai bước nếu tài khoản bạn dùng tính năng này. Cửa sổ sẽ đóng khi bạn đã đăng nhập.
+Done	Xong
+Open in browser	Mở trong trình duyệt
+Sign in in the browser window that just opened, then come back and press Done.	Đăng nhập trong cửa sổ trình duyệt vừa mở, rồi quay lại và nhấn Xong.
+Sign out of this catalogue?	Đăng xuất khỏi danh mục này?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo sẽ quên phiên này. Đăng nhập lại sẽ mở lại cửa sổ đăng nhập.
+Find a Spotify track and click it to play.	Tìm một bài Spotify và nhấp vào để phát.
+Find a YouTube Music track and click it to play.	Tìm một bài YouTube Music và nhấp vào để phát.
+Find a Tidal track and click it to play.	Tìm một bài Tidal và nhấp vào để phát.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Mở một tệp âm thanh bằng Vinilo, kéo một thư mục vào cửa sổ, hoặc đặt Vinilo làm trình phát nhạc mặc định trong Cài đặt GNOME.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Các bài hát, album và danh sách phát đã thích từ tài khoản này sẽ hiện ở đây. Nếu vẫn trống, hãy đăng nhập lại từ menu.
+Notifications	Thông báo
+Notify on track change	Thông báo khi đổi bài
+When a new song starts and Vinilo is not in focus	Khi một bài hát mới bắt đầu và Vinilo không ở tiêu điểm
+Welcome to Vinilo	Chào mừng đến với Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo phát thư viện Apple Music của bạn một cách gốc trên Linux. Cần có gói đăng ký Apple Music đang hoạt động.
+Sign In to Apple Music	Đăng nhập Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Trang đăng nhập của Apple mở trong một cửa sổ riêng, kể cả xác minh hai bước nếu tài khoản bạn dùng tính năng này. Cửa sổ sẽ đóng hẳn khi bạn đã đăng nhập.
+Sign out of Apple Music?	Đăng xuất khỏi Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo sẽ quên phiên này. Đăng nhập lại sẽ mở lại cửa sổ đăng nhập của Apple.
+Cancel	Hủy
+Starting the playback engine	Đang khởi động công cụ phát
+Connecting to Apple Music	Đang kết nối với Apple Music
+Playback unavailable	Không thể phát
+Ready	Sẵn sàng
+Nothing playing	Không có gì đang phát
+Search Apple Music	Tìm trong Apple Music
+Find songs from the whole catalogue, not just your library.	Tìm bài hát trong toàn bộ danh mục, không chỉ thư viện của bạn.
+Search Spotify	Tìm trong Spotify
+Search YouTube Music	Tìm trong YouTube Music
+Search Tidal	Tìm trong Tidal
+Nothing here yet	Chưa có gì ở đây
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo làm mới thư viện sau khi đăng nhập. Dùng Tải lại để thử lại. Bạn cũng có thể mở một tệp trên máy tính này — Vinilo cũng phát những tệp đó.
+No matches	Không có kết quả
+Loading your library	Đang tải thư viện của bạn
+Loading your albums	Đang tải album của bạn
+Loading your artists	Đang tải nghệ sĩ của bạn
+Loading your playlists	Đang tải danh sách phát của bạn
+Searching Apple Music	Đang tìm trong Apple Music
+Search your library	Tìm trong thư viện
+Search albums	Tìm album
+Search artists	Tìm nghệ sĩ
+Search playlists	Tìm danh sách phát
+Title	Tiêu đề
+Artist	Nghệ sĩ
+Album	Album
+Year	Năm
+Recently Updated	Cập nhật gần đây
+_Reverse Order	Thứ tự _ngược
+Everything	Tất cả
+Could not load this page	Không thể tải trang này
+Pin Playlists	Ghim danh sách phát
+Pin a playlist	Ghim một danh sách phát
+Pin All	Ghim tất cả
+Unpin All	Bỏ ghim tất cả
+_Add to the Sidebar	_Thêm vào thanh bên
+_Remove from the Sidebar	_Xóa khỏi thanh bên
+Unavailable	Không khả dụng
+Your library has no playlists yet, or it has not finished loading.	Thư viện của bạn chưa có danh sách phát nào, hoặc chưa tải xong.
+General	Chung
+Play or pause	Phát hoặc tạm dừng
+Next track	Bài tiếp theo
+Previous track	Bài trước
+Volume up	Tăng âm lượng
+Volume down	Giảm âm lượng
+Close the window	Đóng cửa sổ
+Toggle the sidebar	Bật/tắt thanh bên
+Toggle the queue	Bật/tắt hàng đợi
+Preferences	Tùy chọn
+Keyboard shortcuts	Phím tắt
+Quit	Thoát
+1 earlier	1 trước đó
+Hide the tracks before this one	Ẩn các bài trước bài này
+Show the tracks before this one	Hiện các bài trước bài này
+1 track	1 bài
+album	album
+artist	nghệ sĩ
+playlist	danh sách phát
+song	bài hát
+songs	bài hát
+This album has no songs.	Album này không có bài hát nào.
+This artist has no albums.	Nghệ sĩ này không có album nào.
+This playlist has no songs.	Danh sách phát này không có bài hát nào.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Trình phát nhạc gốc cho Linux và macOS.\n\nApple Music phát qua trình phát MusicKit của Apple với CDM Widevine của Google, trong một tiến trình trợ giúp ẩn. Các tệp trên máy tính này phát một cách gốc. Spotify phát qua librespot khi bạn có Premium; YouTube Music (Beta) ưu tiên âm thanh InnerTube; Tidal (Alpha) vẫn dùng yt-dlp. Mỗi danh mục giữ đăng nhập bằng cookie cho thư viện và tìm kiếm.
+Refreshing library…	Đang làm mới thư viện…
+Adding to your library…	Đang thêm vào thư viện của bạn…
+Favouriting…	Đang thêm vào yêu thích…
+Removing from your library…	Đang xóa khỏi thư viện của bạn…
+Removing favourite…	Đang bỏ yêu thích…
+That track is no longer in the queue	Bài đó không còn trong hàng đợi
+Nothing here can be streamed	Không có gì ở đây có thể phát trực tuyến
+Liked Songs	Bài hát yêu thích
+Your Top Tracks	Các bài hát bạn nghe nhiều nhất
+Spotify is not signed in. Open Sign In from the menu and log in again.	Chưa đăng nhập Spotify. Mở Đăng nhập từ menu và đăng nhập lại.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify không cấp được token. Nếu lỗi này vẫn xảy ra, hãy đăng nhập lại từ menu.
+Could not keep the session. Stay on the signed-in page, then press Done.	Không thể duy trì phiên. Hãy ở lại trang đã đăng nhập, rồi nhấn Xong.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Không thể tải thư viện của danh mục này. Thử Tải lại, hoặc đăng nhập lại nếu nguồn này cần.
+None of these tracks are available to stream	Không bài nào trong số này có thể phát trực tuyến
+Another Vinilo client is still open	Vẫn còn một ứng dụng Vinilo khác đang mở
+Those tracks belong to another music source	Những bài đó thuộc nguồn nhạc khác
+Can't add Apple Music tracks to a file that's playing	Không thể thêm bài Apple Music vào một tệp đang phát
+Can't remove the track that's playing	Không thể xóa bài đang phát
+Not signed in yet	Chưa đăng nhập
+Playback stopped responding — the player was restarted	Việc phát đã ngừng phản hồi — trình phát đã được khởi động lại
+No cache directory	Không có thư mục bộ nhớ đệm
+That track is not on the Spotify queue	Bài đó không có trong hàng đợi Spotify
+Spotify Premium is required for native playback	Cần Spotify Premium để phát gốc
+That is not a Spotify track	Đây không phải bài Spotify
+The Spotify queue is empty	Hàng đợi Spotify trống
+Spotify asked us to wait. Try Reload in a minute.	Spotify yêu cầu chờ. Thử Tải lại sau một phút.
+Spotify did not answer in time. Try again.	Spotify không phản hồi kịp thời. Hãy thử lại.
+Spotify's catalogue API changed. Sign in again, then Reload.	API danh mục của Spotify đã thay đổi. Đăng nhập lại, rồi Tải lại.
+New _playlist	_Danh sách phát mới
+New playlist	Danh sách phát mới
+Playlist name	Tên danh sách phát
+Create	Tạo
+Add to _playlist	Thêm vào _danh sách phát
+Creating playlist…	Đang tạo danh sách phát…
+Adding to playlist…	Đang thêm vào danh sách phát…
+That item belongs to another music source.	Mục này thuộc nguồn nhạc khác.
+Lyrics	Lời bài hát
+Loading lyrics…	Đang tải lời bài hát…
+No lyrics for this song	Bài hát này không có lời
+{n} earlier	{n} trước đó
+{n} tracks	{n} bài
+{n} plays	{n} lượt phát
+{n} views	{n} lượt xem
+Sign In to {name}	Đăng nhập {name}
+Searching {name}	Đang tìm trong {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Không có gì trong thư viện của bạn khớp với “{query}”. Thử tìm trong Apple Music.
+No album in your library matches “{query}”.	Không có album nào trong thư viện của bạn khớp với “{query}”.
+No artist in your library matches “{query}”.	Không có nghệ sĩ nào trong thư viện của bạn khớp với “{query}”.
+No playlist in your library matches “{query}”.	Không có danh sách phát nào trong thư viện của bạn khớp với “{query}”.
+{name} has nothing matching “{query}”.	{name} không có gì khớp với “{query}”.
+1 album	1 album
+{n} albums	{n} album
+Playlist	Danh sách phát
+Vinilo {version} is available	Vinilo {version} đã có sẵn
+A new version of Vinilo is ready to install.	Một phiên bản Vinilo mới đã sẵn sàng để cài đặt.
+Install and restart	Cài đặt và khởi động lại
+Later	Để sau
+View release	Xem bản phát hành
+Downloading Vinilo {version}…	Đang tải Vinilo {version}…
+Installing Vinilo {version} and restarting…	Đang cài đặt Vinilo {version} và khởi động lại…
+Vinilo is up to date ({version}).	Vinilo đã là bản mới nhất ({version}).
+Could not check for updates: {why}	Không thể kiểm tra cập nhật: {why}
+The update was not installed: {why}	Bản cập nhật chưa được cài đặt: {why}
+The last update was not installed. {reason}	Bản cập nhật gần nhất chưa được cài đặt. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo không đóng kịp thời, nên không có gì thay đổi.
+The downloaded disk image could not be opened.	Không thể mở ảnh đĩa đã tải về.
+The downloaded disk image does not contain Vinilo.	Ảnh đĩa đã tải về không chứa Vinilo.
+The new version could not be copied next to the installed one.	Không thể sao chép phiên bản mới sang cạnh phiên bản đã cài đặt.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS không cho phép thay thế ứng dụng. Hãy cho phép Vinilo trong Cài đặt Hệ thống → Quyền riêng tư và Bảo mật → Quản lý ứng dụng, hoặc cài đặt ảnh đĩa thủ công.
+The update helper stopped unexpectedly.	Trình trợ giúp cập nhật đã dừng bất ngờ.
+Sign Out	Đăng xuất

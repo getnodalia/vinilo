@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Caută
+Songs	Melodii
+Albums	Albume
+Artists	Artiști
+Playlists	Liste de redare
+Listen Now	Ascultă acum
+Listening	Ascultări
+No listening history yet	Încă nu există istoric de ascultare
+Play something and it will show up here.	Redă ceva și va apărea aici.
+Time listened	Timp ascultat
+Most played	Cele mai redate
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Suprapune piesele din catalog la sărirea sau trecerea la următoarea.
+Playback	Redare
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Nivel vocal — scade pentru a elimina cântărețul (catalog / local)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Trimite redările la Last.fm, ca statisticile tale de ascultare să te urmeze online. Creează un cont API la last.fm/api/account/create, lipește cheia și secretul partajat, apoi conectează-te.
+API key	Cheie API
+Shared secret	Secret partajat
+Connect	Conectează
+Connected as {}	Conectat ca {}
+Disconnect	Deconectează
+I authorized Vinilo	Am autorizat Vinilo
+Authorize Vinilo in the browser, then come back here.	Autorizează Vinilo în browser, apoi revino aici.
+Last.fm could not connect	Last.fm nu s-a putut conecta
+Recently Played	Redate recent
+Made for You	Pentru tine
+Songs for You	Melodii pentru tine
+Recently Added	Adăugate recent
+Charts	Topuri
+Loading recommendations	Se încarcă recomandările
+Nothing to discover yet	Nimic de descoperit încă
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Redă ceva și Vinilo îl va afișa aici, împreună cu listele de redare și melodiile recomandate de această sursă.
+Library	Bibliotecă
+All	Toate
+Queue	Coadă
+Apple Music	Apple Music
+Main Menu	Meniu principal
+Toggle Sidebar	Comută bara laterală
+Show sidebar	Afișează bara laterală
+Hide sidebar	Ascunde bara laterală
+Reload	Reîncarcă
+Sort	Sortează
+What to search for	Ce să cauți
+Play	Redă
+Pause	Pauză
+Shuffle	Amestecă
+Repeat	Repetă
+Repeat: off	Repetare: dezactivată
+Repeat: all	Repetare: toate
+Repeat: this track	Repetare: această piesă
+Previous	Anterior
+Next	Următoarea
+Volume	Volum
+Clear the queue	Golește coada
+Nothing queued	Nimic în coadă
+Remove from queue	Scoate din coadă
+Track options	Opțiuni piesă
+Play _Next	Redă _următoarea
+Add to _Queue	Adaugă la _coadă
+Add to _Library	Adaugă în _bibliotecă
+_Remove from Library	Elimină din _bibliotecă
+_Favourite	_Favorită
+Remove _Favourite	Elimină din _favorite
+Go to _Album	Mergi la _album
+Go to A_rtist	Mergi la _artist
+_Preferences	_Preferințe
+_Keyboard Shortcuts	_Scurtături de la tastatură
+_About Vinilo	_Despre Vinilo
+Check for _Updates…	Caută _actualizări…
+Check for updates	Caută actualizări
+Once a day when Vinilo starts. Nothing is installed without asking	O dată pe zi, când pornește Vinilo. Nimic nu se instalează fără să întrebe
+_Sign Out	_Deconectează-te
+_Quit	_Ieși
+View	Vizualizare
+Window	Fereastră
+Help	Ajutor
+Play or Pause	Redare sau pauză
+Volume Up	Mărește volumul
+Volume Down	Micșorează volumul
+Close Window	Închide fereastra
+Appearance	Aspect
+Theme	Temă
+Follow System	Urmează sistemul
+Light	Luminos
+Dark	Întunecat
+Accent Colour	Culoare de accent
+Nodalia Teal	Turcoaz Nodalia
+Apple Music Red	Roșu Apple Music
+Blue	Albastru
+Purple	Mov
+Green	Verde
+Orange	Portocaliu
+Colour from the cover	Culoare din copertă
+A wash of the album's main colour behind the player	O nuanță a culorii principale a albumului în spatele playerului
+Tint from music source	Culoare din sursa muzicală
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Roșu Apple Music, verde Spotify, roșu YouTube, cyan Tidal
+Desktop window controls	Butoanele ferestrei de pe desktop
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Folosește butoanele de minimizare, maximizare și închidere ale desktopului în loc de cele Nodalia. Se aplică după repornirea Vinilo
+Language	Limbă
+Interface language. Takes effect immediately.	Limba interfeței. Se aplică imediat.
+System	Sistem
+Music source	Sursă muzicală
+Where Vinilo searches and plays.	Unde caută și redă Vinilo.
+Where is your music?	Unde este muzica ta?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Alege un catalog. Apple Music și Spotify sunt gata; YouTube Music este în Beta. Tidal este în Alpha. Fișierele de pe acest computer se redau mereu.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Biblioteca ta și catalogul. Funcționează bine; playerul ascuns este tot un Chromium complet.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Încă nu pe macOS: are nevoie de o semnătură pe care Vinilo o așteaptă. Până atunci, un Mac redă doar previzualizări de 90 de secunde.
+This computer	Acest computer
+Files you open, and folders you drop on Vinilo	Fișierele pe care le deschizi și dosarele trase pe Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Bibliotecă și căutare după autentificare. Redarea nativă cere Spotify Premium.
+YouTube Music (Beta)	YouTube Music (Beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Bibliotecă și căutare după autentificare. Sunetul vine direct din YouTube Music.
+Tidal (Alpha)	Tidal (Alpha)
+Search after you sign in. Playback still goes through yt-dlp.	Căutare după autentificare. Redarea trece în continuare prin yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Poți schimba asta mai târziu în Preferințe. Sursele Beta funcționează; Alpha se poate folosi, dar nu este finalizată. Spotify Premium redă prin librespot; fără el, yt-dlp este soluția de rezervă.
+Could not switch source while another Vinilo window is open.	Nu se poate schimba sursa cât timp este deschisă o altă fereastră Vinilo.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Autentifică-te ca Vinilo să își poată folosi sesiunea cu acest catalog. Se deschide o fereastră, la fel ca la Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	După autentificare, caută o melodie și fă clic pe ea. YouTube Music preferă sunetul InnerTube; Tidal are nevoie în continuare de yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp nu este în PATH. YouTube Music poate reda în continuare prin InnerTube când este posibil. Tidal are nevoie de yt-dlp și ffmpeg: brew install yt-dlp ffmpeg pe macOS, pachetele distribuției tale pe Linux.
+Sign In	Autentificare
+Choose another source	Alege altă sursă
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Pagina de autentificare se deschide într-o fereastră separată, inclusiv verificarea în doi pași dacă contul o folosește. Se închide când ești înăuntru.
+Done	Gata
+Open in browser	Deschide în browser
+Sign in in the browser window that just opened, then come back and press Done.	Autentifică-te în fereastra de browser care tocmai s-a deschis, apoi revino și apasă Gata.
+Sign out of this catalogue?	Te deconectezi de la acest catalog?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo va uita această sesiune. Autentificarea din nou deschide din nou fereastra de login.
+Find a Spotify track and click it to play.	Găsește o melodie Spotify și fă clic pe ea pentru a reda.
+Find a YouTube Music track and click it to play.	Găsește o melodie YouTube Music și fă clic pe ea pentru a reda.
+Find a Tidal track and click it to play.	Găsește o melodie Tidal și fă clic pe ea pentru a reda.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Deschide un fișier audio cu Vinilo, trage un dosar pe fereastră sau setează Vinilo ca player implicit pentru muzică în Setările GNOME.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Melodiile, albumele și listele de redare apreciate din acest cont vor apărea aici. Dacă rămâne gol, autentifică-te din nou din meniu.
+Notifications	Notificări
+Notify on track change	Notifică la schimbarea piesei
+When a new song starts and Vinilo is not in focus	Când începe o melodie nouă și Vinilo nu este în prim-plan
+Welcome to Vinilo	Bun venit la Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo redă nativ biblioteca ta Apple Music pe Linux. Este necesar un abonament Apple Music activ.
+Sign In to Apple Music	Autentificare în Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Pagina de autentificare a Apple se deschide într-o fereastră separată, inclusiv verificarea în doi pași dacă contul o folosește. Se închide definitiv când ești înăuntru.
+Sign out of Apple Music?	Te deconectezi de la Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo va uita această sesiune. Autentificarea din nou deschide din nou fereastra de login Apple.
+Cancel	Anulează
+Starting the playback engine	Se pornește motorul de redare
+Connecting to Apple Music	Se conectează la Apple Music
+Playback unavailable	Redare indisponibilă
+Ready	Gata
+Nothing playing	Nu se redă nimic
+Search Apple Music	Caută în Apple Music
+Find songs from the whole catalogue, not just your library.	Găsește melodii din tot catalogul, nu doar din biblioteca ta.
+Search Spotify	Caută în Spotify
+Search YouTube Music	Caută în YouTube Music
+Search Tidal	Caută în Tidal
+Nothing here yet	Nimic aici încă
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo reîmprospătează biblioteca după autentificare. Folosește Reîncarcă pentru a încerca din nou. Poți deschide și un fișier de pe acest computer — Vinilo le redă și pe acestea.
+No matches	Nicio potrivire
+Loading your library	Se încarcă biblioteca ta
+Loading your albums	Se încarcă albumele tale
+Loading your artists	Se încarcă artiștii tăi
+Loading your playlists	Se încarcă listele tale de redare
+Searching Apple Music	Se caută în Apple Music
+Search your library	Caută în biblioteca ta
+Search albums	Caută albume
+Search artists	Caută artiști
+Search playlists	Caută liste de redare
+Title	Titlu
+Artist	Artist
+Album	Album
+Year	An
+Recently Updated	Actualizate recent
+_Reverse Order	Ordine _inversă
+Everything	Tot
+Could not load this page	Pagina nu a putut fi încărcată
+Pin Playlists	Fixează listele de redare
+Pin a playlist	Fixează o listă de redare
+Pin All	Fixează tot
+Unpin All	Anulează fixarea tuturor
+_Add to the Sidebar	Adaugă în _bara laterală
+_Remove from the Sidebar	Elimină din _bara laterală
+Unavailable	Indisponibil
+Your library has no playlists yet, or it has not finished loading.	Biblioteca ta nu are încă liste de redare sau nu s-a terminat de încărcat.
+General	General
+Play or pause	Redare sau pauză
+Next track	Piesa următoare
+Previous track	Piesa anterioară
+Volume up	Mărește volumul
+Volume down	Micșorează volumul
+Close the window	Închide fereastra
+Toggle the sidebar	Comută bara laterală
+Toggle the queue	Comută coada
+Preferences	Preferințe
+Keyboard shortcuts	Scurtături de la tastatură
+Quit	Ieși
+1 earlier	1 anterioară
+Hide the tracks before this one	Ascunde piesele dinaintea acesteia
+Show the tracks before this one	Afișează piesele dinaintea acesteia
+1 track	1 piesă
+album	album
+artist	artist
+playlist	listă de redare
+song	melodie
+songs	melodii
+This album has no songs.	Acest album nu are melodii.
+This artist has no albums.	Acest artist nu are albume.
+This playlist has no songs.	Această listă de redare nu are melodii.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Un player muzical nativ pentru Linux și macOS.\n\nApple Music se redă prin playerul MusicKit al Apple, folosind CDM-ul Widevine al Google, într-un proces ajutător ascuns. Fișierele de pe acest computer se redau nativ. Spotify se redă prin librespot când ai Premium; YouTube Music (Beta) preferă sunetul InnerTube; Tidal (Alpha) folosește în continuare yt-dlp. Fiecare catalog păstrează o autentificare prin cookie pentru bibliotecă și căutare.
+Refreshing library…	Se reîmprospătează biblioteca…
+Adding to your library…	Se adaugă în biblioteca ta…
+Favouriting…	Se adaugă la favorite…
+Removing from your library…	Se elimină din biblioteca ta…
+Removing favourite…	Se elimină din favorite…
+That track is no longer in the queue	Piesa nu mai este în coadă
+Nothing here can be streamed	Nimic de aici nu poate fi transmis în streaming
+Liked Songs	Melodii apreciate
+Your Top Tracks	Top piesele tale
+Spotify is not signed in. Open Sign In from the menu and log in again.	Spotify nu este autentificat. Deschide Autentificare din meniu și conectează-te din nou.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify nu a emis un token. Autentifică-te din nou din meniu dacă se repetă.
+Could not keep the session. Stay on the signed-in page, then press Done.	Sesiunea nu a putut fi menținută. Rămâi pe pagina autentificată, apoi apasă Gata.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Biblioteca acestui catalog nu s-a putut încărca. Încearcă Reîncarcă sau autentifică-te din nou dacă sursa o cere.
+None of these tracks are available to stream	Niciuna dintre aceste piese nu poate fi transmisă în streaming
+Another Vinilo client is still open	Un alt client Vinilo este încă deschis
+Those tracks belong to another music source	Piesele acelea aparțin altei surse muzicale
+Can't add Apple Music tracks to a file that's playing	Piesele Apple Music nu pot fi adăugate într-un fișier care se redă
+Can't remove the track that's playing	Piesa care se redă nu poate fi eliminată
+Not signed in yet	Încă nu ești autentificat
+Playback stopped responding — the player was restarted	Redarea nu mai răspunde — playerul a fost repornit
+No cache directory	Niciun director de cache
+That track is not on the Spotify queue	Piesa nu se află în coada Spotify
+Spotify Premium is required for native playback	Spotify Premium este necesar pentru redarea nativă
+That is not a Spotify track	Aceasta nu este o piesă Spotify
+The Spotify queue is empty	Coada Spotify este goală
+Spotify asked us to wait. Try Reload in a minute.	Spotify ne-a cerut să așteptăm. Încearcă Reîncarcă peste un minut.
+Spotify did not answer in time. Try again.	Spotify nu a răspuns la timp. Încearcă din nou.
+Spotify's catalogue API changed. Sign in again, then Reload.	API-ul de catalog al Spotify s-a schimbat. Autentifică-te din nou, apoi Reîncarcă.
+New _playlist	_Listă nouă de redare
+New playlist	Listă nouă de redare
+Playlist name	Numele listei de redare
+Create	Creează
+Add to _playlist	Adaugă la _lista de redare
+Creating playlist…	Se creează lista de redare…
+Adding to playlist…	Se adaugă în lista de redare…
+That item belongs to another music source.	Elementul acesta aparține altei surse muzicale.
+Lyrics	Versuri
+Loading lyrics…	Se încarcă versurile…
+No lyrics for this song	Nu există versuri pentru această melodie
+{n} earlier	{n} anterioare
+{n} tracks	{n} piese
+{n} plays	{n} redări
+{n} views	{n} vizualizări
+Sign In to {name}	Autentificare în {name}
+Searching {name}	Se caută în {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Nimic din biblioteca ta nu se potrivește cu „{query}”. Încearcă să cauți în Apple Music.
+No album in your library matches “{query}”.	Niciun album din biblioteca ta nu se potrivește cu „{query}”.
+No artist in your library matches “{query}”.	Niciun artist din biblioteca ta nu se potrivește cu „{query}”.
+No playlist in your library matches “{query}”.	Nicio listă de redare din biblioteca ta nu se potrivește cu „{query}”.
+{name} has nothing matching “{query}”.	{name} nu are nimic care să se potrivească cu „{query}”.
+1 album	1 album
+{n} albums	{n} albume
+Playlist	Listă de redare
+Vinilo {version} is available	Vinilo {version} este disponibil
+A new version of Vinilo is ready to install.	O versiune nouă a Vinilo este gata de instalat.
+Install and restart	Instalează și repornește
+Later	Mai târziu
+View release	Vezi versiunea
+Downloading Vinilo {version}…	Se descarcă Vinilo {version}…
+Installing Vinilo {version} and restarting…	Se instalează Vinilo {version} și se repornește…
+Vinilo is up to date ({version}).	Vinilo este la zi ({version}).
+Could not check for updates: {why}	Nu s-au putut verifica actualizările: {why}
+The update was not installed: {why}	Actualizarea nu a fost instalată: {why}
+The last update was not installed. {reason}	Ultima actualizare nu a fost instalată. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo nu s-a închis la timp, deci nu s-a modificat nimic.
+The downloaded disk image could not be opened.	Imaginea de disc descărcată nu a putut fi deschisă.
+The downloaded disk image does not contain Vinilo.	Imaginea de disc descărcată nu conține Vinilo.
+The new version could not be copied next to the installed one.	Noua versiune nu a putut fi copiată lângă cea instalată.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS nu a permis înlocuirea aplicației. Permite Vinilo în Setări sistem → Confidențialitate și securitate → Gestionarea aplicațiilor, sau instalează imaginea de disc manual.
+The update helper stopped unexpectedly.	Asistentul de actualizare s-a oprit neașteptat.
+Sign Out	Deconectează-te

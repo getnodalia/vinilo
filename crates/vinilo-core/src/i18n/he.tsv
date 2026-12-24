@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	חיפוש
+Songs	שירים
+Albums	אלבומים
+Artists	אמנים
+Playlists	רשימות השמעה
+Listen Now	האזן עכשיו
+Listening	האזנה
+No listening history yet	אין עדיין היסטוריית האזנה
+Play something and it will show up here.	הפעל משהו והוא יופיע כאן.
+Time listened	זמן האזנה
+Most played	הנשמעים ביותר
+Crossfade	מעבר הדרגתי
+Overlap catalogue tracks when skipping or advancing.	חפיפה של שירי הקטלוג בעת דילוג או קידום.
+Playback	ניגון
+Karaoke	קריוקי
+Voice level — turn down to remove the singer (catalogue / local)	עוצמת הקול — הנמך כדי להסיר את הזמר (קטלוג / מקומי)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	שלח השמעות ל-Last.fm כדי שסטטיסטיקות ההאזנה שלך ילכו אחריך ברשת. צור חשבון API בכתובת last.fm/api/account/create, הדבק את המפתח והסוד המשותף, ואז התחבר.
+API key	מפתח API
+Shared secret	סוד משותף
+Connect	התחבר
+Connected as {}	מחובר בתור {}
+Disconnect	התנתק
+I authorized Vinilo	אישרתי את Vinilo
+Authorize Vinilo in the browser, then come back here.	אשר את Vinilo בדפדפן, ואז חזור לכאן.
+Last.fm could not connect	לא ניתן היה להתחבר ל-Last.fm
+Recently Played	הושמעו לאחרונה
+Made for You	בשבילך
+Songs for You	שירים בשבילך
+Recently Added	נוספו לאחרונה
+Charts	מצעדים
+Loading recommendations	טוען המלצות
+Nothing to discover yet	אין עדיין מה לגלות
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	הפעל משהו ו-Vinilo יציג אותו כאן, יחד עם רשימות ההשמעה והשירים שהמקור הזה ממליץ עליהם.
+Library	ספרייה
+All	הכול
+Queue	תור
+Apple Music	Apple Music
+Main Menu	תפריט ראשי
+Toggle Sidebar	הצג/הסתר סרגל צד
+Show sidebar	הצג סרגל צד
+Hide sidebar	הסתר סרגל צד
+Reload	טען מחדש
+Sort	מיון
+What to search for	מה לחפש
+Play	הפעל
+Pause	השהה
+Shuffle	ערבב
+Repeat	חזרה
+Repeat: off	חזרה: כבויה
+Repeat: all	חזרה: הכול
+Repeat: this track	חזרה: השיר הזה
+Previous	הקודם
+Next	הבא
+Volume	עוצמה
+Clear the queue	נקה את התור
+Nothing queued	אין שירים בתור
+Remove from queue	הסר מהתור
+Track options	אפשרויות שיר
+Play _Next	הפעל _הבא
+Add to _Queue	הוסף ל_תור
+Add to _Library	הוסף ל_ספרייה
+_Remove from Library	_הסר מהספרייה
+_Favourite	_מועדפים
+Remove _Favourite	הסר מ_מועדפים
+Go to _Album	עבור ל_אלבום
+Go to A_rtist	עבור ל_אמן
+_Preferences	_העדפות
+_Keyboard Shortcuts	_קיצורי מקלדת
+_About Vinilo	_אודות Vinilo
+Check for _Updates…	בדוק _עדכונים…
+Check for updates	בדוק עדכונים
+Once a day when Vinilo starts. Nothing is installed without asking	פעם ביום כשVinilo נפתח. שום דבר לא יותקן בלי לשאול
+_Sign Out	_התנתק
+_Quit	_יציאה
+View	תצוגה
+Window	חלון
+Help	עזרה
+Play or Pause	הפעל או השהה
+Volume Up	הגבר עוצמה
+Volume Down	הנמך עוצמה
+Close Window	סגור חלון
+Appearance	מראה
+Theme	ערכת נושא
+Follow System	לפי המערכת
+Light	בהיר
+Dark	כהה
+Accent Colour	צבע הדגשה
+Nodalia Teal	טורקיז Nodalia
+Apple Music Red	אדום Apple Music
+Blue	כחול
+Purple	סגול
+Green	ירוק
+Orange	כתום
+Colour from the cover	צבע מהעטיפה
+A wash of the album's main colour behind the player	נגיעה של הצבע הראשי של האלבום מאחורי הנגן
+Tint from music source	צבע ממקור המוזיקה
+Apple Music red, Spotify green, YouTube red, Tidal cyan	אדום Apple Music, ירוק Spotify, אדום YouTube, תכלת Tidal
+Desktop window controls	בקרות חלון של שולחן העבודה
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	השתמש בכפתורי המזעור, ההגדלה והסגירה של שולחן העבודה במקום אלה של Nodalia. ייכנס לתוקף לאחר הפעלה מחדש של Vinilo
+Language	שפה
+Interface language. Takes effect immediately.	שפת הממשק. נכנס לתוקף מיד.
+System	מערכת
+Music source	מקור מוזיקה
+Where Vinilo searches and plays.	היכן Vinilo מחפש ומנגן.
+Where is your music?	איפה המוזיקה שלך?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	בחר קטלוג. Apple Music ו-Spotify מוכנים; YouTube Music בבטא; Tidal באלפא. קבצים במחשב הזה מתנגנים תמיד.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	הספרייה שלך והקטלוג. עובד טוב; הנגן הנסתר עדיין Chromium מלא.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	עדיין לא ב-macOS: נדרשת חתימה ש-Vinilo ממתין לה. עד אז, Mac מנגן רק תצוגות מקדימות של 90 שניות.
+This computer	המחשב הזה
+Files you open, and folders you drop on Vinilo	קבצים שאתה פותח ותיקיות שאתה גורר ל-Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	ספרייה וחיפוש לאחר כניסה. ניגון מקורי דורש Spotify Premium.
+YouTube Music (Beta)	YouTube Music (בטא)
+Library and search after sign-in. Audio comes from YouTube Music itself.	ספרייה וחיפוש לאחר כניסה. השמע מגיע מ-YouTube Music עצמו.
+Tidal (Alpha)	Tidal (אלפא)
+Search after you sign in. Playback still goes through yt-dlp.	חיפוש לאחר כניסה. הניגון עדיין עובר דרך yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	אפשר לשנות זאת מאוחר יותר בהעדפות. מקורות בטא עובדים; אלפא שמישה אך לא גמורה. Spotify Premium מתנגן דרך librespot; בלעדיו, yt-dlp הוא החלופה.
+Could not switch source while another Vinilo window is open.	אי אפשר להחליף מקור בזמן ש-Vinilo נוסף חלון פתוח.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	התחבר כדי ש-Vinilo יוכל להשתמש בהתחברות שלך לקטלוג הזה. ייפתח חלון, בדיוק כמו ב-Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	לאחר ההתחברות, חפש שיר ולחץ עליו. YouTube Music מעדיף שמע InnerTube; Tidal עדיין צריך את yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp לא נמצא ב-PATH. YouTube Music עדיין מתנגן דרך InnerTube כשאפשר. Tidal צריך yt-dlp ו-ffmpeg: brew install yt-dlp ffmpeg ב-macOS, והחבילות של ההפצה שלך ב-Linux.
+Sign In	התחברות
+Choose another source	בחר מקור אחר
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	דף ההתחברות נפתח בחלון נפרד, כולל אימות דו-שלבי אם החשבון שלך משתמש בו. הוא נסגר כשנכנסת.
+Done	סיום
+Open in browser	פתח בדפדפן
+Sign in in the browser window that just opened, then come back and press Done.	התחבר בחלון הדפדפן שנפתח זה עתה, ואז חזור ולחץ על סיום.
+Sign out of this catalogue?	להתנתק מהקטלוג הזה?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo ישכח את ההתחברות הזו. התחברות מחדש תפתח שוב את חלון הכניסה.
+Find a Spotify track and click it to play.	מצא שיר ב-Spotify ולחץ עליו כדי להפעיל.
+Find a YouTube Music track and click it to play.	מצא שיר ב-YouTube Music ולחץ עליו כדי להפעיל.
+Find a Tidal track and click it to play.	מצא שיר ב-Tidal ולחץ עליו כדי להפעיל.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	פתח קובץ שמע עם Vinilo, גרור תיקייה לחלון, או הגדר את Vinilo כנגן המוזיקה ברירת המחדל בהגדרות GNOME.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	שירים, אלבומים ורשימות השמעה שסימנת בלב בחשבון הזה יופיעו כאן. אם זה נשאר ריק, התחבר מחדש מהתפריט.
+Notifications	התראות
+Notify on track change	הודע בעת החלפת שיר
+When a new song starts and Vinilo is not in focus	כששיר חדש מתחיל וVinilo לא בפוקוס
+Welcome to Vinilo	ברוך הבא ל-Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo מנגן את ספריית Apple Music שלך באופן מקורי ב-Linux. נדרש מנוי פעיל ל-Apple Music.
+Sign In to Apple Music	כניסה ל-Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	דף הכניסה של Apple נפתח בחלון נפרד, כולל אימות דו-שלבי אם החשבון שלך משתמש בו. הוא נסגר סופית לאחר הכניסה.
+Sign out of Apple Music?	להתנתק מ-Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo ישכח את ההתחברות הזו. התחברות מחדש תפתח שוב את חלון הכניסה של Apple.
+Cancel	ביטול
+Starting the playback engine	מפעיל את מנוע הניגון
+Connecting to Apple Music	מתחבר ל-Apple Music
+Playback unavailable	הניגון אינו זמין
+Ready	מוכן
+Nothing playing	שום דבר לא מתנגן
+Search Apple Music	חיפוש ב-Apple Music
+Find songs from the whole catalogue, not just your library.	מצא שירים מכל הקטלוג, לא רק מהספרייה שלך.
+Search Spotify	חיפוש ב-Spotify
+Search YouTube Music	חיפוש ב-YouTube Music
+Search Tidal	חיפוש ב-Tidal
+Nothing here yet	אין עדיין כלום כאן
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo מרענן את הספרייה שלך לאחר הכניסה. השתמש ב"טען מחדש" כדי לנסות שוב. אפשר גם לפתוח קובץ במחשב הזה — Vinilo מנגן גם אותם.
+No matches	אין התאמות
+Loading your library	טוען את הספרייה שלך
+Loading your albums	טוען את האלבומים שלך
+Loading your artists	טוען את האמנים שלך
+Loading your playlists	טוען את רשימות ההשמעה שלך
+Searching Apple Music	מחפש ב-Apple Music
+Search your library	חפש בספרייה שלך
+Search albums	חפש אלבומים
+Search artists	חפש אמנים
+Search playlists	חפש רשימות השמעה
+Title	כותרת
+Artist	אמן
+Album	אלבום
+Year	שנה
+Recently Updated	עודכנו לאחרונה
+_Reverse Order	_סדר הפוך
+Everything	הכול
+Could not load this page	לא ניתן לטעון את הדף הזה
+Pin Playlists	הצמד רשימות השמעה
+Pin a playlist	הצמד רשימת השמעה
+Pin All	הצמד הכול
+Unpin All	בטל הצמדת הכול
+_Add to the Sidebar	_הוסף לסרגל הצד
+_Remove from the Sidebar	_הסר מסרגל הצד
+Unavailable	לא זמין
+Your library has no playlists yet, or it has not finished loading.	לספרייה שלך אין עדיין רשימות השמעה, או שהטעינה לא הסתיימה.
+General	כללי
+Play or pause	הפעל או השהה
+Next track	הרצועה הבאה
+Previous track	הרצועה הקודמת
+Volume up	הגבר עוצמה
+Volume down	הנמך עוצמה
+Close the window	סגור את החלון
+Toggle the sidebar	הצג/הסתר סרגל צד
+Toggle the queue	הצג/הסתר את התור
+Preferences	העדפות
+Keyboard shortcuts	קיצורי מקלדת
+Quit	יציאה
+1 earlier	1 קודם
+Hide the tracks before this one	הסתר את השירים שלפני זה
+Show the tracks before this one	הצג את השירים שלפני זה
+1 track	שיר אחד
+album	אלבום
+artist	אמן
+playlist	רשימת השמעה
+song	שיר
+songs	שירים
+This album has no songs.	לאלבום הזה אין שירים.
+This artist has no albums.	לאמן הזה אין אלבומים.
+This playlist has no songs.	לרשימת ההשמעה הזו אין שירים.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	נגן מוזיקה מקורי ל-Linux ול-macOS.\n\nApple Music מתנגן דרך נגן MusicKit של Apple עם ה-CDM של Widevine מ-Google, בתהליך עזר נסתר. קבצים במחשב הזה מתנגנים באופן מקורי. Spotify מתנגן דרך librespot עם Premium; YouTube Music (בטא) מעדיף שמע InnerTube; Tidal (אלפא) עדיין משתמש ב-yt-dlp. לכל קטלוג נשמרת כניסה באמצעות עוגייה לספרייה ולחיפוש.
+Refreshing library…	מרענן את הספרייה…
+Adding to your library…	מוסיף לספרייה שלך…
+Favouriting…	מוסיף למועדפים…
+Removing from your library…	מסיר מהספרייה שלך…
+Removing favourite…	מסיר ממועדפים…
+That track is no longer in the queue	השיר הזה כבר לא בתור
+Nothing here can be streamed	שום דבר כאן לא ניתן להזרמה
+Liked Songs	שירים שאהבתי
+Your Top Tracks	השירים המובילים שלך
+Spotify is not signed in. Open Sign In from the menu and log in again.	לא נכנסת ל-Spotify. פתח "התחבר" מהתפריט והתחבר מחדש.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify לא הנפיק אסימון. התחבר מחדש מהתפריט אם זה חוזר על עצמו.
+Could not keep the session. Stay on the signed-in page, then press Done.	לא ניתן לשמור על הסשן. הישאר בדף הכניסה ולחץ על "סיום".
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	לא ניתן לטעון את הספרייה של הקטלוג הזה. נסה "רענן", או התחבר מחדש אם המקור דורש זאת.
+None of these tracks are available to stream	אף אחד מהשירים האלה לא זמין להזרמה
+Another Vinilo client is still open	לקוח Vinilo אחר עדיין פתוח
+Those tracks belong to another music source	השירים האלה שייכים למקור מוזיקה אחר
+Can't add Apple Music tracks to a file that's playing	אי אפשר להוסיף שירים של Apple Music לקובץ שמתנגן
+Can't remove the track that's playing	אי אפשר להסיר את השיר שמתנגן
+Not signed in yet	עדיין לא נכנסת
+Playback stopped responding — the player was restarted	הניגון הפסיק להגיב — נגן הופעל מחדש
+No cache directory	אין תיקיית מטמון
+That track is not on the Spotify queue	השיר הזה לא נמצא בתור של Spotify
+Spotify Premium is required for native playback	נדרש Spotify Premium לניגון מקורי
+That is not a Spotify track	זה לא שיר של Spotify
+The Spotify queue is empty	התור של Spotify ריק
+Spotify asked us to wait. Try Reload in a minute.	Spotify ביקש שנמתין. נסה "טען מחדש" בעוד דקה.
+Spotify did not answer in time. Try again.	Spotify לא הגיב בזמן. נסה שוב.
+Spotify's catalogue API changed. Sign in again, then Reload.	ממשק הקטלוג של Spotify השתנה. היכנס מחדש, ואז טען מחדש.
+New _playlist	_רשימת השמעה חדשה
+New playlist	רשימת השמעה חדשה
+Playlist name	שם רשימת ההשמעה
+Create	צור
+Add to _playlist	הוסף ל_רשימת השמעה
+Creating playlist…	יוצר רשימת השמעה…
+Adding to playlist…	מוסיף לרשימת ההשמעה…
+That item belongs to another music source.	הפריט הזה שייך למקור מוזיקה אחר.
+Lyrics	מילים
+Loading lyrics…	טוען מילים…
+No lyrics for this song	אין מילים לשיר הזה
+{n} earlier	{n} קודמים
+{n} tracks	{n} שירים
+{n} plays	{n} השמעות
+{n} views	{n} צפיות
+Sign In to {name}	כניסה ל-{name}
+Searching {name}	מחפש ב-{name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	אין בספרייה שלך התאמה ל"{query}". נסה לחפש ב-Apple Music.
+No album in your library matches “{query}”.	אין באלבומים שלך התאמה ל"{query}".
+No artist in your library matches “{query}”.	אין באמנים שלך התאמה ל"{query}".
+No playlist in your library matches “{query}”.	אין ברשימות ההשמעה שלך התאמה ל"{query}".
+{name} has nothing matching “{query}”.	ב-{name} אין שום דבר שמתאים ל"{query}".
+1 album	אלבום אחד
+{n} albums	{n} אלבומים
+Playlist	רשימת השמעה
+Vinilo {version} is available	Vinilo {version} זמין
+A new version of Vinilo is ready to install.	גרסה חדשה של Vinilo מוכנה להתקנה.
+Install and restart	התקן והפעל מחדש
+Later	מאוחר יותר
+View release	הצג את הגרסה
+Downloading Vinilo {version}…	מוריד את Vinilo {version}…
+Installing Vinilo {version} and restarting…	מתקין את Vinilo {version} ומפעיל מחדש…
+Vinilo is up to date ({version}).	Vinilo מעודכן ({version}).
+Could not check for updates: {why}	לא ניתן לבדוק עדכונים: {why}
+The update was not installed: {why}	העדכון לא הותקן: {why}
+The last update was not installed. {reason}	העדכון האחרון לא הותקן. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo לא נסגר בזמן, ולכן שום דבר לא שונה.
+The downloaded disk image could not be opened.	לא ניתן לפתוח את קובץ התמונה שהורד.
+The downloaded disk image does not contain Vinilo.	קובץ התמונה שהורד לא מכיל את Vinilo.
+The new version could not be copied next to the installed one.	לא ניתן להעתיק את הגרסה החדשה לצד הגרסה המותקנת.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS לא אפשר להחליף את האפליקציה. אשר את Vinilo תחת הגדרות המערכת ← פרטיות ואבטחה ← ניהול אפליקציות, או התקן את קובץ התמונה ידנית.
+The update helper stopped unexpectedly.	עוזר העדכון נעצר באופן לא צפוי.
+Sign Out	התנתק

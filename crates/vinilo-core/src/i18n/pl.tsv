@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Szukaj
+Songs	Utwory
+Albums	Albumy
+Artists	Wykonawcy
+Playlists	Playlisty
+Listen Now	Słuchaj teraz
+Listening	Odtwarzanie
+No listening history yet	Brak historii odtwarzania
+Play something and it will show up here.	Odtwórz coś, a pojawi się tutaj.
+Time listened	Czas słuchania
+Most played	Najczęściej odtwarzane
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Nakładaj utwory z katalogu przy pomijaniu lub przechodzeniu dalej.
+Playback	Odtwarzanie
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Poziom głosu — ścisz, aby usunąć wokalistę (katalog / lokalne)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Wysyłaj odtworzenia do Last.fm, aby statystyki słuchania podążały za Tobą w sieci. Utwórz konto API pod adresem last.fm/api/account/create, wklej klucz i wspólny sekret, a następnie połącz.
+API key	Klucz API
+Shared secret	Wspólny sekret
+Connect	Połącz
+Connected as {}	Połączono jako {}
+Disconnect	Rozłącz
+I authorized Vinilo	Autoryzowałem Vinilo
+Authorize Vinilo in the browser, then come back here.	Autoryzuj Vinilo w przeglądarce, a następnie wróć tutaj.
+Last.fm could not connect	Nie udało się połączyć z Last.fm
+Recently Played	Ostatnio odtwarzane
+Made for You	Dla Ciebie
+Songs for You	Utwory dla Ciebie
+Recently Added	Ostatnio dodane
+Charts	Notowania
+Loading recommendations	Wczytywanie rekomendacji
+Nothing to discover yet	Nic jeszcze do odkrycia
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Odtwórz coś, a Vinilo pokaże to tutaj wraz z playlistami i utworami, które poleca to źródło.
+Library	Biblioteka
+All	Wszystko
+Queue	Kolejka
+Apple Music	Apple Music
+Main Menu	Menu główne
+Toggle Sidebar	Przełącz pasek boczny
+Show sidebar	Pokaż pasek boczny
+Hide sidebar	Ukryj pasek boczny
+Reload	Odśwież
+Sort	Sortuj
+What to search for	Czego szukać
+Play	Odtwórz
+Pause	Wstrzymaj
+Shuffle	Losowo
+Repeat	Powtarzaj
+Repeat: off	Powtarzanie: wyłączone
+Repeat: all	Powtarzanie: wszystko
+Repeat: this track	Powtarzanie: ten utwór
+Previous	Poprzedni
+Next	Następny
+Volume	Głośność
+Clear the queue	Wyczyść kolejkę
+Nothing queued	Brak utworów w kolejce
+Remove from queue	Usuń z kolejki
+Track options	Opcje utworu
+Play _Next	Odtwórz _następny
+Add to _Queue	Dodaj do _kolejki
+Add to _Library	Dodaj do _biblioteki
+_Remove from Library	_Usuń z biblioteki
+_Favourite	_Ulubione
+Remove _Favourite	Usuń z _ulubionych
+Go to _Album	Przejdź do _albumu
+Go to A_rtist	Przejdź do _wykonawcy
+_Preferences	_Preferencje
+_Keyboard Shortcuts	_Skróty klawiszowe
+_About Vinilo	_O programie Vinilo
+Check for _Updates…	Sprawdź _aktualizacje…
+Check for updates	Sprawdź aktualizacje
+Once a day when Vinilo starts. Nothing is installed without asking	Raz dziennie po uruchomieniu Vinilo. Nic nie zostanie zainstalowane bez pytania
+_Sign Out	Wyloguj _się
+_Quit	_Zakończ
+View	Widok
+Window	Okno
+Help	Pomoc
+Play or Pause	Odtwórz lub wstrzymaj
+Volume Up	Zwiększ głośność
+Volume Down	Zmniejsz głośność
+Close Window	Zamknij okno
+Appearance	Wygląd
+Theme	Motyw
+Follow System	Zgodnie z systemem
+Light	Jasny
+Dark	Ciemny
+Accent Colour	Kolor akcentu
+Nodalia Teal	Turkus Nodalia
+Apple Music Red	Czerwień Apple Music
+Blue	Niebieski
+Purple	Fioletowy
+Green	Zielony
+Orange	Pomarańczowy
+Colour from the cover	Kolor z okładki
+A wash of the album's main colour behind the player	Delikatna poświata głównego koloru albumu za odtwarzaczem
+Tint from music source	Kolor ze źródła muzyki
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Czerwień Apple Music, zieleń Spotify, czerwień YouTube, cyjan Tidal
+Desktop window controls	Przyciski okna z pulpitu
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Używaj przycisków minimalizacji, maksymalizacji i zamykania z pulpitu zamiast przycisków Nodalia. Zastosuje się po ponownym uruchomieniu Vinilo
+Language	Język
+Interface language. Takes effect immediately.	Język interfejsu. Działa natychmiast.
+System	Systemowy
+Music source	Źródło muzyki
+Where Vinilo searches and plays.	Gdzie Vinilo szuka i odtwarza muzykę.
+Where is your music?	Gdzie jest Twoja muzyka?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Wybierz katalog. Apple Music i Spotify są gotowe; YouTube Music jest w wersji Beta. Tidal jest w wersji Alpha. Pliki na tym komputerze zawsze się odtwarzają.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Twoja biblioteka i katalog. Działa dobrze; ukryty odtwarzacz to nadal pełny Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Nie na macOS jeszcze: potrzebny jest podpis, na który Vinilo czeka. Do tego czasu Mac odtwarza tylko 90-sekundowe podglądy.
+This computer	Ten komputer
+Files you open, and folders you drop on Vinilo	Pliki, które otworzysz, i foldery upuszczone na Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Biblioteka i wyszukiwanie po zalogowaniu. Natywne odtwarzanie wymaga Spotify Premium.
+YouTube Music (Beta)	YouTube Music (Beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Biblioteka i wyszukiwanie po zalogowaniu. Dźwięk pochodzi bezpośrednio z YouTube Music.
+Tidal (Alpha)	Tidal (Alpha)
+Search after you sign in. Playback still goes through yt-dlp.	Wyszukiwanie po zalogowaniu. Odtwarzanie nadal korzysta z yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Możesz to zmienić później w Preferencjach. Źródła Beta działają; Alpha jest używalna, ale niedokończona. Spotify Premium odtwarza przez librespot; bez niego awaryjnie używany jest yt-dlp.
+Could not switch source while another Vinilo window is open.	Nie można zmienić źródła, gdy otwarte jest inne okno Vinilo.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Zaloguj się, aby Vinilo mogło korzystać z Twojej sesji w tym katalogu. Otworzy się okno, tak jak w Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Po zalogowaniu wyszukaj utwór i kliknij go. YouTube Music preferuje dźwięk InnerTube; Tidal nadal wymaga yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp nie znajduje się w PATH. YouTube Music nadal może odtwarzać przez InnerTube. Tidal wymaga yt-dlp i ffmpeg: brew install yt-dlp ffmpeg na macOS, pakiety Twojej dystrybucji na Linuksie.
+Sign In	Zaloguj się
+Choose another source	Wybierz inne źródło
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Strona logowania otworzy się w osobnym oknie, także z weryfikacją dwuetapową, jeśli Twoje konto jej używa. Zamknie się, gdy będziesz zalogowany.
+Done	Gotowe
+Open in browser	Otwórz w przeglądarce
+Sign in in the browser window that just opened, then come back and press Done.	Zaloguj się w właśnie otwartym oknie przeglądarki, wróć tutaj i naciśnij Gotowe.
+Sign out of this catalogue?	Wylogować się z tego katalogu?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo zapomni tę sesję. Ponowne zalogowanie otworzy ponownie okno logowania.
+Find a Spotify track and click it to play.	Znajdź utwór Spotify i kliknij go, aby odtworzyć.
+Find a YouTube Music track and click it to play.	Znajdź utwór YouTube Music i kliknij go, aby odtworzyć.
+Find a Tidal track and click it to play.	Znajdź utwór Tidal i kliknij go, aby odtworzyć.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Otwórz plik audio w Vinilo, upuść folder na okno lub ustaw Vinilo jako domyślny odtwarzacz muzyki w Ustawieniach GNOME.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Polubione utwory, albumy i playlisty z tego konta pojawią się tutaj. Jeśli nic się nie wyświetla, zaloguj się ponownie z menu.
+Notifications	Powiadomienia
+Notify on track change	Powiadamiaj o zmianie utworu
+When a new song starts and Vinilo is not in focus	Gdy zaczyna się nowy utwór, a Vinilo nie jest aktywne
+Welcome to Vinilo	Witaj w Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo natywnie odtwarza Twoją bibliotekę Apple Music w Linuksie. Wymaga aktywnej subskrypcji Apple Music.
+Sign In to Apple Music	Zaloguj się do Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Strona logowania Apple otworzy się w osobnym oknie, także z weryfikacją dwuetapową, jeśli Twoje konto jej używa. Zamknie się na dobre, gdy będziesz zalogowany.
+Sign out of Apple Music?	Wylogować się z Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo zapomni tę sesję. Ponowne zalogowanie otworzy ponownie okno logowania Apple.
+Cancel	Anuluj
+Starting the playback engine	Uruchamianie silnika odtwarzania
+Connecting to Apple Music	Łączenie z Apple Music
+Playback unavailable	Odtwarzanie niedostępne
+Ready	Gotowe
+Nothing playing	Nic nie jest odtwarzane
+Search Apple Music	Szukaj w Apple Music
+Find songs from the whole catalogue, not just your library.	Znajdź utwory z całego katalogu, nie tylko z Twojej biblioteki.
+Search Spotify	Szukaj w Spotify
+Search YouTube Music	Szukaj w YouTube Music
+Search Tidal	Szukaj w Tidal
+Nothing here yet	Nic tu jeszcze nie ma
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo odświeża Twoją bibliotekę po zalogowaniu. Użyj Odśwież, aby spróbować ponownie. Możesz też otworzyć plik na tym komputerze — Vinilo odtwarza również takie pliki.
+No matches	Brak wyników
+Loading your library	Wczytywanie Twojej biblioteki
+Loading your albums	Wczytywanie Twoich albumów
+Loading your artists	Wczytywanie Twoich wykonawców
+Loading your playlists	Wczytywanie Twoich playlist
+Searching Apple Music	Szukanie w Apple Music
+Search your library	Szukaj w bibliotece
+Search albums	Szukaj albumów
+Search artists	Szukaj wykonawców
+Search playlists	Szukaj playlist
+Title	Tytuł
+Artist	Wykonawca
+Album	Album
+Year	Rok
+Recently Updated	Ostatnio zaktualizowane
+_Reverse Order	_Odwróć kolejność
+Everything	Wszystko
+Could not load this page	Nie udało się wczytać tej strony
+Pin Playlists	Przypnij playlisty
+Pin a playlist	Przypnij playlistę
+Pin All	Przypnij wszystkie
+Unpin All	Odepnij wszystkie
+_Add to the Sidebar	_Dodaj do paska bocznego
+_Remove from the Sidebar	_Usuń z paska bocznego
+Unavailable	Niedostępne
+Your library has no playlists yet, or it has not finished loading.	Twoja biblioteka nie ma jeszcze playlist albo nie zakończono jej wczytywania.
+General	Ogólne
+Play or pause	Odtwórz lub wstrzymaj
+Next track	Następny utwór
+Previous track	Poprzedni utwór
+Volume up	Zwiększ głośność
+Volume down	Zmniejsz głośność
+Close the window	Zamknij okno
+Toggle the sidebar	Przełącz pasek boczny
+Toggle the queue	Przełącz kolejkę
+Preferences	Preferencje
+Keyboard shortcuts	Skróty klawiszowe
+Quit	Zakończ
+1 earlier	1 wcześniej
+Hide the tracks before this one	Ukryj utwory przed tym
+Show the tracks before this one	Pokaż utwory przed tym
+1 track	1 utwór
+album	album
+artist	wykonawca
+playlist	playlista
+song	utwór
+songs	utwory
+This album has no songs.	Ten album nie ma utworów.
+This artist has no albums.	Ten wykonawca nie ma albumów.
+This playlist has no songs.	Ta playlista nie ma utworów.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Natywny odtwarzacz muzyki dla Linuksa i macOS.\n\nApple Music odtwarza się przez odtwarzacz MusicKit Apple z użyciem CDM Widevine Google, w ukrytym procesie pomocniczym. Pliki na tym komputerze odtwarzają się natywnie. Spotify odtwarza się przez librespot, gdy masz Premium; YouTube Music (Beta) preferuje dźwięk InnerTube; Tidal (Alpha) nadal korzysta z yt-dlp. Każdy katalog zachowuje logowanie oparte na ciasteczkach do biblioteki i wyszukiwania.
+Refreshing library…	Odświeżanie biblioteki…
+Adding to your library…	Dodawanie do biblioteki…
+Favouriting…	Dodawanie do ulubionych…
+Removing from your library…	Usuwanie z biblioteki…
+Removing favourite…	Usuwanie z ulubionych…
+That track is no longer in the queue	Tego utworu nie ma już w kolejce
+Nothing here can be streamed	Nic tutaj nie może być odtwarzane strumieniowo
+Liked Songs	Polubione utwory
+Your Top Tracks	Twoje najczęściej odtwarzane utwory
+Spotify is not signed in. Open Sign In from the menu and log in again.	Nie jesteś zalogowany do Spotify. Otwórz Zaloguj się w menu i zaloguj się ponownie.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify nie wydało tokenu. Jeśli to się powtarza, zaloguj się ponownie z menu.
+Could not keep the session. Stay on the signed-in page, then press Done.	Nie udało się utrzymać sesji. Pozostań na stronie po zalogowaniu, a następnie naciśnij Gotowe.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Nie udało się wczytać biblioteki tego katalogu. Spróbuj Odśwież albo zaloguj się ponownie, jeśli to źródło tego wymaga.
+None of these tracks are available to stream	Żaden z tych utworów nie jest dostępny do odtwarzania strumieniowego
+Another Vinilo client is still open	Inny klient Vinilo jest nadal otwarty
+Those tracks belong to another music source	Te utwory należą do innego źródła muzyki
+Can't add Apple Music tracks to a file that's playing	Nie można dodać utworów Apple Music do odtwarzanego pliku
+Can't remove the track that's playing	Nie można usunąć odtwarzanego utworu
+Not signed in yet	Jeszcze nie zalogowano
+Playback stopped responding — the player was restarted	Odtwarzanie przestało odpowiadać — odtwarzacz został uruchomiony ponownie
+No cache directory	Brak katalogu pamięci podręcznej
+That track is not on the Spotify queue	Tego utworu nie ma w kolejce Spotify
+Spotify Premium is required for native playback	Do natywnego odtwarzania wymagane jest Spotify Premium
+That is not a Spotify track	To nie jest utwór Spotify
+The Spotify queue is empty	Kolejka Spotify jest pusta
+Spotify asked us to wait. Try Reload in a minute.	Spotify prosi o chwilę cierpliwości. Spróbuj Odświeżyć za minutę.
+Spotify did not answer in time. Try again.	Spotify nie odpowiedziało na czas. Spróbuj ponownie.
+Spotify's catalogue API changed. Sign in again, then Reload.	API katalogu Spotify się zmieniło. Zaloguj się ponownie, a potem Odśwież.
+New _playlist	Nowa _playlista
+New playlist	Nowa playlista
+Playlist name	Nazwa playlisty
+Create	Utwórz
+Add to _playlist	Dodaj do _playlisty
+Creating playlist…	Tworzenie playlisty…
+Adding to playlist…	Dodawanie do playlisty…
+That item belongs to another music source.	Ta pozycja należy do innego źródła muzyki.
+Lyrics	Teksty
+Loading lyrics…	Wczytywanie tekstów…
+No lyrics for this song	Brak tekstu do tego utworu
+{n} earlier	{n} wcześniej
+{n} tracks	{n} utworów
+{n} plays	{n} odtworzeń
+{n} views	{n} wyświetleń
+Sign In to {name}	Zaloguj się do {name}
+Searching {name}	Szukanie w {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	W Twojej bibliotece nic nie pasuje do „{query}”. Spróbuj wyszukać w Apple Music.
+No album in your library matches “{query}”.	W Twojej bibliotece nie ma albumu pasującego do „{query}”.
+No artist in your library matches “{query}”.	W Twojej bibliotece nie ma wykonawcy pasującego do „{query}”.
+No playlist in your library matches “{query}”.	W Twojej bibliotece nie ma playlisty pasującej do „{query}”.
+{name} has nothing matching “{query}”.	{name} nie ma niczego pasującego do „{query}”.
+1 album	1 album
+{n} albums	{n} albumów
+Playlist	Playlista
+Vinilo {version} is available	Dostępna jest wersja Vinilo {version}
+A new version of Vinilo is ready to install.	Nowa wersja Vinilo jest gotowa do instalacji.
+Install and restart	Zainstaluj i uruchom ponownie
+Later	Później
+View release	Wyświetl wydanie
+Downloading Vinilo {version}…	Pobieranie Vinilo {version}…
+Installing Vinilo {version} and restarting…	Instalowanie Vinilo {version} i ponowne uruchamianie…
+Vinilo is up to date ({version}).	Vinilo jest aktualne ({version}).
+Could not check for updates: {why}	Nie udało się sprawdzić aktualizacji: {why}
+The update was not installed: {why}	Aktualizacja nie została zainstalowana: {why}
+The last update was not installed. {reason}	Ostatnia aktualizacja nie została zainstalowana. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo nie zamknęło się na czas, więc nic nie zostało zmienione.
+The downloaded disk image could not be opened.	Nie udało się otworzyć pobranego obrazu dysku.
+The downloaded disk image does not contain Vinilo.	Pobrany obraz dysku nie zawiera Vinilo.
+The new version could not be copied next to the installed one.	Nowej wersji nie udało się skopiować obok zainstalowanej.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS nie pozwolił zastąpić aplikacji. Zezwól Vinilo w Ustawienia systemowe → Prywatność i ochrona → Zarządzanie aplikacjami albo zainstaluj obraz dysku ręcznie.
+The update helper stopped unexpectedly.	Pomocnik aktualizacji zatrzymał się nieoczekiwanie.
+Sign Out	Wyloguj się

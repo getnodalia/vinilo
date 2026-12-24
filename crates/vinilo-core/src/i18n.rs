@@ -22,7 +22,9 @@
 //! 4. Extend every `match current()` that builds a sentence, not only `t`.
 
 use std::cell::Cell;
+use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::OnceLock;
 
 use crate::paths;
 
@@ -31,42 +33,47 @@ use crate::paths;
 pub enum Locale {
     #[default]
     System,
-    English,
-    Spanish,
+    Fixed(Language),
 }
 
 impl Locale {
     pub fn as_str(self) -> &'static str {
         match self {
             Self::System => "system",
-            Self::English => "en",
-            Self::Spanish => "es",
+            Self::Fixed(language) => language.code(),
         }
     }
 
     pub fn parse(s: &str) -> Option<Self> {
-        match s.trim() {
+        let s = s.trim();
+        match s {
             "system" | "auto" => Some(Self::System),
-            "en" | "english" => Some(Self::English),
-            "es" | "spanish" | "español" | "espanol" => Some(Self::Spanish),
-            _ => None,
+            "english" => Some(Self::Fixed(Language::English)),
+            "spanish" | "español" | "espanol" => Some(Self::Fixed(Language::Spanish)),
+            _ => Language::ALL
+                .into_iter()
+                .find(|l| l.code() == s)
+                .map(Self::Fixed),
         }
     }
 
-    /// Index in the Preferences combo, and back.
+    /// Index in the Preferences combo (System, then [`Language::ALL`]), and back.
     pub fn from_index(i: u32) -> Self {
-        match i {
-            1 => Self::English,
-            2 => Self::Spanish,
-            _ => Self::System,
-        }
+        usize::try_from(i)
+            .ok()
+            .and_then(|i| i.checked_sub(1))
+            .and_then(|i| Language::ALL.get(i).copied())
+            .map_or(Self::System, Self::Fixed)
     }
 
     pub fn index(self) -> u32 {
         match self {
             Self::System => 0,
-            Self::English => 1,
-            Self::Spanish => 2,
+            Self::Fixed(language) => Language::ALL
+                .iter()
+                .position(|&l| l == language)
+                .and_then(|i| u32::try_from(i + 1).ok())
+                .unwrap_or(0),
         }
     }
 
@@ -74,51 +81,216 @@ impl Locale {
     pub fn resolve(self) -> Language {
         match self {
             Self::System => Language::from_environment(),
-            Self::English => Language::English,
-            Self::Spanish => Language::Spanish,
+            Self::Fixed(language) => language,
         }
     }
 }
 
-/// A language Vinilo ships translations for.
-///
-/// Add a variant here when teaching the app another language — see the module
-/// header.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Language {
     #[default]
     English,
     Spanish,
+    Ar,
+    Bg,
+    Bs,
+    Cs,
+    Da,
+    De,
+    Fi,
+    Fr,
+    He,
+    Hu,
+    Id,
+    It,
+    Ja,
+    Ka,
+    Ko,
+    Nb,
+    Nl,
+    Pl,
+    PtBr,
+    Ro,
+    Ru,
+    Sr,
+    Sv,
+    Tr,
+    Uk,
+    Vi,
+    ZhHans,
+    ZhHant,
 }
 
 impl Language {
-    /// The language's code, for texts that come from outside this module.
-    pub fn code(self) -> &'static str {
-        match self {
-            Self::English => "en",
-            Self::Spanish => "es",
-        }
-    }
+    pub const ALL: [Language; 30] = [
+        Language::English,
+        Language::Spanish,
+        Language::Ar,
+        Language::Bg,
+        Language::Bs,
+        Language::Cs,
+        Language::Da,
+        Language::De,
+        Language::Fi,
+        Language::Fr,
+        Language::He,
+        Language::Hu,
+        Language::Id,
+        Language::It,
+        Language::Ja,
+        Language::Ka,
+        Language::Ko,
+        Language::Nb,
+        Language::Nl,
+        Language::Pl,
+        Language::PtBr,
+        Language::Ro,
+        Language::Ru,
+        Language::Sr,
+        Language::Sv,
+        Language::Tr,
+        Language::Uk,
+        Language::Vi,
+        Language::ZhHans,
+        Language::ZhHant,
+    ];
 
     /// Always in the language itself, so the combo is readable before you pick.
     pub fn native_name(self) -> &'static str {
         match self {
             Self::English => "English",
             Self::Spanish => "Español",
+            Self::Ar => "العربية",
+            Self::Bg => "Български",
+            Self::Bs => "Bosanski",
+            Self::Cs => "Čeština",
+            Self::Da => "Dansk",
+            Self::De => "Deutsch",
+            Self::Fi => "Suomi",
+            Self::Fr => "Français",
+            Self::He => "עברית",
+            Self::Hu => "Magyar",
+            Self::Id => "Bahasa Indonesia",
+            Self::It => "Italiano",
+            Self::Ja => "日本語",
+            Self::Ka => "ქართული",
+            Self::Ko => "한국어",
+            Self::Nb => "Norsk bokmål",
+            Self::Nl => "Nederlands",
+            Self::Pl => "Polski",
+            Self::PtBr => "Português (Brasil)",
+            Self::Ro => "Română",
+            Self::Ru => "Русский",
+            Self::Sr => "Српски",
+            Self::Sv => "Svenska",
+            Self::Tr => "Türkçe",
+            Self::Uk => "Українська",
+            Self::Vi => "Tiếng Việt",
+            Self::ZhHans => "简体中文",
+            Self::ZhHant => "繁體中文",
         }
     }
 
-    /// Primary tag of a locale string (`es_ES.UTF-8` → Spanish). Unknown → English.
+    /// `en`, `pt-br`, `zh-hans`: what the preference file and the shared Nodalia crates use.
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::English => "en",
+            Self::Spanish => "es",
+            Self::Ar => "ar",
+            Self::Bg => "bg",
+            Self::Bs => "bs",
+            Self::Cs => "cs",
+            Self::Da => "da",
+            Self::De => "de",
+            Self::Fi => "fi",
+            Self::Fr => "fr",
+            Self::He => "he",
+            Self::Hu => "hu",
+            Self::Id => "id",
+            Self::It => "it",
+            Self::Ja => "ja",
+            Self::Ka => "ka",
+            Self::Ko => "ko",
+            Self::Nb => "nb",
+            Self::Nl => "nl",
+            Self::Pl => "pl",
+            Self::PtBr => "pt-br",
+            Self::Ro => "ro",
+            Self::Ru => "ru",
+            Self::Sr => "sr",
+            Self::Sv => "sv",
+            Self::Tr => "tr",
+            Self::Uk => "uk",
+            Self::Vi => "vi",
+            Self::ZhHans => "zh-hans",
+            Self::ZhHant => "zh-hant",
+        }
+    }
+
+    fn catalog_text(self) -> &'static str {
+        match self {
+            Self::English | Self::Spanish => "",
+            Self::Ar => include_str!("i18n/ar.tsv"),
+            Self::Bg => include_str!("i18n/bg.tsv"),
+            Self::Bs => include_str!("i18n/bs.tsv"),
+            Self::Cs => include_str!("i18n/cs.tsv"),
+            Self::Da => include_str!("i18n/da.tsv"),
+            Self::De => include_str!("i18n/de.tsv"),
+            Self::Fi => include_str!("i18n/fi.tsv"),
+            Self::Fr => include_str!("i18n/fr.tsv"),
+            Self::He => include_str!("i18n/he.tsv"),
+            Self::Hu => include_str!("i18n/hu.tsv"),
+            Self::Id => include_str!("i18n/id.tsv"),
+            Self::It => include_str!("i18n/it.tsv"),
+            Self::Ja => include_str!("i18n/ja.tsv"),
+            Self::Ka => include_str!("i18n/ka.tsv"),
+            Self::Ko => include_str!("i18n/ko.tsv"),
+            Self::Nb => include_str!("i18n/nb.tsv"),
+            Self::Nl => include_str!("i18n/nl.tsv"),
+            Self::Pl => include_str!("i18n/pl.tsv"),
+            Self::PtBr => include_str!("i18n/pt-br.tsv"),
+            Self::Ro => include_str!("i18n/ro.tsv"),
+            Self::Ru => include_str!("i18n/ru.tsv"),
+            Self::Sr => include_str!("i18n/sr.tsv"),
+            Self::Sv => include_str!("i18n/sv.tsv"),
+            Self::Tr => include_str!("i18n/tr.tsv"),
+            Self::Uk => include_str!("i18n/uk.tsv"),
+            Self::Vi => include_str!("i18n/vi.tsv"),
+            Self::ZhHans => include_str!("i18n/zh-hans.tsv"),
+            Self::ZhHant => include_str!("i18n/zh-hant.tsv"),
+        }
+    }
+
+    /// The language a locale tag names (`es_ES.UTF-8`, `zh-Hant-TW`); English when unknown.
     pub fn from_locale_tag(raw: &str) -> Self {
-        let primary = raw
-            .split(['.', '_', '-'])
+        let raw = raw
+            .split(':')
             .next()
             .unwrap_or("")
+            .trim()
             .to_ascii_lowercase();
-        match primary.as_str() {
-            "es" => Self::Spanish,
-            _ => Self::English,
-        }
+        let mut parts = raw.split(['.', '_', '-', '@']);
+        let primary = parts.next().unwrap_or("");
+        let code = match primary {
+            "nn" | "no" => "nb",
+            "iw" => "he",
+            "in" => "id",
+            "pt" => "pt-br",
+            "zh" => {
+                let rest: Vec<&str> = parts.collect();
+                let has = |t: &str| rest.contains(&t);
+                if has("hant") || (!has("hans") && (has("tw") || has("hk") || has("mo"))) {
+                    "zh-hant"
+                } else {
+                    "zh-hans"
+                }
+            }
+            other => other,
+        };
+        Self::ALL
+            .into_iter()
+            .find(|l| l.code() == code)
+            .unwrap_or_default()
     }
 
     /// Primary tag of `LC_MESSAGES` / `LANG`. Unknown tags → English.
@@ -129,6 +301,39 @@ impl Language {
             .unwrap_or_default();
         Self::from_locale_tag(&raw)
     }
+}
+
+/// A catalog's rows (English → translation), read once. `\n` in the file is a line break.
+fn catalog(language: Language) -> Option<&'static HashMap<String, String>> {
+    static ROWS: [OnceLock<HashMap<String, String>>; Language::ALL.len()] =
+        [const { OnceLock::new() }; Language::ALL.len()];
+    let index = Language::ALL.iter().position(|&l| l == language)?;
+    ROWS.get(index).map(|cell| {
+        cell.get_or_init(|| {
+            language
+                .catalog_text()
+                .lines()
+                .filter_map(|l| l.split_once('\t'))
+                .map(|(k, v)| (k.replace("\\n", "\n"), v.replace("\\n", "\n")))
+                .collect()
+        })
+    })
+}
+
+/// A sentence with `{placeholders}` in the current language; English and Spanish are written
+/// beside each other, the other languages are looked up by the English.
+fn pick(en: &'static str, es: &'static str) -> &'static str {
+    match current() {
+        Language::English => en,
+        Language::Spanish => es,
+        other => translated(other, en),
+    }
+}
+
+fn translated(language: Language, english: &'static str) -> &'static str {
+    catalog(language)
+        .and_then(|c| c.get(english))
+        .map_or(english, String::as_str)
 }
 
 thread_local! {
@@ -438,6 +643,7 @@ pub fn t(key: Key) -> &'static str {
     match current() {
         Language::English => en(key),
         Language::Spanish => es(key),
+        other => translated(other, en(key)),
     }
 }
 
@@ -1144,34 +1350,25 @@ fn es(key: Key) -> &'static str {
 
 /// English/Spanish templates that need a number or a query.
 pub fn earlier_n(n: usize) -> String {
-    match current() {
-        Language::English => format!("{n} earlier"),
-        Language::Spanish => format!("{n} anteriores"),
-    }
+    pick("{n} earlier", "{n} anteriores").replace("{n}", &n.to_string())
 }
 
 pub fn tracks_n(n: usize) -> String {
-    match current() {
-        Language::English => format!("{n} tracks"),
-        Language::Spanish => format!("{n} canciones"),
-    }
+    pick("{n} tracks", "{n} canciones").replace("{n}", &n.to_string())
 }
 
 pub fn plays_n(n: u64) -> String {
-    match current() {
-        Language::English => format!("{n} plays"),
-        Language::Spanish => format!("{n} reproducciones"),
-    }
+    pick("{n} plays", "{n} reproducciones").replace("{n}", &n.to_string())
 }
 
 /// Compact public count with a unit — `12.4K views` / `1.2M reproducciones`.
 pub fn public_count_label(compact: &str, youtube: bool) -> String {
-    match current() {
-        Language::English if youtube => format!("{compact} views"),
-        Language::English => format!("{compact} plays"),
-        Language::Spanish if youtube => format!("{compact} vistas"),
-        Language::Spanish => format!("{compact} reproducciones"),
-    }
+    let template = if youtube {
+        pick("{n} views", "{n} vistas")
+    } else {
+        pick("{n} plays", "{n} reproducciones")
+    };
+    template.replace("{n}", compact)
 }
 
 pub fn catalog_search(provider: crate::provider::Provider) -> &'static str {
@@ -1207,51 +1404,44 @@ pub fn catalog_heading(provider: crate::provider::Provider) -> &'static str {
 }
 
 pub fn catalog_sign_in(provider: crate::provider::Provider) -> String {
-    let name = catalog_heading(provider);
-    match current() {
-        Language::English => format!("Sign In to {name}"),
-        Language::Spanish => format!("Iniciar sesión en {name}"),
-    }
+    pick("Sign In to {name}", "Iniciar sesión en {name}")
+        .replace("{name}", catalog_heading(provider))
 }
 
 pub fn searching_catalog(provider: crate::provider::Provider) -> String {
-    let name = catalog_heading(provider);
-    match current() {
-        Language::English => format!("Searching {name}"),
-        Language::Spanish => format!("Buscando en {name}"),
-    }
+    pick("Searching {name}", "Buscando en {name}").replace("{name}", catalog_heading(provider))
 }
 
 pub fn no_library_songs(query: &str) -> String {
-    match current() {
-        Language::English => {
-            format!("Nothing in your library matches “{query}”. Try searching Apple Music.")
-        }
-        Language::Spanish => {
-            format!("Nada en tu biblioteca coincide con «{query}». Prueba a buscar en Apple Music.")
-        }
-    }
+    pick(
+        "Nothing in your library matches “{query}”. Try searching Apple Music.",
+        "Nada en tu biblioteca coincide con «{query}». Prueba a buscar en Apple Music.",
+    )
+    .replace("{query}", query)
 }
 
 pub fn no_library_albums(query: &str) -> String {
-    match current() {
-        Language::English => format!("No album in your library matches “{query}”."),
-        Language::Spanish => format!("Ningún álbum de tu biblioteca coincide con «{query}»."),
-    }
+    pick(
+        "No album in your library matches “{query}”.",
+        "Ningún álbum de tu biblioteca coincide con «{query}».",
+    )
+    .replace("{query}", query)
 }
 
 pub fn no_library_artists(query: &str) -> String {
-    match current() {
-        Language::English => format!("No artist in your library matches “{query}”."),
-        Language::Spanish => format!("Ningún artista de tu biblioteca coincide con «{query}»."),
-    }
+    pick(
+        "No artist in your library matches “{query}”.",
+        "Ningún artista de tu biblioteca coincide con «{query}».",
+    )
+    .replace("{query}", query)
 }
 
 pub fn no_library_playlists(query: &str) -> String {
-    match current() {
-        Language::English => format!("No playlist in your library matches “{query}”."),
-        Language::Spanish => format!("Ninguna lista de tu biblioteca coincide con «{query}»."),
-    }
+    pick(
+        "No playlist in your library matches “{query}”.",
+        "Ninguna lista de tu biblioteca coincide con «{query}».",
+    )
+    .replace("{query}", query)
 }
 
 pub fn no_catalog(query: &str) -> String {
@@ -1259,20 +1449,26 @@ pub fn no_catalog(query: &str) -> String {
 }
 
 pub fn no_catalog_for(query: &str, provider: crate::provider::Provider) -> String {
-    let name = catalog_heading(provider);
-    match current() {
-        Language::English => format!("{name} has nothing matching “{query}”."),
-        Language::Spanish => format!("{name} no tiene nada que coincida con «{query}»."),
-    }
+    pick(
+        "{name} has nothing matching “{query}”.",
+        "{name} no tiene nada que coincida con «{query}».",
+    )
+    .replace("{name}", catalog_heading(provider))
+    .replace("{query}", query)
 }
 
 pub fn albums_count(n: usize) -> String {
-    match current() {
-        Language::English if n == 1 => "1 album".into(),
-        Language::English => format!("{n} albums"),
-        Language::Spanish if n == 1 => "1 álbum".into(),
-        Language::Spanish => format!("{n} álbumes"),
-    }
+    let template = if n == 1 {
+        pick("1 album", "1 álbum")
+    } else {
+        pick("{n} albums", "{n} álbumes")
+    };
+    template.replace("{n}", &n.to_string())
+}
+
+/// The kind of a playlist, shown on its page.
+pub fn playlist_kind() -> &'static str {
+    pick("Playlist", "Lista")
 }
 
 pub fn empty_album() -> &'static str {
@@ -1290,148 +1486,148 @@ pub fn empty_artist() -> &'static str {
 /// Strings for the in-app updater. Sentences that carry a version or a reason are functions, like
 /// the other composed texts here.
 pub mod update {
-    use super::{Language, current};
-
-    fn pick(en: String, es: String) -> String {
-        match current() {
-            Language::English => en,
-            Language::Spanish => es,
-        }
-    }
+    use super::pick;
 
     pub fn available_title(version: &str) -> String {
         pick(
-            format!("Vinilo {version} is available"),
-            format!("Vinilo {version} está disponible"),
+            "Vinilo {version} is available",
+            "Vinilo {version} está disponible",
         )
+        .replace("{version}", version)
     }
 
     pub fn available_body_fallback() -> String {
         pick(
-            "A new version of Vinilo is ready to install.".into(),
-            "Hay una versión nueva de Vinilo lista para instalar.".into(),
+            "A new version of Vinilo is ready to install.",
+            "Hay una versión nueva de Vinilo lista para instalar.",
         )
+        .to_string()
     }
 
     pub fn managed_hint() -> String {
         pick(
             "This installation is updated by its package manager or Flatpak. The release page has the details."
-                .into(),
+                ,
             "Esta instalación se actualiza con su gestor de paquetes o con Flatpak. La página de la versión tiene los detalles."
-                .into(),
-        )
+                ,
+        ).to_string()
     }
 
     pub fn install() -> String {
-        pick("Install and restart".into(), "Instalar y reiniciar".into())
+        pick("Install and restart", "Instalar y reiniciar").to_string()
     }
 
     pub fn later() -> String {
-        pick("Later".into(), "Más tarde".into())
+        pick("Later", "Más tarde").to_string()
     }
 
     pub fn open_page() -> String {
-        pick("View release".into(), "Ver la versión".into())
+        pick("View release", "Ver la versión").to_string()
     }
 
     pub fn downloading(version: &str) -> String {
         pick(
-            format!("Downloading Vinilo {version}…"),
-            format!("Descargando Vinilo {version}…"),
+            "Downloading Vinilo {version}…",
+            "Descargando Vinilo {version}…",
         )
+        .replace("{version}", version)
     }
 
     pub fn restarting(version: &str) -> String {
         pick(
-            format!("Installing Vinilo {version} and restarting…"),
-            format!("Instalando Vinilo {version} y reiniciando…"),
+            "Installing Vinilo {version} and restarting…",
+            "Instalando Vinilo {version} y reiniciando…",
         )
+        .replace("{version}", version)
     }
 
     pub fn up_to_date(version: &str) -> String {
         pick(
-            format!("Vinilo is up to date ({version})."),
-            format!("Vinilo está al día ({version})."),
+            "Vinilo is up to date ({version}).",
+            "Vinilo está al día ({version}).",
         )
+        .replace("{version}", version)
     }
 
     pub fn check_failed(why: &str) -> String {
         pick(
-            format!("Could not check for updates: {why}"),
-            format!("No se pudo buscar actualizaciones: {why}"),
+            "Could not check for updates: {why}",
+            "No se pudo buscar actualizaciones: {why}",
         )
+        .replace("{why}", why)
     }
 
     pub fn install_failed(why: &str) -> String {
         pick(
-            format!("The update was not installed: {why}"),
-            format!("No se instaló la actualización: {why}"),
+            "The update was not installed: {why}",
+            "No se instaló la actualización: {why}",
         )
+        .replace("{why}", why)
     }
 
     /// Why the last macOS update was not installed, read at the next start.
     pub fn last_failed(reason: &str) -> String {
         pick(
-            format!("The last update was not installed. {reason}"),
-            format!("La última actualización no se instaló. {reason}"),
+            "The last update was not installed. {reason}",
+            "La última actualización no se instaló. {reason}",
         )
+        .replace("{reason}", reason)
     }
 
     pub fn reason_still_running() -> String {
         pick(
-            "Vinilo did not close in time, so nothing was changed.".into(),
-            "Vinilo no se cerró a tiempo, así que no se cambió nada.".into(),
+            "Vinilo did not close in time, so nothing was changed.",
+            "Vinilo no se cerró a tiempo, así que no se cambió nada.",
         )
+        .to_string()
     }
 
     pub fn reason_mount() -> String {
         pick(
-            "The downloaded disk image could not be opened.".into(),
-            "No se pudo abrir la imagen de disco descargada.".into(),
+            "The downloaded disk image could not be opened.",
+            "No se pudo abrir la imagen de disco descargada.",
         )
+        .to_string()
     }
 
     pub fn reason_contents() -> String {
         pick(
-            "The downloaded disk image does not contain Vinilo.".into(),
-            "La imagen de disco descargada no contiene Vinilo.".into(),
+            "The downloaded disk image does not contain Vinilo.",
+            "La imagen de disco descargada no contiene Vinilo.",
         )
+        .to_string()
     }
 
     pub fn reason_copy() -> String {
         pick(
-            "The new version could not be copied next to the installed one.".into(),
-            "No se pudo copiar la versión nueva junto a la instalada.".into(),
+            "The new version could not be copied next to the installed one.",
+            "No se pudo copiar la versión nueva junto a la instalada.",
         )
+        .to_string()
     }
 
     pub fn reason_replace() -> String {
         pick(
-            "macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.".into(),
-            "macOS no permitió sustituir la app. Permite a Vinilo en Ajustes del Sistema → Privacidad y seguridad → Gestión de apps, o instala la imagen de disco a mano.".into(),
-        )
+            "macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.",
+            "macOS no permitió sustituir la app. Permite a Vinilo en Ajustes del Sistema → Privacidad y seguridad → Gestión de apps, o instala la imagen de disco a mano.",
+        ).to_string()
     }
 
     pub fn reason_other() -> String {
         pick(
-            "The update helper stopped unexpectedly.".into(),
-            "El ayudante de actualización se detuvo de forma inesperada.".into(),
+            "The update helper stopped unexpectedly.",
+            "El ayudante de actualización se detuvo de forma inesperada.",
         )
+        .to_string()
     }
 }
 
 pub fn sign_out_button() -> &'static str {
-    match current() {
-        Language::English => "Sign Out",
-        Language::Spanish => "Cerrar sesión",
-    }
+    pick("Sign Out", "Cerrar sesión")
 }
 
 pub fn quit_button() -> &'static str {
-    match current() {
-        Language::English => "Quit",
-        Language::Spanish => "Salir",
-    }
+    pick("Quit", "Salir")
 }
 
 #[cfg(test)]
@@ -1440,7 +1636,7 @@ mod tests {
 
     #[test]
     fn locale_round_trips() {
-        for locale in [Locale::System, Locale::English, Locale::Spanish] {
+        for locale in std::iter::once(Locale::System).chain(Language::ALL.map(Locale::Fixed)) {
             assert_eq!(Locale::parse(locale.as_str()), Some(locale));
             assert_eq!(Locale::from_index(locale.index()), locale);
         }
@@ -1448,37 +1644,40 @@ mod tests {
 
     #[test]
     fn unknown_locale_is_none() {
-        assert_eq!(Locale::parse("fr"), None);
+        assert_eq!(Locale::parse("xx"), None);
         assert_eq!(Locale::parse(""), None);
     }
 
     #[test]
     fn spanish_welcome_is_spanish() {
-        set_current(Locale::Spanish);
+        set_current(Locale::Fixed(Language::Spanish));
         assert_eq!(t(Key::WelcomeTitle), "Bienvenido a Vinilo");
         assert_eq!(t(Key::SignIn), "Iniciar sesión en Apple Music");
-        set_current(Locale::English);
+        set_current(Locale::Fixed(Language::English));
         assert_eq!(t(Key::WelcomeTitle), "Welcome to Vinilo");
     }
 
     #[test]
     fn empty_states_are_complete_sentences() {
-        set_current(Locale::English);
+        set_current(Locale::Fixed(Language::English));
         assert_eq!(empty_album(), "This album has no songs.");
         assert_eq!(empty_playlist(), "This playlist has no songs.");
         assert_eq!(empty_artist(), "This artist has no albums.");
-        set_current(Locale::Spanish);
+        set_current(Locale::Fixed(Language::Spanish));
         assert_eq!(empty_album(), "Este álbum no tiene canciones.");
         assert_eq!(empty_playlist(), "Esta lista no tiene canciones.");
         assert_eq!(empty_artist(), "Este artista no tiene álbumes.");
-        set_current(Locale::English);
+        set_current(Locale::Fixed(Language::English));
     }
 
     #[test]
     fn system_locale_follows_lang_tag() {
         assert_eq!(Language::from_locale_tag("es_ES.UTF-8"), Language::Spanish);
         assert_eq!(Language::from_locale_tag("en_GB.UTF-8"), Language::English);
-        assert_eq!(Language::from_locale_tag("fr_FR"), Language::English);
+        assert_eq!(Language::from_locale_tag("fr_FR"), Language::Fr);
+        assert_eq!(Language::from_locale_tag("pt_BR.UTF-8"), Language::PtBr);
+        assert_eq!(Language::from_locale_tag("zh_TW.UTF-8"), Language::ZhHant);
+        assert_eq!(Language::from_locale_tag("et_EE"), Language::English);
         assert_eq!(Language::from_locale_tag(""), Language::English);
     }
 
@@ -1521,5 +1720,30 @@ mod tests {
             "English sentences shown to the person without `t`:\n{}",
             found.join("\n")
         );
+    }
+
+    /// Every key and composed sentence has a row in every catalog, with its placeholders.
+    #[test]
+    fn every_catalog_translates_every_sentence() {
+        let source = include_str!("i18n.rs");
+        let source = source.split("#[cfg(test)]").next().unwrap_or(source);
+        let de = catalog(Language::De).expect("German catalog");
+        for language in Language::ALL.into_iter().skip(2) {
+            let rows = catalog(language).expect("catalog");
+            assert_eq!(rows.len(), de.len(), "{}", language.code());
+            for (english, text) in rows {
+                assert!(!text.is_empty(), "{}: {english}", language.code());
+                for placeholder in ["{n}", "{name}", "{query}", "{version}", "{why}", "{reason}"] {
+                    assert_eq!(
+                        english.matches(placeholder).count(),
+                        text.matches(placeholder).count(),
+                        "{}: {english}",
+                        language.code()
+                    );
+                }
+                assert!(de.contains_key(english), "{}: {english}", language.code());
+            }
+        }
+        assert!(source.contains("fn pick("));
     }
 }

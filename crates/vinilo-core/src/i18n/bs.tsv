@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Pretraga
+Songs	Pjesme
+Albums	Albumi
+Artists	Izvođači
+Playlists	Plejliste
+Listen Now	Slušaj sada
+Listening	Slušanje
+No listening history yet	Još nema historije slušanja
+Play something and it will show up here.	Pusti nešto i pojavit će se ovdje.
+Time listened	Vrijeme slušanja
+Most played	Najslušanije
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Preklapaj pjesme iz kataloga pri preskakanju ili prelasku.
+Playback	Reprodukcija
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Nivo glasa — smanji da ukloniš pjevača (katalog / lokalno)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Šalji reprodukcije na Last.fm da tvoja statistika slušanja prati tebe na internetu. Napravi API nalog na last.fm/api/account/create, zalijepi ključ i zajedničku tajnu, pa se poveži.
+API key	API ključ
+Shared secret	Zajednička tajna
+Connect	Poveži
+Connected as {}	Povezano kao {}
+Disconnect	Prekini vezu
+I authorized Vinilo	Autorizovao/la sam Vinilo
+Authorize Vinilo in the browser, then come back here.	Autorizuj Vinilo u pretraživaču, pa se vrati ovdje.
+Last.fm could not connect	Last.fm se nije mogao povezati
+Recently Played	Nedavno puštano
+Made for You	Preporučeno za tebe
+Songs for You	Pjesme za tebe
+Recently Added	Nedavno dodano
+Charts	Top liste
+Loading recommendations	Učitavanje preporuka
+Nothing to discover yet	Još nema šta otkriti
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Pusti nešto i Vinilo će ovdje prikazati to, zajedno s plejlistama i pjesmama koje preporučuje ovaj izvor.
+Library	Biblioteka
+All	Sve
+Queue	Red čekanja
+Apple Music	Apple Music
+Main Menu	Glavni meni
+Toggle Sidebar	Prikaži/sakrij bočnu traku
+Show sidebar	Prikaži bočnu traku
+Hide sidebar	Sakrij bočnu traku
+Reload	Ponovo učitaj
+Sort	Sortiraj
+What to search for	Šta tražiti
+Play	Pusti
+Pause	Pauziraj
+Shuffle	Nasumično
+Repeat	Ponavljanje
+Repeat: off	Ponavljanje: isključeno
+Repeat: all	Ponavljanje: sve
+Repeat: this track	Ponavljanje: ova pjesma
+Previous	Prethodna
+Next	Sljedeća
+Volume	Glasnoća
+Clear the queue	Isprazni red čekanja
+Nothing queued	Ništa nije u redu čekanja
+Remove from queue	Ukloni iz reda čekanja
+Track options	Opcije pjesme
+Play _Next	Pusti _sljedeću
+Add to _Queue	Dodaj u _red čekanja
+Add to _Library	Dodaj u _biblioteku
+_Remove from Library	_Ukloni iz biblioteke
+_Favourite	_Omiljena
+Remove _Favourite	Ukloni iz _omiljenih
+Go to _Album	Idi na _album
+Go to A_rtist	Idi na _izvođača
+_Preferences	_Postavke
+_Keyboard Shortcuts	_Prečice na tastaturi
+_About Vinilo	_O programu Vinilo
+Check for _Updates…	Provjeri _ažuriranja…
+Check for updates	Provjeri ažuriranja
+Once a day when Vinilo starts. Nothing is installed without asking	Jednom dnevno kad se Vinilo pokrene. Ništa se ne instalira bez pitanja
+_Sign Out	_Odjavi se
+_Quit	_Zatvori
+View	Prikaz
+Window	Prozor
+Help	Pomoć
+Play or Pause	Pusti ili pauziraj
+Volume Up	Pojačaj glasnoću
+Volume Down	Smanji glasnoću
+Close Window	Zatvori prozor
+Appearance	Izgled
+Theme	Tema
+Follow System	Prati sistem
+Light	Svijetla
+Dark	Tamna
+Accent Colour	Boja naglaska
+Nodalia Teal	Nodalia tirkizna
+Apple Music Red	Crvena Apple Music
+Blue	Plava
+Purple	Ljubičasta
+Green	Zelena
+Orange	Narandžasta
+Colour from the cover	Boja s omota
+A wash of the album's main colour behind the player	Blaga nijansa glavne boje albuma iza plejera
+Tint from music source	Boja prema izvoru muzike
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Crvena Apple Music, zelena Spotify, crvena YouTube, cijan Tidal
+Desktop window controls	Kontrole prozora radne površine
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Koristi dugmad za minimizaciju, maksimizaciju i zatvaranje radne površine umjesto Nodalijinih. Primjenjuje se nakon ponovnog pokretanja Vinilo
+Language	Jezik
+Interface language. Takes effect immediately.	Jezik sučelja. Primjenjuje se odmah.
+System	Sistemski
+Music source	Izvor muzike
+Where Vinilo searches and plays.	Gdje Vinilo traži i pušta muziku.
+Where is your music?	Gdje je tvoja muzika?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Izaberi katalog. Apple Music i Spotify su spremni; YouTube Music je u beti; Tidal je u alfa fazi. Fajlovi na ovom računaru uvijek se puštaju.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Tvoja biblioteka i katalog. Dobro radi; skriveni plejer je i dalje pun Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Još nije na macOS-u: potreban je potpis koji Vinilo čeka. Dotad Mac pušta samo 90-sekundne preglede.
+This computer	Ovaj računar
+Files you open, and folders you drop on Vinilo	Fajlovi koje otvoriš i fascikle koje prevučeš na Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Biblioteka i pretraga nakon prijave. Originalni zvuk zahtijeva Spotify Premium.
+YouTube Music (Beta)	YouTube Music (beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Biblioteka i pretraga nakon prijave. Zvuk dolazi s samog YouTube Music.
+Tidal (Alpha)	Tidal (alfa)
+Search after you sign in. Playback still goes through yt-dlp.	Pretraga nakon prijave. Reprodukcija i dalje ide preko yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Ovo možeš kasnije promijeniti u Postavkama. Beta izvori rade; alfa je upotrebljiva, ali nije gotova. Spotify Premium se pušta preko librespot; bez njega, rezerva je yt-dlp.
+Could not switch source while another Vinilo window is open.	Nije moguće promijeniti izvor dok je otvoren drugi prozor Vinilo.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Prijavi se da Vinilo može koristiti tvoju sesiju s ovim katalogom. Otvara se prozor, kao i kod Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Nakon prijave pretraži pjesmu i klikni je. YouTube Music preferira InnerTube zvuk; Tidal i dalje treba yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp nije na PATH-u. YouTube Music i dalje svira preko InnerTube kad može. Tidal treba yt-dlp i ffmpeg: brew install yt-dlp ffmpeg na macOS-u, pakete tvoje distribucije na Linuxu.
+Sign In	Prijavi se
+Choose another source	Izaberi drugi izvor
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Stranica za prijavu otvara se u zasebnom prozoru, uključujući dvofaktorsku provjeru ako je tvoj nalog koristi. Zatvara se kad uđeš.
+Done	Gotovo
+Open in browser	Otvori u pretraživaču
+Sign in in the browser window that just opened, then come back and press Done.	Prijavi se u prozoru pretraživača koji se upravo otvorio, zatim se vrati i pritisni Gotovo.
+Sign out of this catalogue?	Odjaviti se iz ovog kataloga?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo će zaboraviti ovu sesiju. Ponovna prijava ponovo otvara prozor za prijavu.
+Find a Spotify track and click it to play.	Pronađi pjesmu na Spotify-ju i klikni je za reprodukciju.
+Find a YouTube Music track and click it to play.	Pronađi pjesmu na YouTube Music-u i klikni je za reprodukciju.
+Find a Tidal track and click it to play.	Pronađi pjesmu na Tidal-u i klikni je za reprodukciju.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Otvori audio fajl u Vinilu, prevuci fasciklu na prozor ili postavi Vinilo kao podrazumijevani muzički plejer u GNOME postavkama.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Lajkovane pjesme, albumi i plejliste s ovog naloga pojavit će se ovdje. Ako ostane prazno, ponovo se prijavi iz menija.
+Notifications	Obavještenja
+Notify on track change	Obavijesti o promjeni pjesme
+When a new song starts and Vinilo is not in focus	Kad počne nova pjesma a Vinilo nije u fokusu
+Welcome to Vinilo	Dobrodošao/la u Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo pušta tvoju Apple Music biblioteku izvorno na Linuxu. Potrebna je aktivna pretplata na Apple Music.
+Sign In to Apple Music	Prijavi se na Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Apple-ova stranica za prijavu otvara se u zasebnom prozoru, uključujući dvofaktorsku provjeru ako je tvoj nalog koristi. Zatvara se zauvijek kad uđeš.
+Sign out of Apple Music?	Odjaviti se iz Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo će zaboraviti ovu sesiju. Ponovna prijava ponovo otvara Apple-ov prozor za prijavu.
+Cancel	Otkaži
+Starting the playback engine	Pokretanje motora za reprodukciju
+Connecting to Apple Music	Povezivanje s Apple Music
+Playback unavailable	Reprodukcija nije dostupna
+Ready	Spremno
+Nothing playing	Ništa se ne pušta
+Search Apple Music	Pretraži Apple Music
+Find songs from the whole catalogue, not just your library.	Pronađi pjesme iz cijelog kataloga, ne samo iz tvoje biblioteke.
+Search Spotify	Pretraži Spotify
+Search YouTube Music	Pretraži YouTube Music
+Search Tidal	Pretraži Tidal
+Nothing here yet	Još ništa nije ovdje
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo osvježava tvoju biblioteku nakon prijave. Koristi Ponovo učitaj da pokušaš ponovo. Možeš otvoriti i fajl na ovom računaru — Vinilo pušta i njih.
+No matches	Nema podudaranja
+Loading your library	Učitavanje tvoje biblioteke
+Loading your albums	Učitavanje tvojih albuma
+Loading your artists	Učitavanje tvojih izvođača
+Loading your playlists	Učitavanje tvojih plejlista
+Searching Apple Music	Pretraga Apple Music
+Search your library	Pretraži biblioteku
+Search albums	Pretraži albume
+Search artists	Pretraži izvođače
+Search playlists	Pretraži plejliste
+Title	Naslov
+Artist	Izvođač
+Album	Album
+Year	Godina
+Recently Updated	Nedavno ažurirano
+_Reverse Order	_Obrnuti redoslijed
+Everything	Sve
+Could not load this page	Ova stranica se nije mogla učitati
+Pin Playlists	Zakači plejliste
+Pin a playlist	Zakači plejlistu
+Pin All	Zakači sve
+Unpin All	Otkači sve
+_Add to the Sidebar	_Dodaj na bočnu traku
+_Remove from the Sidebar	_Ukloni s bočne trake
+Unavailable	Nedostupno
+Your library has no playlists yet, or it has not finished loading.	Tvoja biblioteka još nema plejliste ili nije završila učitavanje.
+General	Opšte
+Play or pause	Pusti ili pauziraj
+Next track	Sljedeća pjesma
+Previous track	Prethodna pjesma
+Volume up	Pojačaj glasnoću
+Volume down	Smanji glasnoću
+Close the window	Zatvori prozor
+Toggle the sidebar	Prikaži/sakrij bočnu traku
+Toggle the queue	Prikaži/sakrij red čekanja
+Preferences	Postavke
+Keyboard shortcuts	Prečice na tastaturi
+Quit	Zatvori
+1 earlier	1 ranije
+Hide the tracks before this one	Sakrij pjesme prije ove
+Show the tracks before this one	Prikaži pjesme prije ove
+1 track	1 pjesma
+album	album
+artist	izvođač
+playlist	plejlista
+song	pjesma
+songs	pjesme
+This album has no songs.	Ovaj album nema pjesama.
+This artist has no albums.	Ovaj izvođač nema albuma.
+This playlist has no songs.	Ova plejlista nema pjesama.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Izvorni muzički plejer za Linux i macOS.\n\nApple Music se pušta preko Apple-ovog MusicKit plejera uz Googleov Widevine CDM, u skrivenom pomoćnom procesu. Fajlovi na ovom računaru puštaju se izvorno. Spotify se pušta preko librespot uz Premium; YouTube Music (beta) preferira InnerTube zvuk; Tidal (alfa) i dalje koristi yt-dlp. Svaki katalog zadržava prijavu preko kolačića za biblioteku i pretragu.
+Refreshing library…	Osvježavanje biblioteke…
+Adding to your library…	Dodavanje u tvoju biblioteku…
+Favouriting…	Dodavanje u omiljene…
+Removing from your library…	Uklanjanje iz tvoje biblioteke…
+Removing favourite…	Uklanjanje iz omiljenih…
+That track is no longer in the queue	Ta pjesma više nije u redu čekanja
+Nothing here can be streamed	Ništa ovdje se ne može strimovati
+Liked Songs	Lajkovane pjesme
+Your Top Tracks	Tvoje najslušanije pjesme
+Spotify is not signed in. Open Sign In from the menu and log in again.	Nisi prijavljen na Spotify. Otvori Prijavi se iz menija i prijavi se ponovo.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify nije izdao token. Prijavi se ponovo iz menija ako se ovo ponavlja.
+Could not keep the session. Stay on the signed-in page, then press Done.	Sesiju nije bilo moguće zadržati. Ostani na stranici za prijavu, pa pritisni Gotovo.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Biblioteka ovog kataloga nije se mogla učitati. Probaj Osvježi ili se ponovo prijavi ako ovaj izvor to traži.
+None of these tracks are available to stream	Nijedna od ovih pjesama nije dostupna za strimovanje
+Another Vinilo client is still open	Drugi Vinilo klijent je i dalje otvoren
+Those tracks belong to another music source	Te pjesme pripadaju drugom muzičkom izvoru
+Can't add Apple Music tracks to a file that's playing	Pjesme s Apple Music-a ne mogu se dodati u fajl koji se pušta
+Can't remove the track that's playing	Ne može se ukloniti pjesma koja se pušta
+Not signed in yet	Još nisi prijavljen
+Playback stopped responding — the player was restarted	Reprodukcija je prestala da reaguje — plejer je ponovo pokrenut
+No cache directory	Nema direktorija keša
+That track is not on the Spotify queue	Ta pjesma nije u Spotify redu čekanja
+Spotify Premium is required for native playback	Za izvornu reprodukciju potreban je Spotify Premium
+That is not a Spotify track	To nije pjesma sa Spotify-ja
+The Spotify queue is empty	Spotify red čekanja je prazan
+Spotify asked us to wait. Try Reload in a minute.	Spotify je tražio da sačekamo. Probaj Ponovo učitaj za minut.
+Spotify did not answer in time. Try again.	Spotify nije odgovorio na vrijeme. Pokušaj ponovo.
+Spotify's catalogue API changed. Sign in again, then Reload.	Spotifyjev API kataloga se promijenio. Prijavi se ponovo, pa Ponovo učitaj.
+New _playlist	_Nova plejlista
+New playlist	Nova plejlista
+Playlist name	Naziv plejliste
+Create	Kreiraj
+Add to _playlist	Dodaj u _plejlistu
+Creating playlist…	Kreiranje plejliste…
+Adding to playlist…	Dodavanje u plejlistu…
+That item belongs to another music source.	Ta stavka pripada drugom muzičkom izvoru.
+Lyrics	Tekst
+Loading lyrics…	Učitavanje teksta…
+No lyrics for this song	Nema teksta za ovu pjesmu
+{n} earlier	{n} ranije
+{n} tracks	{n} pjesama
+{n} plays	{n} puštanja
+{n} views	{n} pregleda
+Sign In to {name}	Prijavi se na {name}
+Searching {name}	Pretraga: {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Ništa u tvojoj biblioteci ne odgovara „{query}“. Probaj pretragu na Apple Music.
+No album in your library matches “{query}”.	Nijedan album u tvojoj biblioteci ne odgovara „{query}“.
+No artist in your library matches “{query}”.	Nijedan izvođač u tvojoj biblioteci ne odgovara „{query}“.
+No playlist in your library matches “{query}”.	Nijedna plejlista u tvojoj biblioteci ne odgovara „{query}“.
+{name} has nothing matching “{query}”.	{name} nema ništa što odgovara „{query}“.
+1 album	1 album
+{n} albums	{n} albuma
+Playlist	Plejlista
+Vinilo {version} is available	Vinilo {version} je dostupan
+A new version of Vinilo is ready to install.	Nova verzija Vinila je spremna za instalaciju.
+Install and restart	Instaliraj i ponovo pokreni
+Later	Kasnije
+View release	Prikaži izdanje
+Downloading Vinilo {version}…	Preuzimanje Vinila {version}…
+Installing Vinilo {version} and restarting…	Instaliranje Vinila {version} i ponovno pokretanje…
+Vinilo is up to date ({version}).	Vinilo je ažuran ({version}).
+Could not check for updates: {why}	Provjera ažuriranja nije uspjela: {why}
+The update was not installed: {why}	Ažuriranje nije instalirano: {why}
+The last update was not installed. {reason}	Posljednje ažuriranje nije instalirano. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo se nije zatvorio na vrijeme, pa ništa nije promijenjeno.
+The downloaded disk image could not be opened.	Preuzeta disk slika nije mogla da se otvori.
+The downloaded disk image does not contain Vinilo.	Preuzeta disk slika ne sadrži Vinilo.
+The new version could not be copied next to the installed one.	Nova verzija nije mogla da se kopira pored instalirane.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS nije dozvolio zamjenu aplikacije. Dozvoli Vinilu u Postavke sistema → Privatnost i sigurnost → Upravljanje aplikacijama ili instaliraj disk sliku ručno.
+The update helper stopped unexpectedly.	Pomoćni program za ažuriranje neočekivano se zaustavio.
+Sign Out	Odjavi se

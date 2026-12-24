@@ -28,7 +28,7 @@ nodalia-gtk = { git = "https://github.com/getnodalia/nodalia-design", rev = "2b2
 nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "2b2b30e6b1f6b7330fb17d3b338e4d3593668240" }
 
 # In-app updates, shared by the Nodalia apps. Pinned like nodalia-gtk.
-nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00" }
+nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "72971eb707c52d8ee30e0658f11269bb4a4eeef3" }
 
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
