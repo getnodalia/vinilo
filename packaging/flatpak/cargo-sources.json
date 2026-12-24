@@ -8,8 +8,8 @@
     {
         "type": "git",
         "url": "https://github.com/getnodalia/nodalia-design",
-        "commit": "2b2b30e6b1f6b7330fb17d3b338e4d3593668240",
-        "dest": "flatpak-cargo/git/nodalia-design-2b2b30e"
+        "commit": "39bd314b7a2cb09b6634251e7f200e9ddbad7ec3",
+        "dest": "flatpak-cargo/git/nodalia-design-39bd314"
     },
     {
         "type": "git",
@@ -2884,7 +2884,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/nodalia-design-2b2b30e/packages/app-icon/crate\" \"cargo/vendor/nodalia-app-icon\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/nodalia-design-39bd314/packages/app-icon/crate\" \"cargo/vendor/nodalia-app-icon\""
         ]
     },
     {
@@ -2902,7 +2902,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/nodalia-design-2b2b30e/packages/gtk/crate\" \"cargo/vendor/nodalia-gtk\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/nodalia-design-39bd314/packages/gtk/crate\" \"cargo/vendor/nodalia-gtk\""
         ]
     },
     {
@@ -6655,7 +6655,7 @@
     },
     {
         "type": "inline",
-        "contents": "[source.vendored-sources]\ndirectory = \"cargo/vendor\"\n\n[source.crates-io]\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/getnodalia/vinilo\"]\ngit = \"https://github.com/getnodalia/vinilo\"\nreplace-with = \"vendored-sources\"\nrev = \"393463e6a072c8b6fbc046641acf2e0956da4d6e\"\n\n[source.\"https://github.com/getnodalia/nodalia-design\"]\ngit = \"https://github.com/getnodalia/nodalia-design\"\nreplace-with = \"vendored-sources\"\nrev = \"72971eb707c52d8ee30e0658f11269bb4a4eeef3\"\n\n[source.\"nodalia-design-2b2b30e\"]\ngit = \"https://github.com/getnodalia/nodalia-design\"\nreplace-with = \"vendored-sources\"\nrev = \"2b2b30e6b1f6b7330fb17d3b338e4d3593668240\"\n",
+        "contents": "[source.vendored-sources]\ndirectory = \"cargo/vendor\"\n\n[source.crates-io]\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/getnodalia/vinilo\"]\ngit = \"https://github.com/getnodalia/vinilo\"\nreplace-with = \"vendored-sources\"\nrev = \"393463e6a072c8b6fbc046641acf2e0956da4d6e\"\n\n[source.\"https://github.com/getnodalia/nodalia-design\"]\ngit = \"https://github.com/getnodalia/nodalia-design\"\nreplace-with = \"vendored-sources\"\nrev = \"72971eb707c52d8ee30e0658f11269bb4a4eeef3\"\n\n[source.\"nodalia-design-39bd314\"]\ngit = \"https://github.com/getnodalia/nodalia-design\"\nreplace-with = \"vendored-sources\"\nrev = \"39bd314b7a2cb09b6634251e7f200e9ddbad7ec3\"\n",
         "dest": "cargo",
         "dest-filename": "config"
     }
