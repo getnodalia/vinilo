@@ -19,4 +19,6 @@ if [[ ! -f "$gen" ]]; then
 fi
 
 python3 "$gen" "$repo/Cargo.lock" -o "$here/cargo-sources.json"
+# The generator keeps one git revision per repository; add the others back.
+python3 "$here/check-sources.py" --fix
 echo "wrote $here/cargo-sources.json ($(wc -c < "$here/cargo-sources.json") bytes)"

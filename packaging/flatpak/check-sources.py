@@ -13,6 +13,12 @@ requests.** It only builds on pushes to `main`, so without this the first sign
 of a stale source list is a red X on an already-merged commit — which is
 exactly how it was found. Parsing two files catches it in seconds instead.
 
+It also checks that the build's cargo config replaces every git revision the
+lockfile names. The generator writes one entry per repository URL, so two pins
+of the same repository (`nodalia-gtk` and `nodalia-update` in nodalia-design)
+lose one and the offline build cannot check it out, which is how 0.4.0 failed.
+`--fix` adds the missing entries; `generate-sources.sh` runs it.
+
 No network and no dependencies: it compares names, not hashes. A wrong hash is
 a different failure and one the real build will catch.
 """
@@ -50,9 +56,36 @@ for block in lock.split("[[package]]")[1:]:
     if not present:
         missing.append(f"{name} {version}")
 
+config = next(
+    entry
+    for entry in generated
+    if entry.get("dest") == "cargo" and entry.get("dest-filename") in ("config", "config.toml")
+)
+pins = sorted(set(re.findall(r'^source = "git[+]([^?#"]+)[?]rev=([0-9a-f]+)', lock, re.M)))
+unreplaced = [(url, rev) for url, rev in pins if f'rev = "{rev}"' not in config["contents"]]
+
+if unreplaced and "--fix" in sys.argv[1:]:
+    for url, rev in unreplaced:
+        config["contents"] += (
+            f'\n[source."{url.rsplit("/", 1)[1]}-{rev[:7]}"]\n'
+            f'git = "{url}"\n'
+            'replace-with = "vendored-sources"\n'
+            f'rev = "{rev}"\n'
+        )
+    sources.write_text(json.dumps(generated, indent=4))
+    unreplaced = []
+
+if unreplaced:
+    print(f"{sources.relative_to(root)} does not replace {len(unreplaced)} git revision(s):")
+    for url, rev in unreplaced:
+        print(f"  {url} {rev}")
+    print("\nAdd them:  packaging/flatpak/check-sources.py --fix")
+
 if missing:
     print(f"{sources.relative_to(root)} is stale — {len(missing)} crate(s) missing:")
     for one in missing:
         print(f"  {one}")
     print("\nRegenerate it:  packaging/flatpak/generate-sources.sh")
+
+if missing or unreplaced:
     sys.exit(1)
