@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Buscar
+Songs	Músicas
+Albums	Álbuns
+Artists	Artistas
+Playlists	Playlists
+Listen Now	Ouvir agora
+Listening	Ouvindo
+No listening history yet	Nenhum histórico de audição ainda
+Play something and it will show up here.	Reproduza algo e ele aparecerá aqui.
+Time listened	Tempo ouvido
+Most played	Mais tocadas
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Sobrepõe faixas do catálogo ao pular ou avançar.
+Playback	Reprodução
+Karaoke	Karaokê
+Voice level — turn down to remove the singer (catalogue / local)	Nível de voz — diminua para remover o cantor (catálogo / local)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Envie as reproduções para o Last.fm para que suas estatísticas de audição acompanhem você online. Crie uma conta de API em last.fm/api/account/create, cole a chave e o segredo compartilhado e, então, conecte.
+API key	Chave de API
+Shared secret	Segredo compartilhado
+Connect	Conectar
+Connected as {}	Conectado como {}
+Disconnect	Desconectar
+I authorized Vinilo	Autorizei o Vinilo
+Authorize Vinilo in the browser, then come back here.	Autorize o Vinilo no navegador e depois volte aqui.
+Last.fm could not connect	Não foi possível conectar ao Last.fm
+Recently Played	Tocadas recentemente
+Made for You	Feito para você
+Songs for You	Músicas para você
+Recently Added	Adicionadas recentemente
+Charts	Paradas
+Loading recommendations	Carregando recomendações
+Nothing to discover yet	Nada para descobrir ainda
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Reproduza algo e o Vinilo mostrará aqui, junto com playlists e músicas que esta fonte recomenda.
+Library	Biblioteca
+All	Tudo
+Queue	Fila
+Apple Music	Apple Music
+Main Menu	Menu principal
+Toggle Sidebar	Alternar barra lateral
+Show sidebar	Mostrar barra lateral
+Hide sidebar	Ocultar barra lateral
+Reload	Recarregar
+Sort	Ordenar
+What to search for	O que buscar
+Play	Reproduzir
+Pause	Pausar
+Shuffle	Aleatório
+Repeat	Repetir
+Repeat: off	Repetir: desativado
+Repeat: all	Repetir: tudo
+Repeat: this track	Repetir: esta faixa
+Previous	Anterior
+Next	Próxima
+Volume	Volume
+Clear the queue	Limpar a fila
+Nothing queued	Nada na fila
+Remove from queue	Remover da fila
+Track options	Opções da faixa
+Play _Next	Tocar a _seguir
+Add to _Queue	Adicionar à _fila
+Add to _Library	Adicionar à _biblioteca
+_Remove from Library	_Remover da biblioteca
+_Favourite	_Favoritar
+Remove _Favourite	Remover dos _favoritos
+Go to _Album	Ir para o _álbum
+Go to A_rtist	Ir para o _artista
+_Preferences	_Preferências
+_Keyboard Shortcuts	_Atalhos de teclado
+_About Vinilo	_Sobre o Vinilo
+Check for _Updates…	Verificar _atualizações…
+Check for updates	Verificar atualizações
+Once a day when Vinilo starts. Nothing is installed without asking	Uma vez por dia, quando o Vinilo inicia. Nada é instalado sem perguntar
+_Sign Out	_Sair da conta
+_Quit	_Sair
+View	Exibir
+Window	Janela
+Help	Ajuda
+Play or Pause	Reproduzir ou pausar
+Volume Up	Aumentar volume
+Volume Down	Diminuir volume
+Close Window	Fechar janela
+Appearance	Aparência
+Theme	Tema
+Follow System	Seguir o sistema
+Light	Claro
+Dark	Escuro
+Accent Colour	Cor de destaque
+Nodalia Teal	Verde-azulado Nodalia
+Apple Music Red	Vermelho Apple Music
+Blue	Azul
+Purple	Roxo
+Green	Verde
+Orange	Laranja
+Colour from the cover	Cor da capa
+A wash of the album's main colour behind the player	Um véu da cor principal do álbum por trás do player
+Tint from music source	Cor da fonte de música
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Vermelho do Apple Music, verde do Spotify, vermelho do YouTube, ciano do Tidal
+Desktop window controls	Controles de janela da área de trabalho
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Use os botões de minimizar, maximizar e fechar da área de trabalho em vez dos da Nodalia. Vale após reiniciar o Vinilo
+Language	Idioma
+Interface language. Takes effect immediately.	Idioma da interface. Tem efeito imediato.
+System	Sistema
+Music source	Fonte de música
+Where Vinilo searches and plays.	Onde o Vinilo busca e reproduz.
+Where is your music?	Onde está sua música?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Escolha um catálogo. Apple Music e Spotify estão prontos; YouTube Music está em Beta. Tidal está em Alpha. Arquivos deste computador sempre são reproduzidos.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Sua biblioteca e o catálogo. Funciona bem; o player oculto ainda é um Chromium completo.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Ainda não no macOS: é preciso uma assinatura que o Vinilo está aguardando. Até lá, um Mac reproduz apenas prévias de 90 segundos.
+This computer	Este computador
+Files you open, and folders you drop on Vinilo	Arquivos que você abrir e pastas que você arrastar para o Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Biblioteca e busca após o login. A reprodução nativa exige Spotify Premium.
+YouTube Music (Beta)	YouTube Music (Beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Biblioteca e busca após o login. O áudio vem do próprio YouTube Music.
+Tidal (Alpha)	Tidal (Alpha)
+Search after you sign in. Playback still goes through yt-dlp.	Busca após o login. A reprodução ainda passa pelo yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Você pode mudar isso depois em Preferências. Fontes Beta funcionam; a Alpha é utilizável, mas não está finalizada. O Spotify Premium reproduz pelo librespot; sem ele, o yt-dlp é a alternativa.
+Could not switch source while another Vinilo window is open.	Não foi possível trocar de fonte enquanto outra janela do Vinilo está aberta.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Faça login para que o Vinilo possa usar sua sessão com este catálogo. Uma janela será aberta, da mesma forma que no Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Depois de entrar, busque uma música e clique nela. O YouTube Music prefere o áudio InnerTube; o Tidal ainda precisa do yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	O yt-dlp não está no PATH. O YouTube Music ainda pode reproduzir pelo InnerTube quando possível. O Tidal precisa de yt-dlp e ffmpeg: brew install yt-dlp ffmpeg no macOS, pacotes da sua distribuição no Linux.
+Sign In	Entrar
+Choose another source	Escolher outra fonte
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	A página de login abre em uma janela separada, incluindo a verificação em duas etapas, se sua conta a usar. Ela fecha assim que você estiver dentro.
+Done	Concluído
+Open in browser	Abrir no navegador
+Sign in in the browser window that just opened, then come back and press Done.	Entre na janela do navegador que acabou de abrir, depois volte e pressione Concluído.
+Sign out of this catalogue?	Sair deste catálogo?
+Vinilo will forget this session. Signing back in opens the login window again.	O Vinilo vai esquecer esta sessão. Entrar novamente abre a janela de login outra vez.
+Find a Spotify track and click it to play.	Encontre uma faixa do Spotify e clique nela para reproduzir.
+Find a YouTube Music track and click it to play.	Encontre uma faixa do YouTube Music e clique nela para reproduzir.
+Find a Tidal track and click it to play.	Encontre uma faixa do Tidal e clique nela para reproduzir.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Abra um arquivo de áudio com o Vinilo, arraste uma pasta para a janela ou defina o Vinilo como o reprodutor de música padrão nas Configurações do GNOME.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Músicas, álbuns e playlists curtidos desta conta aparecerão aqui. Se continuar vazio, entre novamente pelo menu.
+Notifications	Notificações
+Notify on track change	Notificar ao trocar de faixa
+When a new song starts and Vinilo is not in focus	Quando uma nova música começar e o Vinilo não estiver em foco
+Welcome to Vinilo	Bem-vindo ao Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	O Vinilo reproduz sua biblioteca do Apple Music nativamente no Linux. É necessária uma assinatura ativa do Apple Music.
+Sign In to Apple Music	Entrar no Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	A página de login da própria Apple abre em uma janela separada, incluindo a verificação em duas etapas, se sua conta a usar. Ela fecha de vez assim que você estiver dentro.
+Sign out of Apple Music?	Sair do Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	O Vinilo vai esquecer esta sessão. Entrar novamente abre a janela de login da Apple outra vez.
+Cancel	Cancelar
+Starting the playback engine	Iniciando o mecanismo de reprodução
+Connecting to Apple Music	Conectando ao Apple Music
+Playback unavailable	Reprodução indisponível
+Ready	Pronto
+Nothing playing	Nada tocando
+Search Apple Music	Buscar no Apple Music
+Find songs from the whole catalogue, not just your library.	Encontre músicas em todo o catálogo, não apenas na sua biblioteca.
+Search Spotify	Buscar no Spotify
+Search YouTube Music	Buscar no YouTube Music
+Search Tidal	Buscar no Tidal
+Nothing here yet	Nada aqui ainda
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	O Vinilo atualiza sua biblioteca após o login. Use Recarregar para tentar de novo. Você também pode abrir um arquivo deste computador — o Vinilo reproduz esses também.
+No matches	Nenhum resultado
+Loading your library	Carregando sua biblioteca
+Loading your albums	Carregando seus álbuns
+Loading your artists	Carregando seus artistas
+Loading your playlists	Carregando suas playlists
+Searching Apple Music	Buscando no Apple Music
+Search your library	Buscar na sua biblioteca
+Search albums	Buscar álbuns
+Search artists	Buscar artistas
+Search playlists	Buscar playlists
+Title	Título
+Artist	Artista
+Album	Álbum
+Year	Ano
+Recently Updated	Atualizadas recentemente
+_Reverse Order	Ordem _inversa
+Everything	Tudo
+Could not load this page	Não foi possível carregar esta página
+Pin Playlists	Fixar playlists
+Pin a playlist	Fixar uma playlist
+Pin All	Fixar tudo
+Unpin All	Desafixar tudo
+_Add to the Sidebar	_Adicionar à barra lateral
+_Remove from the Sidebar	_Remover da barra lateral
+Unavailable	Indisponível
+Your library has no playlists yet, or it has not finished loading.	Sua biblioteca ainda não tem playlists, ou o carregamento não terminou.
+General	Geral
+Play or pause	Reproduzir ou pausar
+Next track	Próxima faixa
+Previous track	Faixa anterior
+Volume up	Aumentar volume
+Volume down	Diminuir volume
+Close the window	Fechar a janela
+Toggle the sidebar	Alternar a barra lateral
+Toggle the queue	Alternar a fila
+Preferences	Preferências
+Keyboard shortcuts	Atalhos de teclado
+Quit	Sair
+1 earlier	1 anterior
+Hide the tracks before this one	Ocultar as faixas anteriores a esta
+Show the tracks before this one	Mostrar as faixas anteriores a esta
+1 track	1 faixa
+album	álbum
+artist	artista
+playlist	playlist
+song	música
+songs	músicas
+This album has no songs.	Este álbum não tem músicas.
+This artist has no albums.	Este artista não tem álbuns.
+This playlist has no songs.	Esta playlist não tem músicas.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Um reprodutor de música nativo para Linux e macOS.\n\nO Apple Music reproduz pelo player MusicKit da Apple, usando o CDM Widevine do Google, em um processo auxiliar oculto. Arquivos deste computador são reproduzidos nativamente. O Spotify reproduz pelo librespot quando você tem Premium; o YouTube Music (Beta) prefere o áudio InnerTube; o Tidal (Alpha) ainda usa o yt-dlp. Cada catálogo mantém um login por cookie para biblioteca e busca.
+Refreshing library…	Atualizando a biblioteca…
+Adding to your library…	Adicionando à sua biblioteca…
+Favouriting…	Favoritando…
+Removing from your library…	Removendo da sua biblioteca…
+Removing favourite…	Removendo dos favoritos…
+That track is no longer in the queue	Essa faixa não está mais na fila
+Nothing here can be streamed	Nada aqui pode ser transmitido
+Liked Songs	Músicas curtidas
+Your Top Tracks	Suas músicas mais tocadas
+Spotify is not signed in. Open Sign In from the menu and log in again.	O Spotify não está conectado. Abra Entrar no menu e faça login novamente.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	O Spotify não emitiu um token. Entre novamente pelo menu se isso continuar acontecendo.
+Could not keep the session. Stay on the signed-in page, then press Done.	Não foi possível manter a sessão. Permaneça na página de login e depois pressione Concluído.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Não foi possível carregar a biblioteca deste catálogo. Tente Recarregar ou entre novamente se esta fonte precisar.
+None of these tracks are available to stream	Nenhuma destas faixas está disponível para transmissão
+Another Vinilo client is still open	Outro cliente do Vinilo ainda está aberto
+Those tracks belong to another music source	Essas faixas pertencem a outra fonte de música
+Can't add Apple Music tracks to a file that's playing	Não é possível adicionar faixas do Apple Music a um arquivo em reprodução
+Can't remove the track that's playing	Não é possível remover a faixa em reprodução
+Not signed in yet	Ainda não conectado
+Playback stopped responding — the player was restarted	A reprodução parou de responder — o player foi reiniciado
+No cache directory	Nenhum diretório de cache
+That track is not on the Spotify queue	Essa faixa não está na fila do Spotify
+Spotify Premium is required for native playback	O Spotify Premium é necessário para a reprodução nativa
+That is not a Spotify track	Essa não é uma faixa do Spotify
+The Spotify queue is empty	A fila do Spotify está vazia
+Spotify asked us to wait. Try Reload in a minute.	O Spotify pediu para aguardar. Tente Recarregar daqui a um minuto.
+Spotify did not answer in time. Try again.	O Spotify não respondeu a tempo. Tente novamente.
+Spotify's catalogue API changed. Sign in again, then Reload.	A API de catálogo do Spotify mudou. Entre novamente e depois Recarregue.
+New _playlist	Nova _playlist
+New playlist	Nova playlist
+Playlist name	Nome da playlist
+Create	Criar
+Add to _playlist	Adicionar à _playlist
+Creating playlist…	Criando playlist…
+Adding to playlist…	Adicionando à playlist…
+That item belongs to another music source.	Este item pertence a outra fonte de música.
+Lyrics	Letras
+Loading lyrics…	Carregando letras…
+No lyrics for this song	Nenhuma letra para esta música
+{n} earlier	{n} anteriores
+{n} tracks	{n} faixas
+{n} plays	{n} reproduções
+{n} views	{n} visualizações
+Sign In to {name}	Entrar em {name}
+Searching {name}	Buscando em {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Nada na sua biblioteca corresponde a “{query}”. Tente buscar no Apple Music.
+No album in your library matches “{query}”.	Nenhum álbum da sua biblioteca corresponde a “{query}”.
+No artist in your library matches “{query}”.	Nenhum artista da sua biblioteca corresponde a “{query}”.
+No playlist in your library matches “{query}”.	Nenhuma playlist da sua biblioteca corresponde a “{query}”.
+{name} has nothing matching “{query}”.	{name} não tem nada correspondente a “{query}”.
+1 album	1 álbum
+{n} albums	{n} álbuns
+Playlist	Playlist
+Vinilo {version} is available	O Vinilo {version} está disponível
+A new version of Vinilo is ready to install.	Uma nova versão do Vinilo está pronta para instalar.
+Install and restart	Instalar e reiniciar
+Later	Depois
+View release	Ver versão
+Downloading Vinilo {version}…	Baixando o Vinilo {version}…
+Installing Vinilo {version} and restarting…	Instalando o Vinilo {version} e reiniciando…
+Vinilo is up to date ({version}).	O Vinilo está atualizado ({version}).
+Could not check for updates: {why}	Não foi possível verificar atualizações: {why}
+The update was not installed: {why}	A atualização não foi instalada: {why}
+The last update was not installed. {reason}	A última atualização não foi instalada. {reason}
+Vinilo did not close in time, so nothing was changed.	O Vinilo não fechou a tempo, então nada foi alterado.
+The downloaded disk image could not be opened.	Não foi possível abrir a imagem de disco baixada.
+The downloaded disk image does not contain Vinilo.	A imagem de disco baixada não contém o Vinilo.
+The new version could not be copied next to the installed one.	Não foi possível copiar a nova versão ao lado da instalada.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	O macOS não permitiu substituir o app. Permita o Vinilo em Ajustes do Sistema → Privacidade e Segurança → Gerenciamento de Apps, ou instale a imagem de disco manualmente.
+The update helper stopped unexpectedly.	O auxiliar de atualização parou inesperadamente.
+Sign Out	Sair da conta

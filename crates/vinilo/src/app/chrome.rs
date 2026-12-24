@@ -719,17 +719,27 @@ impl AppModel {
             appearance.add(&controls);
         }
 
+        let code = vinilo_core::i18n::current().code();
+        let icon = ndl::PreferencesGroup::builder()
+            .title(nodalia_app_icon::texts(code).title)
+            .build();
+        icon.add(&ndl::app_icon_picker(
+            &nodalia_app_icon::apps::VINILO,
+            Some(crate::settings::dir()),
+            code,
+        ));
+
         let language = ndl::PreferencesGroup::builder()
             .title(t(Key::Language))
             .build();
         let language_row = ndl::ComboRow::builder()
             .title(t(Key::Language))
             .subtitle(t(Key::LanguageSub))
-            .model(&gtk::StringList::new(&[
-                t(Key::LanguageSystem),
-                Language::English.native_name(),
-                Language::Spanish.native_name(),
-            ]))
+            .model(&gtk::StringList::new(
+                &std::iter::once(t(Key::LanguageSystem))
+                    .chain(Language::ALL.map(Language::native_name))
+                    .collect::<Vec<_>>(),
+            ))
             .selected(self.settings.language.index())
             .build();
         {
@@ -940,6 +950,7 @@ impl AppModel {
         page.add(&language);
         page.add(&source);
         page.add(&appearance);
+        page.add(&icon);
         page.add(&playback);
         page.add(&lastfm);
         page.add(&notifications);
@@ -961,29 +972,24 @@ impl AppModel {
             .description("Choose your language / Elige tu idioma")
             .build();
 
-        let english = gtk::Button::builder()
-            .label("English")
-            .halign(gtk::Align::Fill)
-            .width_request(220)
-            .css_classes(["pill"])
-            .build();
-        {
-            let sender = sender.clone();
-            english.connect_clicked(move |_| {
-                sender.input(AppMsg::ChooseLanguage(Locale::English));
-            });
-        }
+        let names = Language::ALL.map(Language::native_name);
+        let choice = gtk::DropDown::from_strings(&names);
+        let system = Locale::Fixed(Language::from_environment()).index();
+        choice.set_selected(system.saturating_sub(1));
+        choice.set_width_request(220);
 
-        let spanish = gtk::Button::builder()
-            .label("Español")
+        let accept = gtk::Button::builder()
+            .label("OK")
             .halign(gtk::Align::Fill)
             .width_request(220)
             .css_classes(["suggested-action", "pill"])
             .build();
         {
             let sender = sender.clone();
-            spanish.connect_clicked(move |_| {
-                sender.input(AppMsg::ChooseLanguage(Locale::Spanish));
+            let choice = choice.clone();
+            accept.connect_clicked(move |_| {
+                let locale = Locale::from_index(choice.selected().saturating_add(1));
+                sender.input(AppMsg::ChooseLanguage(locale));
             });
         }
 
@@ -1002,8 +1008,8 @@ impl AppModel {
             .halign(gtk::Align::Center)
             .spacing(10)
             .build();
-        column.append(&english);
-        column.append(&spanish);
+        column.append(&choice);
+        column.append(&accept);
         column.append(&note);
         page.set_child(Some(&column));
 
@@ -1205,17 +1211,17 @@ fn present_bare_dialog(
 #[cfg(test)]
 mod tests {
     use super::{SourceRowChange, global_menu_layout, source_row_change};
-    use vinilo_core::i18n::{Locale, set_current};
+    use vinilo_core::i18n::{Language, Locale, set_current};
 
     /// The top-bar menus follow a change of language, as the window's do.
     #[test]
     fn the_global_menu_is_built_in_the_current_language() {
-        set_current(Locale::English);
+        set_current(Locale::Fixed(Language::English));
         let english: Vec<_> = global_menu_layout()
             .into_iter()
             .map(|(title, _)| title)
             .collect();
-        set_current(Locale::Spanish);
+        set_current(Locale::Fixed(Language::Spanish));
         let spanish: Vec<_> = global_menu_layout()
             .into_iter()
             .map(|(title, _)| title)

@@ -104,6 +104,14 @@ fn main() {
         }
     });
 
+    // The icon the person chose goes to the dock and the app menu at every start.
+    gtk_app.connect_startup(|_| {
+        let style = nodalia_app_icon::preference::style(Some(&settings::dir()));
+        if let Err(e) = nodalia_app_icon::show_in_system(&nodalia_app_icon::apps::VINILO, style) {
+            tracing::warn!("could not show the chosen app icon: {e}");
+        }
+    });
+
     // Load preferences and apply the colour scheme before the window is shown,
     // so there is no flash of the wrong theme. The model owns them from here.
     let settings = settings::Settings::load();

@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Hledat
+Songs	Skladby
+Albums	Alba
+Artists	Interpreti
+Playlists	Playlisty
+Listen Now	Poslouchat nyní
+Listening	Poslech
+No listening history yet	Zatím žádná historie poslechu
+Play something and it will show up here.	Pusťte něco a zobrazí se to tady.
+Time listened	Čas poslechu
+Most played	Nejvíce přehrávané
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Při přeskakování nebo přechodu dopředu překrývat skladby z katalogu.
+Playback	Přehrávání
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Úroveň hlasu — ztlumte pro odstranění zpěvu (katalog / místní)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Odesílat přehrávání do Last.fm, aby vaše statistiky poslechu sledovaly vás na internetu. Vytvořte si účet API na last.fm/api/account/create, vložte klíč a sdílený tajný klíč a pak se připojte.
+API key	Klíč API
+Shared secret	Sdílený tajný klíč
+Connect	Připojit
+Connected as {}	Připojeno jako {}
+Disconnect	Odpojit
+I authorized Vinilo	Autorizoval jsem Vinilo
+Authorize Vinilo in the browser, then come back here.	Autorizujte Vinilo v prohlížeči a pak se sem vraťte.
+Last.fm could not connect	Last.fm se nepodařilo připojit
+Recently Played	Naposledy přehrané
+Made for You	Pro vás
+Songs for You	Skladby pro vás
+Recently Added	Nedávno přidané
+Charts	Hitparády
+Loading recommendations	Načítání doporučení
+Nothing to discover yet	Zatím není co objevovat
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Pusťte něco a Vinilo to tady zobrazí spolu s playlisty a skladbami, které tento zdroj doporučuje.
+Library	Knihovna
+All	Vše
+Queue	Fronta
+Apple Music	Apple Music
+Main Menu	Hlavní nabídka
+Toggle Sidebar	Přepnout boční panel
+Show sidebar	Zobrazit boční panel
+Hide sidebar	Skrýt boční panel
+Reload	Znovu načíst
+Sort	Řadit
+What to search for	Co hledat
+Play	Přehrát
+Pause	Pozastavit
+Shuffle	Náhodně
+Repeat	Opakovat
+Repeat: off	Opakování: vypnuto
+Repeat: all	Opakování: vše
+Repeat: this track	Opakování: tato skladba
+Previous	Předchozí
+Next	Další
+Volume	Hlasitost
+Clear the queue	Vyprázdnit frontu
+Nothing queued	Ve frontě nic není
+Remove from queue	Odebrat z fronty
+Track options	Možnosti skladby
+Play _Next	Přehrát _jako další
+Add to _Queue	Přidat do _fronty
+Add to _Library	Přidat do _knihovny
+_Remove from Library	_Odebrat z knihovny
+_Favourite	_Oblíbené
+Remove _Favourite	Odebrat z _oblíbených
+Go to _Album	Přejít na _album
+Go to A_rtist	Přejít na _interpreta
+_Preferences	_Předvolby
+_Keyboard Shortcuts	_Klávesové zkratky
+_About Vinilo	_O aplikaci Vinilo
+Check for _Updates…	Zkontrolovat _aktualizace…
+Check for updates	Zkontrolovat aktualizace
+Once a day when Vinilo starts. Nothing is installed without asking	Jednou denně po spuštění Vinila. Nic se nenainstaluje bez dotazu
+_Sign Out	_Odhlásit se
+_Quit	_Ukončit
+View	Zobrazení
+Window	Okno
+Help	Nápověda
+Play or Pause	Přehrát nebo pozastavit
+Volume Up	Zvýšit hlasitost
+Volume Down	Snížit hlasitost
+Close Window	Zavřít okno
+Appearance	Vzhled
+Theme	Motiv
+Follow System	Podle systému
+Light	Světlý
+Dark	Tmavý
+Accent Colour	Barva zvýraznění
+Nodalia Teal	Nodalia tyrkysová
+Apple Music Red	Červená Apple Music
+Blue	Modrá
+Purple	Fialová
+Green	Zelená
+Orange	Oranžová
+Colour from the cover	Barva z obalu
+A wash of the album's main colour behind the player	Jemný nádech hlavní barvy alba za přehrávačem
+Tint from music source	Barva podle zdroje hudby
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Červená Apple Music, zelená Spotify, červená YouTube, tyrkysová Tidal
+Desktop window controls	Ovládací prvky okna plochy
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Použít tlačítka minimalizace, maximalizace a zavření plochy místo tlačítek Nodalia. Projeví se po restartu Vinila
+Language	Jazyk
+Interface language. Takes effect immediately.	Jazyk rozhraní. Platí okamžitě.
+System	Systémový
+Music source	Zdroj hudby
+Where Vinilo searches and plays.	Kde Vinilo hledá a přehrává.
+Where is your music?	Kde je vaše hudba?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Vyberte katalog. Apple Music a Spotify jsou připraveny; YouTube Music je v beta verzi; Tidal je v alfa verzi. Soubory v tomto počítači se vždy přehrají.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Vaše knihovna a katalog. Funguje dobře; skrytý přehrávač je stále plný Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Zatím ne na macOS: potřebuje podpis, na který Vinilo čeká. Do té doby Mac přehrává jen 90sekundové ukázky.
+This computer	Tento počítač
+Files you open, and folders you drop on Vinilo	Soubory, které otevřete, a složky, které přetáhnete do Vinila
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Knihovna a hledání po přihlášení. Nativní zvuk vyžaduje Spotify Premium.
+YouTube Music (Beta)	YouTube Music (beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Knihovna a hledání po přihlášení. Zvuk pochází přímo z YouTube Music.
+Tidal (Alpha)	Tidal (alfa)
+Search after you sign in. Playback still goes through yt-dlp.	Hledání po přihlášení. Přehrávání stále prochází přes yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Toto můžete později změnit v Předvolbách. Beta zdroje fungují; alfa je použitelná, ale nehotová. Spotify Premium se přehrává přes librespot; bez něj je záložní variantou yt-dlp.
+Could not switch source while another Vinilo window is open.	Zdroj nelze přepnout, dokud je otevřené jiné okno Vinila.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Přihlaste se, aby Vinilo mohlo používat vaši relaci s tímto katalogem. Otevře se okno stejně jako u Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Po přihlášení vyhledejte skladbu a klikněte na ni. YouTube Music dává přednost zvuku InnerTube; Tidal stále potřebuje yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp není v PATH. YouTube Music se stále přehraje přes InnerTube, když to jde. Tidal potřebuje yt-dlp a ffmpeg: brew install yt-dlp ffmpeg na macOS, balíčky vaší distribuce na Linuxu.
+Sign In	Přihlásit se
+Choose another source	Vybrat jiný zdroj
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Přihlašovací stránka se otevře v samostatném okně, včetně dvoufázového ověření, pokud je váš účet používá. Po přihlášení se zavře.
+Done	Hotovo
+Open in browser	Otevřít v prohlížeči
+Sign in in the browser window that just opened, then come back and press Done.	Přihlaste se v právě otevřeném okně prohlížeče, pak se vraťte a stiskněte Hotovo.
+Sign out of this catalogue?	Odhlásit se z tohoto katalogu?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo zapomene tuto relaci. Nové přihlášení znovu otevře přihlašovací okno.
+Find a Spotify track and click it to play.	Najděte skladbu na Spotify a kliknutím ji přehrajte.
+Find a YouTube Music track and click it to play.	Najděte skladbu na YouTube Music a kliknutím ji přehrajte.
+Find a Tidal track and click it to play.	Najděte skladbu na Tidal a kliknutím ji přehrajte.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Otevřete zvukový soubor ve Vinilu, přetáhněte složku do okna, nebo nastavte Vinilo jako výchozí hudební přehrávač v Nastavení GNOME.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Oblíbené skladby, alba a playlisty z tohoto účtu se zobrazí tady. Pokud zůstane prázdné, přihlaste se znovu z nabídky.
+Notifications	Oznámení
+Notify on track change	Oznamovat změnu skladby
+When a new song starts and Vinilo is not in focus	Když začne nová skladba a Vinilo není v popředí
+Welcome to Vinilo	Vítejte ve Vinilu
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo přehrává vaši knihovnu Apple Music nativně na Linuxu. Vyžaduje aktivní předplatné Apple Music.
+Sign In to Apple Music	Přihlásit se k Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Přihlašovací stránka Applu se otevře v samostatném okně, včetně dvoufázového ověření, pokud ho váš účet používá. Po přihlášení se trvale zavře.
+Sign out of Apple Music?	Odhlásit se z Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo zapomene tuto relaci. Nové přihlášení znovu otevře přihlašovací okno Applu.
+Cancel	Zrušit
+Starting the playback engine	Spouštění přehrávacího enginu
+Connecting to Apple Music	Připojování k Apple Music
+Playback unavailable	Přehrávání není k dispozici
+Ready	Připraveno
+Nothing playing	Nic se nepřehrává
+Search Apple Music	Hledat v Apple Music
+Find songs from the whole catalogue, not just your library.	Najděte skladby z celého katalogu, nejen z vaší knihovny.
+Search Spotify	Hledat na Spotify
+Search YouTube Music	Hledat na YouTube Music
+Search Tidal	Hledat na Tidal
+Nothing here yet	Zatím tu nic není
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo po přihlášení obnoví vaši knihovnu. Zkuste to znovu tlačítkem Znovu načíst. Můžete také otevřít soubor v tomto počítači — Vinilo přehraje i ty.
+No matches	Žádné shody
+Loading your library	Načítání knihovny
+Loading your albums	Načítání alb
+Loading your artists	Načítání interpretů
+Loading your playlists	Načítání playlistů
+Searching Apple Music	Hledání v Apple Music
+Search your library	Hledat v knihovně
+Search albums	Hledat alba
+Search artists	Hledat interprety
+Search playlists	Hledat playlisty
+Title	Název
+Artist	Interpret
+Album	Album
+Year	Rok
+Recently Updated	Naposledy aktualizované
+_Reverse Order	_Obrátit pořadí
+Everything	Vše
+Could not load this page	Tuto stránku se nepodařilo načíst
+Pin Playlists	Připnout playlisty
+Pin a playlist	Připnout playlist
+Pin All	Připnout vše
+Unpin All	Odepnout vše
+_Add to the Sidebar	_Přidat na postranní panel
+_Remove from the Sidebar	_Odebrat z postranního panelu
+Unavailable	Nedostupné
+Your library has no playlists yet, or it has not finished loading.	Vaše knihovna zatím nemá žádné playlisty, nebo se ještě nedokončilo načítání.
+General	Obecné
+Play or pause	Přehrát nebo pozastavit
+Next track	Další skladba
+Previous track	Předchozí skladba
+Volume up	Zvýšit hlasitost
+Volume down	Snížit hlasitost
+Close the window	Zavřít okno
+Toggle the sidebar	Přepnout boční panel
+Toggle the queue	Přepnout frontu
+Preferences	Předvolby
+Keyboard shortcuts	Klávesové zkratky
+Quit	Ukončit
+1 earlier	1 dřívější
+Hide the tracks before this one	Skrýt skladby před touto
+Show the tracks before this one	Zobrazit skladby před touto
+1 track	1 skladba
+album	album
+artist	interpret
+playlist	playlist
+song	skladba
+songs	skladeb
+This album has no songs.	Toto album nemá žádné skladby.
+This artist has no albums.	Tento interpret nemá žádná alba.
+This playlist has no songs.	Tento playlist nemá žádné skladby.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	Nativní hudební přehrávač pro Linux a macOS.\n\nApple Music se přehrává přes přehrávač Apple MusicKit s Widevine CDM od Googlu ve skrytém pomocném procesu. Soubory v tomto počítači se přehrávají nativně. Spotify se přehrává přes librespot s Premium; YouTube Music (beta) dává přednost zvuku InnerTube; Tidal (alfa) stále používá yt-dlp. Každý katalog si udržuje přihlášení pomocí cookie pro knihovnu a hledání.
+Refreshing library…	Obnovování knihovny…
+Adding to your library…	Přidávání do knihovny…
+Favouriting…	Přidávání do oblíbených…
+Removing from your library…	Odebírání z knihovny…
+Removing favourite…	Odebírání z oblíbených…
+That track is no longer in the queue	Tato skladba již není ve frontě
+Nothing here can be streamed	Zde nic nelze streamovat
+Liked Songs	Oblíbené skladby
+Your Top Tracks	Vaše nejoblíbenější skladby
+Spotify is not signed in. Open Sign In from the menu and log in again.	Nejste přihlášeni ke Spotify. Otevřete z nabídky Přihlásit se a přihlaste se znovu.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify nevydal token. Pokud se to opakuje, přihlaste se znovu z nabídky.
+Could not keep the session. Stay on the signed-in page, then press Done.	Relaci se nepodařilo udržet. Zůstaňte na přihlašovací stránce a stiskněte Hotovo.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Knihovnu tohoto katalogu se nepodařilo načíst. Zkuste Obnovit, nebo se přihlaste znovu, pokud to tento zdroj vyžaduje.
+None of these tracks are available to stream	Žádnou z těchto skladeb nelze streamovat
+Another Vinilo client is still open	Ještě je otevřený jiný klient Vinila
+Those tracks belong to another music source	Tyto skladby patří k jinému hudebnímu zdroji
+Can't add Apple Music tracks to a file that's playing	Skladby z Apple Music nelze přidat do souboru, který se přehrává
+Can't remove the track that's playing	Skladbu, která se přehrává, nelze odebrat
+Not signed in yet	Ještě nejste přihlášeni
+Playback stopped responding — the player was restarted	Přehrávání přestalo reagovat — přehrávač byl restartován
+No cache directory	Adresář mezipaměti chybí
+That track is not on the Spotify queue	Tato skladba není ve frontě Spotify
+Spotify Premium is required for native playback	Pro nativní přehrávání je vyžadováno Spotify Premium
+That is not a Spotify track	Toto není skladba ze Spotify
+The Spotify queue is empty	Fronta Spotify je prázdná
+Spotify asked us to wait. Try Reload in a minute.	Spotify požádal o čekání. Za minutu zkuste Znovu načíst.
+Spotify did not answer in time. Try again.	Spotify neodpověděl včas. Zkuste to znovu.
+Spotify's catalogue API changed. Sign in again, then Reload.	Katalogové API Spotify se změnilo. Přihlaste se znovu a pak Znovu načtěte.
+New _playlist	_Nový playlist
+New playlist	Nový playlist
+Playlist name	Název playlistu
+Create	Vytvořit
+Add to _playlist	Přidat do _playlistu
+Creating playlist…	Vytváření playlistu…
+Adding to playlist…	Přidávání do playlistu…
+That item belongs to another music source.	Tato položka patří k jinému hudebnímu zdroji.
+Lyrics	Text písně
+Loading lyrics…	Načítání textu…
+No lyrics for this song	K této písni není text
+{n} earlier	{n} dřívějších
+{n} tracks	{n} skladeb
+{n} plays	{n} přehrání
+{n} views	{n} zhlédnutí
+Sign In to {name}	Přihlásit se k {name}
+Searching {name}	Hledání v {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Ve vaší knihovně nic neodpovídá „{query}“. Zkuste hledání v Apple Music.
+No album in your library matches “{query}”.	Ve vaší knihovně žádné album neodpovídá „{query}“.
+No artist in your library matches “{query}”.	Ve vaší knihovně žádný interpret neodpovídá „{query}“.
+No playlist in your library matches “{query}”.	Ve vaší knihovně žádný playlist neodpovídá „{query}“.
+{name} has nothing matching “{query}”.	{name} nemá nic odpovídajícího „{query}“.
+1 album	1 album
+{n} albums	{n} alb
+Playlist	Playlist
+Vinilo {version} is available	Je k dispozici Vinilo {version}
+A new version of Vinilo is ready to install.	Nová verze Vinila je připravena k instalaci.
+Install and restart	Nainstalovat a restartovat
+Later	Později
+View release	Zobrazit vydání
+Downloading Vinilo {version}…	Stahování Vinila {version}…
+Installing Vinilo {version} and restarting…	Instalace Vinila {version} a restart…
+Vinilo is up to date ({version}).	Vinilo je aktuální ({version}).
+Could not check for updates: {why}	Nepodařilo se zkontrolovat aktualizace: {why}
+The update was not installed: {why}	Aktualizace nebyla nainstalována: {why}
+The last update was not installed. {reason}	Poslední aktualizace nebyla nainstalována. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo se nezavřelo včas, takže se nic nezměnilo.
+The downloaded disk image could not be opened.	Staženou diskovou kopii se nepodařilo otevřít.
+The downloaded disk image does not contain Vinilo.	Stažená disková kopie neobsahuje Vinilo.
+The new version could not be copied next to the installed one.	Novou verzi se nepodařilo zkopírovat vedle nainstalované.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS nedovolil nahrazení aplikace. Povolte Vinilo v Nastavení systému → Soukromí a zabezpečení → Správa aplikací, nebo nainstalujte diskovou kopii ručně.
+The update helper stopped unexpectedly.	Pomocný program pro aktualizaci se neočekávaně zastavil.
+Sign Out	Odhlásit se

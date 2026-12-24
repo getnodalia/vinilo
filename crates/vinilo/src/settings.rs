@@ -274,9 +274,13 @@ impl Default for Settings {
     }
 }
 
+/// Where the preferences live.
+pub fn dir() -> std::path::PathBuf {
+    glib::user_config_dir().join("vinilo")
+}
+
 fn path() -> Option<std::path::PathBuf> {
-    let dir = glib::user_config_dir().join("vinilo");
-    Some(dir.join("settings.ini"))
+    Some(dir().join("settings.ini"))
 }
 
 impl Settings {

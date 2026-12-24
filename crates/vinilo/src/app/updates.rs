@@ -314,10 +314,7 @@ fn offer_body(notes: &str, in_place: bool) -> gtk::Box {
 const NOTES_HEIGHT: i32 = 260;
 
 fn notes_language(language: Language) -> nu::Language {
-    match language {
-        Language::English => nu::Language::English,
-        Language::Spanish => nu::Language::Spanish,
-    }
+    nu::Language::from_code(language.code())
 }
 
 #[cfg(test)]

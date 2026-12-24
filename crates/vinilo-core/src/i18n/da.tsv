@@ -1,0 +1,280 @@
+Vinilo	Vinilo
+Search	Søg
+Songs	Sange
+Albums	Albummer
+Artists	Kunstnere
+Playlists	Playlister
+Listen Now	Lyt nu
+Listening	Lytning
+No listening history yet	Ingen lyttehistorik endnu
+Play something and it will show up here.	Afspil noget, så vises det her.
+Time listened	Lyttetid
+Most played	Mest afspillet
+Crossfade	Crossfade
+Overlap catalogue tracks when skipping or advancing.	Overlap katalogsange ved spring over eller videre.
+Playback	Afspilning
+Karaoke	Karaoke
+Voice level — turn down to remove the singer (catalogue / local)	Lydniveau — skru ned for at fjerne sangeren (katalog / lokal)
+Last.fm	Last.fm
+Scrobble plays to Last.fm so your listening stats follow you online. Create an API account at last.fm/api/account/create, paste the key and shared secret, then connect.	Send afspilninger til Last.fm, så dine lyttestatistikker følger dig online. Opret en API-konto på last.fm/api/account/create, indsæt nøglen og den delte hemmelighed, og forbind derefter.
+API key	API-nøgle
+Shared secret	Delt hemmelighed
+Connect	Forbind
+Connected as {}	Forbundet som {}
+Disconnect	Afbryd forbindelsen
+I authorized Vinilo	Jeg har godkendt Vinilo
+Authorize Vinilo in the browser, then come back here.	Godkend Vinilo i browseren, og kom derefter tilbage hertil.
+Last.fm could not connect	Last.fm kunne ikke forbinde
+Recently Played	Afspillet for nylig
+Made for You	Til dig
+Songs for You	Sange til dig
+Recently Added	Nyligt tilføjet
+Charts	Hitlister
+Loading recommendations	Indlæser anbefalinger
+Nothing to discover yet	Der er endnu intet at opdage
+Play something and Vinilo will show it here, along with playlists and songs this source recommends.	Afspil noget, så viser Vinilo det her sammen med playlister og sange, som denne kilde anbefaler.
+Library	Bibliotek
+All	Alle
+Queue	Kø
+Apple Music	Apple Music
+Main Menu	Hovedmenu
+Toggle Sidebar	Skift sidepanel
+Show sidebar	Vis sidepanel
+Hide sidebar	Skjul sidepanel
+Reload	Genindlæs
+Sort	Sortér
+What to search for	Hvad skal der søges efter
+Play	Afspil
+Pause	Pause
+Shuffle	Bland
+Repeat	Gentag
+Repeat: off	Gentag: fra
+Repeat: all	Gentag: alle
+Repeat: this track	Gentag: dette nummer
+Previous	Forrige
+Next	Næste
+Volume	Lydstyrke
+Clear the queue	Ryd køen
+Nothing queued	Intet i køen
+Remove from queue	Fjern fra køen
+Track options	Nummerindstillinger
+Play _Next	Afspil _næste
+Add to _Queue	Tilføj til _kø
+Add to _Library	Tilføj til _bibliotek
+_Remove from Library	_Fjern fra bibliotek
+_Favourite	_Favorit
+Remove _Favourite	Fjern _favorit
+Go to _Album	Gå til _album
+Go to A_rtist	Gå til _kunstner
+_Preferences	_Indstillinger
+_Keyboard Shortcuts	_Tastaturgenveje
+_About Vinilo	_Om Vinilo
+Check for _Updates…	Søg efter _opdateringer…
+Check for updates	Søg efter opdateringer
+Once a day when Vinilo starts. Nothing is installed without asking	Én gang om dagen, når Vinilo starter. Intet installeres uden at spørge
+_Sign Out	_Log ud
+_Quit	_Afslut
+View	Vis
+Window	Vindue
+Help	Hjælp
+Play or Pause	Afspil eller pause
+Volume Up	Hæv lydstyrke
+Volume Down	Sænk lydstyrke
+Close Window	Luk vindue
+Appearance	Udseende
+Theme	Tema
+Follow System	Følg system
+Light	Lys
+Dark	Mørk
+Accent Colour	Accentfarve
+Nodalia Teal	Nodalia-teal
+Apple Music Red	Apple Music-rød
+Blue	Blå
+Purple	Lilla
+Green	Grøn
+Orange	Orange
+Colour from the cover	Farve fra coveret
+A wash of the album's main colour behind the player	Et skær af albummets hovedfarve bag afspilleren
+Tint from music source	Farve fra musikkilden
+Apple Music red, Spotify green, YouTube red, Tidal cyan	Apple Music-rød, Spotify-grøn, YouTube-rød, Tidal-cyan
+Desktop window controls	Skrivebordets vinduesknapper
+Use your desktop's minimise, maximise and close buttons instead of Nodalia's. Applies after restarting Vinilo	Brug skrivebordets knapper til minimer, maksimer og luk i stedet for Nodalias. Gælder efter genstart af Vinilo
+Language	Sprog
+Interface language. Takes effect immediately.	Grænsefladesprog. Træder i kraft med det samme.
+System	System
+Music source	Musikkilde
+Where Vinilo searches and plays.	Hvor Vinilo søger og afspiller.
+Where is your music?	Hvor er din musik?
+Pick a catalogue. Apple Music and Spotify are ready; YouTube Music is Beta. Tidal is Alpha. Files on this computer always play.	Vælg et katalog. Apple Music og Spotify er klar; YouTube Music er i beta; Tidal er i alfa. Filer på denne computer afspilles altid.
+Your library and the catalogue. Works well; the hidden player is still a full Chromium.	Dit bibliotek og kataloget. Fungerer godt; den skjulte afspiller er stadig en fuld Chromium.
+Not on macOS yet: it needs a signature Vinilo is waiting for. Until then, a Mac plays only 90-second previews.	Ikke på macOS endnu: det kræver en signatur, Vinilo venter på. Indtil da afspiller en Mac kun 90-sekunders forhåndsvisninger.
+This computer	Denne computer
+Files you open, and folders you drop on Vinilo	Filer du åbner, og mapper du trækker til Vinilo
+Spotify	Spotify
+Library and search after sign-in. Native audio needs Spotify Premium.	Bibliotek og søgning efter login. Native lyd kræver Spotify Premium.
+YouTube Music (Beta)	YouTube Music (beta)
+Library and search after sign-in. Audio comes from YouTube Music itself.	Bibliotek og søgning efter login. Lyden kommer fra YouTube Music selv.
+Tidal (Alpha)	Tidal (alfa)
+Search after you sign in. Playback still goes through yt-dlp.	Søgning efter login. Afspilning går stadig gennem yt-dlp.
+You can change this later in Preferences. Beta sources work; Alpha is usable, not finished. Spotify Premium plays through librespot; without it, yt-dlp is the fallback.	Du kan ændre dette senere i Indstillinger. Beta-kilder virker; alfa kan bruges, men er ikke færdig. Spotify Premium afspilles via librespot; uden den er yt-dlp reserven.
+Could not switch source while another Vinilo window is open.	Kilden kan ikke skiftes, mens et andet Vinilo-vindue er åbent.
+Sign in so Vinilo can use your session with this catalogue. A window opens, the same way Apple Music does.	Log ind, så Vinilo kan bruge din session med dette katalog. Et vindue åbnes, ligesom med Apple Music.
+After you sign in, search a song and click it. YouTube Music prefers InnerTube audio; Tidal still needs yt-dlp.	Når du er logget ind, skal du søge efter en sang og klikke på den. YouTube Music foretrækker InnerTube-lyd; Tidal kræver stadig yt-dlp.
+yt-dlp is not on PATH. YouTube Music still plays from InnerTube when it can. Tidal needs yt-dlp and ffmpeg: brew install yt-dlp ffmpeg on macOS, your distribution's packages on Linux.	yt-dlp findes ikke i PATH. YouTube Music afspilles stadig via InnerTube, når det kan. Tidal kræver yt-dlp og ffmpeg: brew install yt-dlp ffmpeg på macOS, din distributions pakker på Linux.
+Sign In	Log ind
+Choose another source	Vælg en anden kilde
+The sign-in page opens in a separate window, including two-factor if your account uses it. It closes once you are in.	Login-siden åbnes i et separat vindue, inklusive to-faktor, hvis din konto bruger det. Den lukker, når du er logget ind.
+Done	Udført
+Open in browser	Åbn i browseren
+Sign in in the browser window that just opened, then come back and press Done.	Log ind i browservinduet, der lige åbnede, kom derefter tilbage og tryk på Udført.
+Sign out of this catalogue?	Log ud af dette katalog?
+Vinilo will forget this session. Signing back in opens the login window again.	Vinilo glemmer denne session. Logger du ind igen, åbnes login-vinduet på ny.
+Find a Spotify track and click it to play.	Find et Spotify-nummer, og klik på det for at afspille.
+Find a YouTube Music track and click it to play.	Find et YouTube Music-nummer, og klik på det for at afspille.
+Find a Tidal track and click it to play.	Find et Tidal-nummer, og klik på det for at afspille.
+Open an audio file with Vinilo, drop a folder on the window, or set Vinilo as the default player for music in GNOME Settings.	Åbn en lydfil med Vinilo, træk en mappe til vinduet, eller sæt Vinilo som standardafspiller for musik i GNOME-indstillingerne.
+Liked songs, albums and playlists from this account will appear here. If this stays empty, sign in again from the menu.	Likede sange, albummer og playlister fra denne konto vises her. Hvis det forbliver tomt, så log ind igen fra menuen.
+Notifications	Notifikationer
+Notify on track change	Underret ved skift af nummer
+When a new song starts and Vinilo is not in focus	Når en ny sang starter, og Vinilo ikke er i fokus
+Welcome to Vinilo	Velkommen til Vinilo
+Vinilo plays your Apple Music library natively on Linux. It needs an active Apple Music subscription.	Vinilo afspiller dit Apple Music-bibliotek native på Linux. Det kræver et aktivt Apple Music-abonnement.
+Sign In to Apple Music	Log ind på Apple Music
+Apple's own sign-in page opens in a separate window, including two-factor if your account uses it. It closes for good once you're in.	Apples egen login-side åbnes i et separat vindue, inklusive to-faktor, hvis din konto bruger det. Den lukkes endeligt, når du er logget ind.
+Sign out of Apple Music?	Log ud af Apple Music?
+Vinilo will forget this session. Signing back in opens Apple's login window again.	Vinilo glemmer denne session. Logger du ind igen, åbnes Apples login-vindue på ny.
+Cancel	Annuller
+Starting the playback engine	Starter afspilningsmotoren
+Connecting to Apple Music	Forbinder til Apple Music
+Playback unavailable	Afspilning er ikke tilgængelig
+Ready	Klar
+Nothing playing	Intet afspilles
+Search Apple Music	Søg i Apple Music
+Find songs from the whole catalogue, not just your library.	Find sange fra hele kataloget, ikke kun dit bibliotek.
+Search Spotify	Søg i Spotify
+Search YouTube Music	Søg i YouTube Music
+Search Tidal	Søg i Tidal
+Nothing here yet	Intet her endnu
+Vinilo refreshes your library after sign-in. Use Reload to try again. You can also open a file on this computer — Vinilo plays those too.	Vinilo opdaterer dit bibliotek efter login. Brug Genindlæs for at prøve igen. Du kan også åbne en fil på denne computer — Vinilo afspiller dem også.
+No matches	Ingen resultater
+Loading your library	Indlæser dit bibliotek
+Loading your albums	Indlæser dine albummer
+Loading your artists	Indlæser dine kunstnere
+Loading your playlists	Indlæser dine playlister
+Searching Apple Music	Søger i Apple Music
+Search your library	Søg i dit bibliotek
+Search albums	Søg i albummer
+Search artists	Søg i kunstnere
+Search playlists	Søg i playlister
+Title	Titel
+Artist	Kunstner
+Album	Album
+Year	År
+Recently Updated	Senest opdateret
+_Reverse Order	_Omvendt rækkefølge
+Everything	Alt
+Could not load this page	Siden kunne ikke indlæses
+Pin Playlists	Fastgør playlister
+Pin a playlist	Fastgør en playliste
+Pin All	Fastgør alle
+Unpin All	Frigør alle
+_Add to the Sidebar	_Tilføj til sidepanelet
+_Remove from the Sidebar	_Fjern fra sidepanelet
+Unavailable	Ikke tilgængelig
+Your library has no playlists yet, or it has not finished loading.	Dit bibliotek har endnu ingen playlister, eller også er indlæsningen ikke færdig.
+General	Generelt
+Play or pause	Afspil eller pause
+Next track	Næste nummer
+Previous track	Forrige nummer
+Volume up	Hæv lydstyrke
+Volume down	Sænk lydstyrke
+Close the window	Luk vinduet
+Toggle the sidebar	Skift sidepanel
+Toggle the queue	Skift køen
+Preferences	Indstillinger
+Keyboard shortcuts	Tastaturgenveje
+Quit	Afslut
+1 earlier	1 tidligere
+Hide the tracks before this one	Skjul numrene før dette
+Show the tracks before this one	Vis numrene før dette
+1 track	1 nummer
+album	album
+artist	kunstner
+playlist	playliste
+song	sang
+songs	sange
+This album has no songs.	Dette album har ingen sange.
+This artist has no albums.	Denne kunstner har ingen albummer.
+This playlist has no songs.	Denne playliste har ingen sange.
+A native music player for Linux and macOS.\n\nApple Music plays through Apple's MusicKit player using Google's Widevine CDM, in a hidden helper process. Files on this computer play natively. Spotify plays through librespot when you have Premium; YouTube Music (Beta) prefers InnerTube audio; Tidal (Alpha) still uses yt-dlp. Each catalogue keeps a cookie sign-in for library and search.	En native musikafspiller til Linux og macOS.\n\nApple Music afspilles via Apples MusicKit-afspiller med Googles Widevine CDM i en skjult hjælpeproces. Filer på denne computer afspilles native. Spotify afspilles via librespot med Premium; YouTube Music (beta) foretrækker InnerTube-lyd; Tidal (alfa) bruger stadig yt-dlp. Hvert katalog beholder et cookie-login til bibliotek og søgning.
+Refreshing library…	Opdaterer bibliotek…
+Adding to your library…	Tilføjer til dit bibliotek…
+Favouriting…	Gør til favorit…
+Removing from your library…	Fjerner fra dit bibliotek…
+Removing favourite…	Fjerner favorit…
+That track is no longer in the queue	Det nummer er ikke længere i køen
+Nothing here can be streamed	Intet her kan streames
+Liked Songs	Likede sange
+Your Top Tracks	Dine topnumre
+Spotify is not signed in. Open Sign In from the menu and log in again.	Du er ikke logget ind på Spotify. Åbn Log ind fra menuen, og log ind igen.
+Spotify would not issue a token. Sign in again from the menu if this keeps happening.	Spotify udstedte ikke et token. Log ind igen fra menuen, hvis det fortsætter.
+Could not keep the session. Stay on the signed-in page, then press Done.	Sessionen kunne ikke holdes i live. Bliv på login-siden, og tryk på Udført.
+Could not load this catalog's library. Try Refresh, or sign in again if this source needs it.	Dette katalogs bibliotek kunne ikke indlæses. Prøv Opdater, eller log ind igen, hvis kilden kræver det.
+None of these tracks are available to stream	Ingen af disse numre kan streames
+Another Vinilo client is still open	En anden Vinilo-klient er stadig åben
+Those tracks belong to another music source	Disse numre hører til en anden musikkilde
+Can't add Apple Music tracks to a file that's playing	Apple Music-numre kan ikke tilføjes til en fil, der afspilles
+Can't remove the track that's playing	Det nummer, der afspilles, kan ikke fjernes
+Not signed in yet	Du er ikke logget ind endnu
+Playback stopped responding — the player was restarted	Afspilningen holdt op med at svare — afspilleren blev genstartet
+No cache directory	Ingen cache-mappe
+That track is not on the Spotify queue	Det nummer er ikke i Spotify-køen
+Spotify Premium is required for native playback	Spotify Premium kræves for native afspilning
+That is not a Spotify track	Det er ikke et Spotify-nummer
+The Spotify queue is empty	Spotify-køen er tom
+Spotify asked us to wait. Try Reload in a minute.	Spotify bad os vente. Prøv Genindlæs om et minut.
+Spotify did not answer in time. Try again.	Spotify svarede ikke i tide. Prøv igen.
+Spotify's catalogue API changed. Sign in again, then Reload.	Spotifys katalog-API er ændret. Log ind igen, og tryk derefter på Genindlæs.
+New _playlist	_Ny playliste
+New playlist	Ny playliste
+Playlist name	Playlistenavn
+Create	Opret
+Add to _playlist	Tilføj til _playliste
+Creating playlist…	Opretter playliste…
+Adding to playlist…	Tilføjer til playliste…
+That item belongs to another music source.	Det element hører til en anden musikkilde.
+Lyrics	Sangtekst
+Loading lyrics…	Indlæser sangtekst…
+No lyrics for this song	Ingen sangtekst til denne sang
+{n} earlier	{n} tidligere
+{n} tracks	{n} numre
+{n} plays	{n} afspilninger
+{n} views	{n} visninger
+Sign In to {name}	Log ind på {name}
+Searching {name}	Søger i {name}
+Nothing in your library matches “{query}”. Try searching Apple Music.	Intet i dit bibliotek matcher „{query}“. Prøv at søge i Apple Music.
+No album in your library matches “{query}”.	Ingen album i dit bibliotek matcher „{query}“.
+No artist in your library matches “{query}”.	Ingen kunstner i dit bibliotek matcher „{query}“.
+No playlist in your library matches “{query}”.	Ingen playliste i dit bibliotek matcher „{query}“.
+{name} has nothing matching “{query}”.	{name} har intet, der matcher „{query}“.
+1 album	1 album
+{n} albums	{n} albummer
+Playlist	Playliste
+Vinilo {version} is available	Vinilo {version} er tilgængelig
+A new version of Vinilo is ready to install.	En ny version af Vinilo er klar til installation.
+Install and restart	Installer og genstart
+Later	Senere
+View release	Vis udgivelse
+Downloading Vinilo {version}…	Downloader Vinilo {version}…
+Installing Vinilo {version} and restarting…	Installerer Vinilo {version} og genstarter…
+Vinilo is up to date ({version}).	Vinilo er opdateret ({version}).
+Could not check for updates: {why}	Kunne ikke søge efter opdateringer: {why}
+The update was not installed: {why}	Opdateringen blev ikke installeret: {why}
+The last update was not installed. {reason}	Den seneste opdatering blev ikke installeret. {reason}
+Vinilo did not close in time, so nothing was changed.	Vinilo lukkede ikke i tide, så intet er ændret.
+The downloaded disk image could not be opened.	Den downloadede diskfil kunne ikke åbnes.
+The downloaded disk image does not contain Vinilo.	Den downloadede diskfil indeholder ikke Vinilo.
+The new version could not be copied next to the installed one.	Den nye version kunne ikke kopieres ved siden af den installerede.
+macOS did not allow replacing the app. Allow Vinilo under System Settings → Privacy & Security → App Management, or install the disk image by hand.	macOS tillod ikke, at appen blev erstattet. Tillad Vinilo under Systemindstillinger → Anonymitet og sikkerhed → App-administration, eller installer diskfilen manuelt.
+The update helper stopped unexpectedly.	Opdateringshjælperen stoppede uventet.
+Sign Out	Log ud
