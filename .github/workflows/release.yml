@@ -362,48 +362,11 @@ jobs:
           path: dist/Vinilo-*-nodalia-macos-arm64.dmg
           retention-days: 14
 
-  macos-native:
-    name: macOS DMG (Native edition)
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-
-      - name: Install build dependencies
-        run: |
-          brew install node
-          rustup default stable
-          swift --version
-
-      - name: Test, then build Vinilo Native.app and the DMG
-        env:
-          # castLabs EVS, for the Widevine VMP signature Apple Music needs on macOS.
-          EVS_ACCOUNT_NAME: ${{ secrets.EVS_ACCOUNT_NAME }}
-          EVS_PASSWD: ${{ secrets.EVS_PASSWD }}
-        run: |
-          set -euxo pipefail
-          VERSION=$(awk -F\" '/^version = / {print $2; exit}' Cargo.toml)
-          if [[ -n "$RELEASE_TAG" ]] && [[ "${RELEASE_TAG#v}" != "$VERSION" ]]; then
-            echo "tag ${RELEASE_TAG} does not match Cargo.toml version $VERSION" >&2
-            exit 1
-          fi
-          swift test --package-path platforms/apple
-          cargo build --release -p vinilod --locked
-          make sidecar
-          ./platforms/apple/build.sh dist/macos
-          ./packaging/macos/create_dmg.sh "dist/macos/Vinilo Native.app" "dist/Vinilo-${VERSION}-native-macos-arm64.dmg"
-
-      - name: Keep DMG
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        with:
-          name: release-macos-native
-          path: dist/Vinilo-*-native-macos-arm64.dmg
-          retention-days: 14
-
   release:
     name: Attach to the release draft
     # Skipped Linux jobs (platforms: macos) must not stop it; a failed one still does.
     if: inputs.tag != '' && !cancelled() && !failure()
-    needs: [packages, flatpak, appimage, macos, macos-native]
+    needs: [packages, flatpak, appimage, macos]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

@@ -26,8 +26,7 @@ body:
     label: Platform or environment
     options:
     - Linux desktop
-    - macOS GTK edition
-    - Vinilo Native for macOS
+    - macOS
     - Other or unsure
     multiple: true
   validations:

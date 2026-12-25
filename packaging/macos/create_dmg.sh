@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Daniel Miguel Tejedor
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Wrap a Vinilo .app (either edition) in a compressed installer DMG: the Nodalia background
+# Wrap the Vinilo .app in a compressed installer DMG: the Nodalia background
 # (dmg-background.svg, the record on the left), the app and a shortcut to /Applications on the
 # white island on the right.
 # Usage: create_dmg.sh <Vinilo*.app> <out.dmg>
