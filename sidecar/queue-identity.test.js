@@ -1,81 +1,91 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
+'use strict';
 
-const test = require('node:test')
-const assert = require('node:assert/strict')
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createOccurrenceId, createQueueIdentityProbe } = require('./queue-identity');
 
-const { createOccurrenceId, createQueueIdentityProbe } = require('./queue-identity')
+test('occurrence ids stay stable per reference and distinguish equal copies', () => {
+  const idOf = createOccurrenceId('generation-a');
+  const first = { id: 'song-a' };
+  const second = { id: 'song-a' };
 
-test('assigns one process-local id to each MusicKit queue object', () => {
-  const occurrenceId = createOccurrenceId('generation-a')
-  const first = { id: 'song-a' }
-  const second = { id: 'song-a' }
+  assert.equal(idOf(first), idOf(first));
+  assert.notEqual(idOf(first), idOf(second));
+  assert.equal(idOf(null), null);
+  assert.equal(idOf('primitive'), null);
+});
 
-  assert.equal(occurrenceId(first), occurrenceId(first))
-  assert.notEqual(occurrenceId(first), occurrenceId(second))
-})
+test('distinct generations never collide on assigned ids', () => {
+  const genA = createOccurrenceId('generation-a');
+  const genB = createOccurrenceId('generation-b');
+  const itemA = { id: 'song-a' };
+  const itemB = { id: 'song-a' };
 
-test('does not reuse ids after a preload context is replaced', () => {
-  const beforeNavigation = createOccurrenceId('generation-a')
-  const afterNavigation = createOccurrenceId('generation-b')
+  assert.notEqual(genA(itemA), genB(itemB));
+});
 
-  assert.notEqual(beforeNavigation({}), afterNavigation({}))
-})
+test('duplicate items receive distinct references and surviving items retain theirs', () => {
+  const probe = createQueueIdentityProbe(createOccurrenceId('gen-dup'));
+  const first = { id: 'track-1', playbackId: 'pb-1' };
+  const second = { id: 'track-1', playbackId: 'pb-1' };
 
-test('labels duplicate queue objects separately and preserves surviving references', () => {
-  const probe = createQueueIdentityProbe()
-  const first = { id: 'song-a', playbackId: 'playback-a' }
-  const second = { id: 'song-a', playbackId: 'playback-a' }
+  const both = probe([first, second]);
+  assert.equal(both.length, 2);
+  assert.notEqual(both[0].reference, both[1].reference);
 
-  const before = probe([first, second])
-  const after = probe([second])
+  const afterRemove = probe([second]);
+  assert.equal(afterRemove.length, 1);
+  assert.equal(afterRemove[0].reference, both[1].reference);
+});
 
-  assert.notEqual(before[0].reference, before[1].reference)
-  assert.equal(after[0].reference, before[1].reference)
-})
+test('identity extraction keeps scalar id fields and excludes secrets and nested objects', () => {
+  const probe = createQueueIdentityProbe(createOccurrenceId('gen-redact'));
+  const sample = {
+    id: 'song-42',
+    queueItemId: 'qi-9',
+    licenseKey: 'lic-ignored',
+    secretToken: 'should-never-appear',
+    metadata: { id: 'nested-ignored' },
+  };
 
-test('reports identity-like scalar fields without exposing tokens or nested values', () => {
-  const probe = createQueueIdentityProbe()
-  const item = {
-    id: 'song-a',
-    queueItemId: 'occurrence-7',
-    licenseKey: 'must-not-leak',
-    secretToken: 'must-not-leak',
-    metadata: { id: 'nested-id' },
-  }
-
-  const [entry] = probe([item])
-
+  const [entry] = probe([sample]);
   assert.deepEqual(entry.identity, {
-    id: 'song-a',
-    queueItemId: 'occurrence-7',
-  })
-})
+    id: 'song-42',
+    queueItemId: 'qi-9',
+  });
+});
 
-test('assigns a new label when MusicKit replaces an object wrapper', () => {
-  const probe = createQueueIdentityProbe()
-  const before = probe([{ id: 'song-a' }])
-  const after = probe([{ id: 'song-a' }])
+test('replacing a wrapper object with a fresh equal object yields a new reference', () => {
+  const probe = createQueueIdentityProbe(createOccurrenceId('gen-wrap'));
+  const [before] = probe([{ id: 'song-a' }]);
+  const [after] = probe([{ id: 'song-a' }]);
 
-  assert.notEqual(after[0].reference, before[0].reference)
-})
+  assert.notEqual(before.reference, after.reference);
+});
 
-test('survives an opaque MusicKit object whose prototype cannot be inspected', () => {
-  const probe = createQueueIdentityProbe()
-  const item = new Proxy({ id: 'song-a' }, {
-    getPrototypeOf() {
-      throw new Error('opaque')
-    },
-  })
+test('opaque proxies with throwing prototype traps are probed safely', () => {
+  const probe = createQueueIdentityProbe(createOccurrenceId('gen-proxy'));
+  const hostile = new Proxy(
+    {},
+    {
+      getPrototypeOf() {
+        throw new Error('blocked prototype access');
+      },
+    }
+  );
 
-  assert.doesNotThrow(() => probe([item]))
-})
+  assert.doesNotThrow(() => {
+    const [entry] = probe([hostile]);
+    assert.equal(typeof entry.reference, 'string');
+  });
+});
 
-test('reports each object shape once instead of repeating keys for the whole queue', () => {
-  const probe = createQueueIdentityProbe()
-  const entries = probe([{ id: 'song-a' }, { id: 'song-b' }])
+test('identical shapes reuse the same shape id and only emit ownKeys on first sighting', () => {
+  const probe = createQueueIdentityProbe(createOccurrenceId('gen-shape'));
+  const [first, second] = probe([{ id: 'a' }, { id: 'b' }]);
 
-  assert.equal(entries[0].shape, entries[1].shape)
-  assert.deepEqual(entries[0].ownKeys, ['id'])
-  assert.equal(entries[1].ownKeys, undefined)
-})
+  assert.equal(first.shape, second.shape);
+  assert.deepEqual(first.ownKeys, ['id']);
+  assert.equal(second.ownKeys, undefined);
+});
