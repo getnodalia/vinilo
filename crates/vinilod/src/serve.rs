@@ -2338,7 +2338,7 @@ async fn fetch_stream_audio(hit: &StreamHit) -> Result<PathBuf, String> {
     let dir = vinilo_core::paths::cache_dir()
         .ok_or_else(|| t(Key::DaemonNoCacheDir).to_owned())?
         .join("streams");
-    let _ = std::fs::create_dir_all(&dir);
+    let _ = tokio::fs::create_dir_all(&dir).await;
 
     if hit.id.starts_with("yt:") {
         let http = streams::http_long();
