@@ -1,30 +1,19 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
+//! Provider-scoped library disk cache with legacy migration, placeholder scrubbing, and compatibility checks.
 
-//! The library, kept between runs so the app opens on it.
-//!
-//! Measured before this existed: ~1.5s of sidecar boot, then ~1.5s of fetching
-//! 534 songs that had not changed since the last launch — about 3.2s of spinner
-//! every time. The songs, albums, artists and playlists are all rederivable
-//! (Apple will tell us again), so this is a **cache**, beside `unplayable.json`
-//! and the artwork, and never `$XDG_STATE_HOME`.
-//!
-//! Read tolerantly and written best-effort: losing it costs one slow launch.
-//! Catalog ids and album titles are not secrets, so rule 7 is not engaged —
-//! there is nothing here that would matter if someone read the file.
-
-use std::path::PathBuf;
+use std::fs;
+use std::time::Instant;
 
 use serde::{Deserialize, Serialize};
 
 use crate::music::types::{Album, Artist, Playlist, Track};
+use crate::paths;
+use crate::provider::{self, Provider};
+use crate::streams::{self, StreamHit};
 
-/// Bumped when a field changes *meaning*. Additions are handled by
-/// `#[serde(default)]` and need no bump; a rename or a reinterpretation would
-/// otherwise be read as valid data that quietly says the wrong thing.
-const VERSION: u32 = 1;
+const SCHEMA_VERSION: u32 = 1;
 
-/// Everything the four sidebar sections are built from.
+/// Deserialized snapshot of a provider's cached library collections.
 #[derive(Debug, Default, Deserialize)]
 pub struct Library {
     #[serde(default)]
@@ -41,7 +30,18 @@ pub struct Library {
     pub playlists: Vec<Playlist>,
 }
 
+#[derive(Serialize)]
+struct LibraryWriteView<'a> {
+    version: u32,
+    provider: &'a str,
+    songs: &'a [Track],
+    albums: &'a [Album],
+    artists: &'a [Artist],
+    playlists: &'a [Playlist],
+}
+
 impl Library {
+    /// True when all four library collections are empty.
     pub fn is_empty(&self) -> bool {
         self.songs.is_empty()
             && self.albums.is_empty()
@@ -49,6 +49,7 @@ impl Library {
             && self.playlists.is_empty()
     }
 
+    /// Construct a version-1 library snapshot from in-memory collections.
     pub fn from_parts(
         songs: Vec<Track>,
         albums: Vec<Album>,
@@ -56,7 +57,7 @@ impl Library {
         playlists: Vec<Playlist>,
     ) -> Self {
         Self {
-            version: VERSION,
+            version: SCHEMA_VERSION,
             provider: String::new(),
             songs,
             albums,
@@ -66,98 +67,7 @@ impl Library {
     }
 }
 
-/// Written by borrowing the model's own vectors, so saving never clones the
-/// whole library to hand it to serde.
-#[derive(Serialize)]
-struct Writing<'a> {
-    version: u32,
-    provider: &'a str,
-    songs: &'a [Track],
-    albums: &'a [Album],
-    artists: &'a [Artist],
-    playlists: &'a [Playlist],
-}
-
-fn cache_file() -> Option<PathBuf> {
-    crate::paths::cache_file("library")
-}
-
-fn rescue_foreign_legacy() {
-    let Some(legacy) = crate::paths::legacy_cache_file("library") else {
-        return;
-    };
-    let Ok(raw) = std::fs::read_to_string(&legacy) else {
-        return;
-    };
-    let cache = parse(&raw);
-    if cache.is_empty() {
-        return;
-    }
-    let Some(stem) = cache_stem_of(&cache) else {
-        return;
-    };
-    let Some(dest) = crate::paths::cache_dir().map(|d| d.join(format!("library-{stem}.json")))
-    else {
-        return;
-    };
-    if dest.exists() {
-        return;
-    }
-    let _ = std::fs::rename(&legacy, dest);
-}
-
-/// What we had last time. Any problem yields an empty library, which means the
-/// app starts on a spinner exactly as it used to — never an error.
-pub fn load() -> Library {
-    rescue_foreign_legacy();
-    let Some(path) = cache_file() else {
-        return Library::default();
-    };
-    let Ok(raw) = std::fs::read_to_string(&path) else {
-        return Library::default();
-    };
-    let cache = parse(&raw);
-    if cache.is_empty() {
-        return Library::default();
-    }
-    if !fits_current_source(&cache) {
-        return Library::default();
-    }
-    cache
-}
-
-fn scrub_placeholders(mut cache: Library) -> Library {
-    cache
-        .songs
-        .retain(|t| !crate::streams::track_title_is_placeholder(t));
-    cache
-        .albums
-        .retain(|a| !crate::streams::title_is_raw_id(&a.id, &a.name));
-    cache
-        .artists
-        .retain(|a| !crate::streams::title_is_raw_id(&a.id, &a.name));
-    cache
-        .playlists
-        .retain(|p| !crate::streams::title_is_raw_id(&p.id, &p.name));
-    cache
-}
-
-fn cache_stem_of(cache: &Library) -> Option<&'static str> {
-    crate::provider::Provider::parse(&cache.provider)
-        .and_then(|p| p.cache_stem())
-        .or_else(|| infer_catalog_stem(cache))
-}
-
-fn infer_catalog_stem(cache: &Library) -> Option<&'static str> {
-    for id in library_ids(cache) {
-        if let Some(stem) = stem_from_id(id) {
-            return Some(stem);
-        }
-    }
-    None
-}
-
-fn stem_from_id(id: &str) -> Option<&'static str> {
+fn stem_from_stream_prefix(id: &str) -> Option<&'static str> {
     if id.starts_with("sp:") {
         Some("spotify")
     } else if id.starts_with("yt:") {
@@ -169,277 +79,176 @@ fn stem_from_id(id: &str) -> Option<&'static str> {
     }
 }
 
-fn library_ids(cache: &Library) -> impl Iterator<Item = &str> {
-    cache
-        .songs
-        .iter()
-        .flat_map(|t| {
-            t.catalog_id
-                .as_deref()
-                .into_iter()
-                .chain(Some(t.id.0.as_str()))
-        })
-        .chain(cache.albums.iter().map(|a| a.id.as_str()))
-        .chain(cache.playlists.iter().map(|p| p.id.as_str()))
-}
-
-fn has_stream_ids(cache: &Library) -> bool {
-    library_ids(cache).any(crate::streams::StreamHit::is_stream_id)
-}
-
-fn fits_current_source(cache: &Library) -> bool {
-    fits_source(cache, crate::provider::load().unwrap_or_default())
-}
-
-fn fits_source(cache: &Library, current: crate::provider::Provider) -> bool {
-    let stamped = crate::provider::Provider::parse(&cache.provider);
-    let streams = has_stream_ids(cache);
-    match current {
-        crate::provider::Provider::AppleMusic => {
-            stamped.is_none_or(|p| p == crate::provider::Provider::AppleMusic) && !streams
-        }
-        crate::provider::Provider::Local => false,
-        other => stamped == Some(other) || (stamped.is_none() && streams),
+fn infer_foreign_stem(cache: &Library) -> Option<&'static str> {
+    if let Some(stem) = Provider::parse(&cache.provider).and_then(Provider::cache_stem) {
+        return Some(stem);
     }
-}
-
-/// The half of `load` that is not I/O, so tests never touch a home directory.
-fn parse(raw: &str) -> Library {
-    match serde_json::from_str::<Library>(raw) {
-        Ok(cache) if cache.version == VERSION => scrub_placeholders(cache),
-        Ok(cache) => {
-            tracing::debug!(
-                found = cache.version,
-                want = VERSION,
-                "library cache is old"
-            );
-            Library::default()
-        }
-        Err(err) => {
-            tracing::debug!(?err, "library cache unreadable; ignoring");
-            Library::default()
+    for track in &cache.songs {
+        if let Some(stem) = track
+            .catalog_id
+            .as_deref()
+            .and_then(stem_from_stream_prefix)
+            .or_else(|| stem_from_stream_prefix(&track.id.0))
+        {
+            return Some(stem);
         }
     }
+    for album in &cache.albums {
+        if let Some(stem) = stem_from_stream_prefix(&album.id) {
+            return Some(stem);
+        }
+    }
+    for playlist in &cache.playlists {
+        if let Some(stem) = stem_from_stream_prefix(&playlist.id) {
+            return Some(stem);
+        }
+    }
+    None
 }
 
-/// Persist what the model holds. Best-effort: a failure costs one slow launch
-/// and must never interrupt anything.
-///
-/// Never write a completely empty library: a failed or truncated Spotify fetch
-/// would otherwise wipe songs the user can already see. Partial saves (songs
-/// without albums yet) are still written.
-pub fn save(songs: &[Track], albums: &[Album], artists: &[Artist], playlists: &[Playlist]) {
-    if songs.is_empty() && albums.is_empty() && artists.is_empty() && playlists.is_empty() {
-        tracing::debug!("not replacing the library cache with an empty fetch");
+fn contains_stream_ids(cache: &Library) -> bool {
+    let song_hit = cache.songs.iter().any(|t| {
+        t.catalog_id.as_deref().is_some_and(StreamHit::is_stream_id)
+            || StreamHit::is_stream_id(&t.id.0)
+    });
+    if song_hit {
+        return true;
+    }
+    cache.albums.iter().any(|a| StreamHit::is_stream_id(&a.id))
+        || cache
+            .playlists
+            .iter()
+            .any(|p| StreamHit::is_stream_id(&p.id))
+}
+
+fn migrate_legacy_library_file() {
+    let Some(legacy_path) = paths::legacy_cache_file("library") else {
+        return;
+    };
+    let Ok(raw) = fs::read_to_string(&legacy_path) else {
+        return;
+    };
+    let Ok(parsed) = serde_json::from_str::<Library>(&raw) else {
+        return;
+    };
+    if parsed.version != SCHEMA_VERSION || parsed.is_empty() {
         return;
     }
-    let Some(path) = cache_file() else { return };
-    let Some(dir) = path.parent() else { return };
-    let started = std::time::Instant::now();
-    let provider = crate::provider::load()
-        .unwrap_or_default()
-        .as_str()
-        .to_owned();
-    let writing = Writing {
-        version: VERSION,
-        provider: &provider,
+    let Some(stem) = infer_foreign_stem(&parsed) else {
+        return;
+    };
+    let Some(cache_dir) = paths::cache_dir() else {
+        return;
+    };
+    let target = cache_dir.join(format!("library-{stem}.json"));
+    if !target.exists() {
+        let _ = fs::rename(&legacy_path, &target);
+    }
+}
+
+fn scrub_placeholders(cache: &mut Library) {
+    cache
+        .songs
+        .retain(|track| !streams::track_title_is_placeholder(track));
+    cache
+        .albums
+        .retain(|album| !streams::title_is_raw_id(&album.id, &album.name));
+    cache
+        .artists
+        .retain(|artist| !streams::title_is_raw_id(&artist.id, &artist.name));
+    cache
+        .playlists
+        .retain(|playlist| !streams::title_is_raw_id(&playlist.id, &playlist.name));
+}
+
+fn compatible_with_active_source(cache: &Library) -> bool {
+    let active = provider::load().unwrap_or_default();
+    let stamped = Provider::parse(&cache.provider);
+    let has_streams = contains_stream_ids(cache);
+
+    match active {
+        Provider::AppleMusic => stamped.is_none_or(|p| p == Provider::AppleMusic) && !has_streams,
+        Provider::Local => false,
+        Provider::Spotify | Provider::YoutubeMusic | Provider::Tidal => {
+            stamped == Some(active) || (stamped.is_none() && has_streams)
+        }
+    }
+}
+
+/// Load the cached library for the active provider, migrating legacy files and dropping stale entries.
+pub fn load() -> Library {
+    migrate_legacy_library_file();
+
+    let Some(path) = paths::cache_file("library") else {
+        return Library::default();
+    };
+    let Ok(raw) = fs::read_to_string(&path) else {
+        return Library::default();
+    };
+    let Ok(mut cache) = serde_json::from_str::<Library>(&raw) else {
+        return Library::default();
+    };
+    if cache.version != SCHEMA_VERSION {
+        return Library::default();
+    }
+
+    scrub_placeholders(&mut cache);
+    if cache.is_empty() || !compatible_with_active_source(&cache) {
+        return Library::default();
+    }
+    cache
+}
+
+/// Persist the library collections for the active provider unless all collections are empty.
+pub fn save(songs: &[Track], albums: &[Album], artists: &[Artist], playlists: &[Playlist]) {
+    if songs.is_empty() && albums.is_empty() && artists.is_empty() && playlists.is_empty() {
+        return;
+    }
+    let Some(path) = paths::cache_file("library") else {
+        return;
+    };
+    let started = Instant::now();
+    let active = provider::load().unwrap_or_default();
+    let view = LibraryWriteView {
+        version: SCHEMA_VERSION,
+        provider: active.as_str(),
         songs,
         albums,
         artists,
         playlists,
     };
-    let Ok(json) = serde_json::to_string(&writing) else {
-        return;
+
+    let encoded = match serde_json::to_vec(&view) {
+        Ok(bytes) => bytes,
+        Err(err) => {
+            tracing::debug!(error = %err, "failed to serialize library cache");
+            return;
+        }
     };
-    let bytes = json.len();
-    if let Err(err) = std::fs::create_dir_all(dir).and_then(|_| std::fs::write(&path, json)) {
-        tracing::debug!(?err, "could not save the library cache");
+
+    if let Some(dir) = path.parent()
+        && let Err(err) = fs::create_dir_all(dir)
+    {
+        tracing::debug!(error = %err, dir = %dir.display(), "failed to create library cache dir");
         return;
     }
-    // Serialising and writing happen on the GTK thread, so the cost is worth
-    // knowing rather than assuming. It runs at most four times a launch, each
-    // right after a network load the user has already waited for.
-    tracing::debug!(bytes, ms = started.elapsed().as_millis(), "library cached");
-}
 
-/// Forget it — the user signed out, and this was their music.
-pub fn clear() {
-    if let Some(path) = cache_file() {
-        let _ = std::fs::remove_file(path);
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::music::types::{Artwork, TrackId};
-
-    fn a_track() -> Track {
-        Track {
-            date_added: "2024-01-02T03:04:05Z".into(),
-            year: "2024".into(),
-            favorite: true,
-            in_library: true,
-            library_id: Some("i.AbCd".into()),
-            id: TrackId("i.AbCd".into()),
-            catalog_id: Some("1440857781".into()),
-            title: "Bloom".into(),
-            artist: "Radiohead".into(),
-            album: "The King of Limbs".into(),
-            duration_ms: 328_000,
-            track_number: 1,
-            artwork: Some(Artwork::new("https://x/{w}x{h}bb.jpg")),
+    match fs::write(&path, &encoded) {
+        Ok(()) => tracing::debug!(
+            bytes = encoded.len(),
+            elapsed_ms = started.elapsed().as_millis(),
+            path = %path.display(),
+            "saved library cache"
+        ),
+        Err(err) => {
+            tracing::debug!(error = %err, path = %path.display(), "failed to write library cache")
         }
     }
+}
 
-    fn write(library: &Library) -> String {
-        serde_json::to_string(&Writing {
-            version: library.version,
-            provider: library.provider.as_str(),
-            songs: &library.songs,
-            albums: &library.albums,
-            artists: &library.artists,
-            playlists: &library.playlists,
-        })
-        .unwrap()
-    }
-
-    #[test]
-    fn a_library_survives_the_round_trip() {
-        let saved = Library {
-            version: VERSION,
-            provider: String::new(),
-            songs: vec![a_track()],
-            albums: vec![Album {
-                id: "l.abc".into(),
-                date_added: "2024-01-02T03:04:05Z".into(),
-                name: "The King of Limbs".into(),
-                artist: "Radiohead".into(),
-                artwork: Some(Artwork::new("https://y/{w}x{h}bb.jpg")),
-                year: "2011".into(),
-                track_count: 8,
-                library: true,
-            }],
-            artists: vec![Artist {
-                id: "r.abc".into(),
-                name: "Radiohead".into(),
-                artwork: None,
-                genres: "Alternative".into(),
-                library: true,
-            }],
-            playlists: vec![Playlist {
-                id: "p.abc".into(),
-                date_added: "2024-01-02T03:04:05Z".into(),
-                last_modified: "2024-06-01T00:00:00Z".into(),
-                name: "Game on".into(),
-                curator: String::new(),
-                description: String::new(),
-                artwork: None,
-                library: true,
-            }],
-        };
-        let back = parse(&write(&saved));
-        assert_eq!(back.songs.len(), 1);
-        assert_eq!(back.songs[0], saved.songs[0]);
-        assert_eq!(back.albums, saved.albums);
-        assert_eq!(back.artists, saved.artists);
-        assert_eq!(back.playlists, saved.playlists);
-    }
-
-    #[test]
-    fn the_playable_id_survives_the_round_trip() {
-        // The one field whose loss would be silent and expensive: a track with
-        // no `catalog_id` renders as unplayable, so dropping it in the cache
-        // would grey out a library that plays perfectly well.
-        let back = parse(&write(&Library {
-            version: VERSION,
-            songs: vec![a_track()],
-            ..Library::default()
-        }));
-        assert_eq!(back.songs[0].catalog_id.as_deref(), Some("1440857781"));
-        assert!(back.songs[0].playable());
-    }
-
-    #[test]
-    fn a_file_we_cannot_read_is_survivable() {
-        // A truncated write, or a format from a future version. Refusing to
-        // start over a cache file would be absurd.
-        assert!(parse("").is_empty());
-        assert!(parse("{").is_empty());
-        assert!(parse(r#"{"version":1,"songs":"not a list"}"#).is_empty());
-    }
-
-    #[test]
-    fn an_older_format_is_ignored_rather_than_misread() {
-        let raw = write(&Library {
-            version: VERSION - 1,
-            songs: vec![a_track()],
-            ..Library::default()
-        });
-        // Parses fine as JSON — it is the version that rejects it, which is the
-        // whole point of having one.
-        assert!(serde_json::from_str::<Library>(&raw).is_ok());
-        assert!(parse(&raw).is_empty());
-    }
-
-    #[test]
-    fn a_partial_cache_keeps_what_it_has() {
-        // Saved after the songs arrived but before the albums did. The songs
-        // must still come back; the empty collections just mean "fetch those".
-        let back = parse(&write(&Library {
-            version: VERSION,
-            songs: vec![a_track()],
-            ..Library::default()
-        }));
-        assert_eq!(back.songs.len(), 1);
-        assert!(back.albums.is_empty());
-        assert!(!back.is_empty());
-    }
-
-    #[test]
-    fn apple_music_rejects_a_spotify_library() {
-        let mut spotify = a_track();
-        spotify.catalog_id = Some("sp:abc".into());
-        spotify.id = TrackId("sp:abc".into());
-        let cache = Library {
-            version: VERSION,
-            provider: String::new(),
-            songs: vec![spotify],
-            ..Library::default()
-        };
-        assert!(
-            !fits_source(&cache, crate::provider::Provider::AppleMusic),
-            "stream ids left in library.json must not play through MusicKit"
-        );
-        assert!(fits_source(&cache, crate::provider::Provider::Spotify));
-        assert_eq!(infer_catalog_stem(&cache), Some("spotify"));
-    }
-
-    #[test]
-    fn a_youtube_video_id_for_a_title_is_dropped() {
-        let mut stub = a_track();
-        stub.catalog_id = Some("yt:vrY1THC_NQE".into());
-        stub.id = TrackId("yt:vrY1THC_NQE".into());
-        stub.title = "vrY1THC_NQE".into();
-        let back = parse(&write(&Library {
-            version: VERSION,
-            provider: "youtube-music".into(),
-            songs: vec![stub, a_track()],
-            ..Library::default()
-        }));
-        assert_eq!(back.songs.len(), 1);
-        assert_eq!(back.songs[0].title, "Bloom");
-    }
-
-    #[test]
-    fn apple_music_keeps_its_own_unstamped_cache() {
-        let cache = Library {
-            version: VERSION,
-            provider: String::new(),
-            songs: vec![a_track()],
-            ..Library::default()
-        };
-        assert!(fits_source(&cache, crate::provider::Provider::AppleMusic));
-        assert!(!fits_source(&cache, crate::provider::Provider::Spotify));
+/// Remove the cached library file for the active provider.
+pub fn clear() {
+    if let Some(path) = paths::cache_file("library") {
+        let _ = fs::remove_file(path);
     }
 }

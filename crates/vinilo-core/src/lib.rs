@@ -1,11 +1,5 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
-
-//! Everything a client of Apple Music needs that is not drawing.
-//!
-//! No toolkit reaches in here — that is the point of the split. A frontend that
-//! draws nothing at all still needs all of it: the sidecar contract, the child's
-//! lifetime, our mirror of its state, and the catalog client.
+//! Shared domain, protocol, persistence, and provider logic for Vinilo.
 
 pub mod artwork;
 pub mod catalog;
@@ -39,6 +33,5 @@ pub mod unplayable;
 pub mod version;
 pub mod ytmusic;
 
-/// The application id. It must match the `.desktop` file name, the GResource
-/// prefix, `RelmApp::new()` and the MPRIS bus name suffix.
+/// Reverse-DNS desktop application identifier shared by UI and D-Bus services.
 pub const APP_ID: &str = "dev.danielmiguelt.Vinilo";

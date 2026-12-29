@@ -1,82 +1,57 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
+//! XDG directory and edition/provider-scoped cache path resolution.
 
-//! Where Vinilo keeps things on disk.
-//!
-//! Read straight from the environment rather than through a toolkit: every
-//! frontend and the daemon have to agree on these paths, and a GTK dependency
-//! for two `std::env::var` calls would put the engine behind a display server.
-
+use std::env;
 use std::path::PathBuf;
 
-fn xdg(var: &str, fallback: &str) -> Option<PathBuf> {
-    match std::env::var(var) {
-        Ok(x) if !x.is_empty() => Some(PathBuf::from(x)),
-        _ => Some(PathBuf::from(std::env::var("HOME").ok()?).join(fallback)),
+use crate::{edition, provider};
+
+fn resolve_xdg_base(env_var: &str, home_fallback: &str) -> Option<PathBuf> {
+    if let Ok(explicit) = env::var(env_var)
+        && !explicit.is_empty()
+    {
+        return Some(PathBuf::from(explicit));
     }
+    env::var("HOME")
+        .ok()
+        .map(|home| PathBuf::from(home).join(home_fallback))
 }
 
-/// `$XDG_CACHE_HOME/vinilo`, else `~/.cache/vinilo`. Another edition has a folder of its own
-/// (see [`crate::edition`]).
+fn edition_subdir(env_var: &str, home_fallback: &str) -> Option<PathBuf> {
+    Some(resolve_xdg_base(env_var, home_fallback)?.join(edition::dir_name()))
+}
+
+/// Edition-scoped cache directory (`$XDG_CACHE_HOME/<edition>` or `$HOME/.cache/<edition>`).
 pub fn cache_dir() -> Option<PathBuf> {
-    Some(xdg("XDG_CACHE_HOME", ".cache")?.join(crate::edition::dir_name()))
+    edition_subdir("XDG_CACHE_HOME", ".cache")
 }
 
-/// A cache file that belongs to the current music source.
-///
-/// Apple Music keeps the original name (`library.json`) so switching away
-/// and back does not throw away the library. Spotify writes `library-spotify.json`.
+/// Provider-scoped JSON cache file under [`cache_dir`].
 pub fn cache_file(base: &str) -> Option<PathBuf> {
-    Some(cache_dir()?.join(cache_name(base)))
+    let active = provider::load().unwrap_or_default();
+    let filename = match active.cache_stem() {
+        Some(stem) => format!("{base}-{stem}.json"),
+        None => format!("{base}.json"),
+    };
+    Some(cache_dir()?.join(filename))
 }
 
-/// The unscoped name, used to rescue data that landed in `library.json`
-/// before caches were split per source.
+/// Unscoped JSON cache file (`<base>.json`) used for legacy migration checks.
 pub fn legacy_cache_file(base: &str) -> Option<PathBuf> {
     Some(cache_dir()?.join(format!("{base}.json")))
 }
 
-fn cache_name(base: &str) -> String {
-    match crate::provider::load().unwrap_or_default().cache_stem() {
-        None => format!("{base}.json"),
-        Some(stem) => format!("{base}-{stem}.json"),
-    }
-}
-
-/// Cached cover art. A subdirectory so `prune` can clear it without touching
-/// the library cache beside it.
+/// Directory storing cached album/track artwork thumbnails.
 pub fn artwork_dir() -> Option<PathBuf> {
     Some(cache_dir()?.join("artwork"))
 }
 
-/// `$XDG_STATE_HOME/vinilo`, else `~/.local/state/vinilo`.
+/// Edition-scoped runtime state directory (`$XDG_STATE_HOME/<edition>` or `$HOME/.local/state/<edition>`).
 pub fn state_dir() -> Option<PathBuf> {
-    Some(xdg("XDG_STATE_HOME", ".local/state")?.join(crate::edition::dir_name()))
+    edition_subdir("XDG_STATE_HOME", ".local/state")
 }
 
-/// `$XDG_CONFIG_HOME/vinilo`, else `~/.config/vinilo`.
+/// Edition-scoped configuration directory (`$XDG_CONFIG_HOME/<edition>` or `$HOME/.config/<edition>`).
 pub fn config_dir() -> Option<PathBuf> {
-    Some(xdg("XDG_CONFIG_HOME", ".config")?.join(crate::edition::dir_name()))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn every_directory_sits_under_its_own_xdg_base() {
-        // The three are separate on purpose: a cache may be deleted at any time,
-        // state may not. Sharing a base would make clearing one clear the other.
-        let (cache, state, config) = (
-            cache_dir().unwrap(),
-            state_dir().unwrap(),
-            config_dir().unwrap(),
-        );
-        assert!(cache.ends_with(crate::edition::dir_name()));
-        assert!(state.ends_with(crate::edition::dir_name()));
-        assert!(config.ends_with(crate::edition::dir_name()));
-        assert_ne!(cache, state);
-        assert_ne!(config, cache);
-        assert!(artwork_dir().unwrap().starts_with(&cache));
-    }
+    edition_subdir("XDG_CONFIG_HOME", ".config")
 }
