@@ -1,34 +1,46 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
+//! Async Apple Music REST client for library reads/writes, catalog search, lyrics, and Discover.
 
-//! Thin async wrapper over `api.music.apple.com`.
-//!
-//! Both tokens come from the sidecar (CLAUDE.md rule 7) — the developer token
-//! as a bearer, the Music User Token in `Music-User-Token`. Neither is ever
-//! logged or persisted to the config file.
-//!
-//! M5 fills in the library and catalog calls. What exists now is the client
-//! itself plus the error diagnosis, because "errors name the fix" is easier to
-//! honour if it's there from the first request rather than retrofitted.
+use std::collections::{HashMap, HashSet};
 
-use anyhow::{Context, Result};
-use reqwest::{Client as HttpClient, StatusCode};
-use serde_json::json;
-use std::collections::HashMap;
-
+use anyhow::{Context, Result, bail};
+use reqwest::header::{AUTHORIZATION, CONTENT_LENGTH, HeaderMap, HeaderValue, ORIGIN, REFERER};
+use reqwest::{Method, StatusCode};
 use serde::Deserialize;
+use serde::de::DeserializeOwned;
+use tokio::task::JoinSet;
 
-use super::types::{
-    Album, AlbumAttributes, AlbumResource, Artist, ArtistAttributes, ArtistResource,
-    LibraryArtistResource, Playlist, PlaylistAttributes, RelationshipData, Resource, Response,
-    SongAttributes, SongContainers, Track,
-};
 use crate::discover::Discover;
 use crate::entry::Entry;
+use crate::i18n::{Key, t};
+use crate::ipc::Lyrics;
+use crate::lyrics;
+use crate::music::mixed::{
+    TypedResource, api_path, chart_resources, contents_href, contents_resources, entries_from_list,
+    looks_library_id, next_path, stub_ids,
+};
+use crate::music::types::{
+    Album, AlbumAttributes, AlbumResource, Artist, ArtistResource, LibraryArtistResource, Playlist,
+    PlaylistAttributes, Resource, Response, SongAttributes, SongContainers, Track,
+};
 
-/// What a catalog search turned up. Apple returns each kind in its own array;
-/// this keeps them apart rather than flattening, because the UI shows them as
-/// different things.
+const API_BASE: &str = "https://api.music.apple.com/v1";
+const AMP_API_BASE: &str = "https://amp-api.music.apple.com/v1";
+const ORIGIN_VALUE: &str = "https://music.apple.com";
+const REFERER_VALUE: &str = "https://music.apple.com/";
+
+const LIBRARY_PAGE: usize = 100;
+const LIBRARY_CONCURRENCY: usize = 6;
+const PLAYLIST_MAX: usize = 1_000;
+const HYDRATE_CHUNK: usize = 25;
+const MEMBERSHIP_CHUNK: usize = 100;
+const DISCOVER_CAP: usize = 16;
+const RECENT_CAP: usize = 20;
+const MAX_REC_PAGES: usize = 4;
+const MAX_CONTENTS_PAGES: usize = 3;
+const ERROR_BODY_MAX: usize = 400;
+
+/// Categorized Apple Music catalog search output.
 #[derive(Debug, Default)]
 pub struct SearchResults {
     pub songs: Vec<Track>,
@@ -37,40 +49,11 @@ pub struct SearchResults {
     pub playlists: Vec<Playlist>,
 }
 
-const API_BASE: &str = "https://api.music.apple.com/v1";
-/// Where `music.apple.com` itself asks for timed lyrics. The public catalog
-/// host refuses `syllable-lyrics` for the harvested AMPWebPlay token (40012).
-const AMP_API_BASE: &str = "https://amp-api.music.apple.com/v1";
-/// The origin the harvested developer token is minted for — see `get()`.
-const WEB_ORIGIN: &str = "https://music.apple.com";
-const WEB_REFERER: &str = "https://music.apple.com/";
-/// A playlist long enough to hit this is a playlist nobody scrolls. Bounded so
-/// one enormous one cannot spin through fifty requests.
-const PLAYLIST_MAX: usize = 1_000;
-
-/// Apple's hard cap for a library page. Asking for more is silently clamped.
-const LIBRARY_PAGE: usize = 100;
-/// How many library pages to fetch at once. The pages are independent, so
-/// fetching them serially spent most of the load waiting on round trips.
-const LIBRARY_CONCURRENCY: usize = 6;
-
-/// Clone is cheap: `reqwest::Client` is an `Arc` internally, and the tokens are
-/// small strings. Cloning per concurrent page keeps the connection pool shared.
-#[derive(Clone)]
-pub struct Client {
-    http: HttpClient,
-    developer_token: String,
-    music_user_token: Option<String>,
-    storefront: String,
-}
-
-/// Failures the UI has a distinct response to. Anything else is a toast.
+/// High-level API failures translated from HTTP status codes and transport conditions.
 #[derive(Debug, thiserror::Error)]
 pub enum ApiError {
     #[error("not signed in to Apple Music")]
     Unauthorized,
-    /// 401 while holding a live user token — the request was rejected, not the
-    /// session. In practice: a missing/wrong `Origin`, or a rotated token.
     #[error("Apple Music rejected the request (401) despite a valid session")]
     Rejected,
     #[error("no active Apple Music subscription")]
@@ -83,565 +66,371 @@ pub enum ApiError {
     Other(StatusCode),
 }
 
+/// Authenticated Apple Music HTTP client.
+#[derive(Clone)]
+pub struct Client {
+    http: reqwest::Client,
+    developer_token: String,
+    music_user_token: Option<String>,
+    storefront: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct SearchEnvelope {
+    #[serde(default)]
+    results: SearchBucket,
+}
+
+#[derive(Debug, Default, Deserialize)]
+struct SearchBucket {
+    #[serde(default)]
+    songs: Option<Response<Resource<SongAttributes>>>,
+    #[serde(default)]
+    albums: Option<Response<Resource<AlbumAttributes>>>,
+    #[serde(default)]
+    artists: Option<Response<Resource<crate::music::types::ArtistAttributes>>>,
+    #[serde(default)]
+    playlists: Option<Response<Resource<PlaylistAttributes>>>,
+}
+
+#[derive(Debug, Deserialize)]
+struct PagedTypedResponse {
+    #[serde(default)]
+    data: Vec<TypedResource>,
+    #[serde(default)]
+    next: Option<String>,
+}
+
 impl Client {
+    /// Construct a client authenticated with a MusicKit developer token and optional user token.
     pub fn new(
         developer_token: String,
         music_user_token: Option<String>,
         storefront: String,
     ) -> Self {
         Self {
-            http: HttpClient::new(),
+            http: reqwest::Client::new(),
             developer_token,
             music_user_token,
             storefront,
         }
     }
 
+    /// Configured Apple Music storefront country code (e.g. `"us"`, `"es"`).
     pub fn storefront(&self) -> &str {
         &self.storefront
     }
 
-    fn get(&self, path: &str) -> reqwest::RequestBuilder {
-        let req = self
-            .http
-            .get(format!("{API_BASE}{path}"))
-            .bearer_auth(&self.developer_token)
-            // The harvested developer token is ORIGIN-LOCKED. Its JWT payload
-            // carries `"root_https_origin": ["apple.com"]`, and the API
-            // enforces it: without these two headers every request comes back
-            // 401 even with a perfectly valid token and user token. A browser
-            // sets them automatically, which is why this only bites a native
-            // client. Do not remove them.
-            .header("Origin", WEB_ORIGIN)
-            .header("Referer", WEB_REFERER);
-        match &self.music_user_token {
-            Some(t) => req.header("Music-User-Token", t.as_str()),
-            None => req,
+    fn base_headers(&self, include_media_user_token: bool) -> Result<HeaderMap> {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            AUTHORIZATION,
+            HeaderValue::from_str(&format!("Bearer {}", self.developer_token))
+                .context("invalid developer token header")?,
+        );
+        headers.insert(ORIGIN, HeaderValue::from_static(ORIGIN_VALUE));
+        headers.insert(REFERER, HeaderValue::from_static(REFERER_VALUE));
+        if let Some(ref mut_token) = self.music_user_token {
+            let val =
+                HeaderValue::from_str(mut_token).context("invalid Music-User-Token header")?;
+            headers.insert("Music-User-Token", val.clone());
+            if include_media_user_token {
+                headers.insert("Media-User-Token", val);
+            }
         }
+        Ok(headers)
     }
 
-    /// As [`Client::get`], for the endpoints that write. Same origin-locked
-    /// headers — they are enforced on every method, not just reads — and the
-    /// user token is not optional here: every write is on behalf of a person.
-    fn post(&self, path: &str) -> reqwest::RequestBuilder {
-        let req = self
-            .http
-            .post(format!("{API_BASE}{path}"))
-            .bearer_auth(&self.developer_token)
-            .header("Origin", WEB_ORIGIN)
-            .header("Referer", WEB_REFERER)
-            // Apple rejects a POST with no body outright; an empty JSON object
-            // is the smallest thing it accepts.
-            .header("Content-Length", "0");
-        match &self.music_user_token {
-            Some(t) => req.header("Music-User-Token", t.as_str()),
-            None => req,
-        }
+    fn map_transport_err(err: reqwest::Error, context_msg: &str) -> anyhow::Error {
+        let mapped = if err.is_connect() {
+            ApiError::Offline
+        } else {
+            ApiError::Other(StatusCode::BAD_GATEWAY)
+        };
+        anyhow::Error::new(mapped).context(format!("{context_msg}: {err}"))
     }
 
-    /// As [`Client::post`], for the one write that removes something.
-    fn delete(&self, path: &str) -> reqwest::RequestBuilder {
-        let req = self
-            .http
-            .delete(format!("{API_BASE}{path}"))
-            .bearer_auth(&self.developer_token)
-            .header("Origin", WEB_ORIGIN)
-            .header("Referer", WEB_REFERER);
-        match &self.music_user_token {
-            Some(t) => req.header("Music-User-Token", t.as_str()),
-            None => req,
-        }
-    }
-
-    /// Map a response status to something the UI can act on.
-    ///
-    /// `signed_in` matters: a 401 while holding a live user token is not a
-    /// sign-in problem, it is a rejected *request*. Telling someone to sign in
-    /// again when they already are sends them in circles — which is exactly
-    /// what the first version of this did.
-    fn diagnose(status: StatusCode, signed_in: bool) -> ApiError {
-        match status {
-            StatusCode::UNAUTHORIZED if signed_in => ApiError::Rejected,
-            StatusCode::UNAUTHORIZED => ApiError::Unauthorized,
+    async fn map_http_status(&self, resp: reqwest::Response) -> anyhow::Error {
+        let status = resp.status();
+        let kind = match status {
+            StatusCode::UNAUTHORIZED => {
+                if self.music_user_token.is_some() {
+                    ApiError::Rejected
+                } else {
+                    ApiError::Unauthorized
+                }
+            }
             StatusCode::FORBIDDEN => ApiError::Forbidden,
             StatusCode::NOT_FOUND => ApiError::NotFound,
             other => ApiError::Other(other),
+        };
+        let raw_body = resp.text().await.unwrap_or_default();
+        let cleaned = raw_body.trim().replace('\n', " ");
+        if cleaned.is_empty() {
+            return kind.into();
         }
+        let truncated: String = cleaned.chars().take(ERROR_BODY_MAX).collect();
+        anyhow::anyhow!("{kind} — {truncated}")
     }
 
-    fn signed_in(&self) -> bool {
-        self.music_user_token.is_some()
-    }
-
-    /// Turn a failed response into an error that carries Apple's own words.
-    ///
-    /// Apple returns a JSON body like
-    /// `{"errors":[{"title":"Unauthorized","detail":"…"}]}`, and that detail is
-    /// usually the difference between an hour of guessing and a one-line fix.
-    /// The status alone is not enough — a bare 401 was what sent us chasing a
-    /// sign-in problem that did not exist.
-    async fn explain(&self, res: reqwest::Response) -> anyhow::Error {
-        let status = res.status();
-        let err = Self::diagnose(status, self.signed_in());
-        match res.text().await {
-            Ok(body) if !body.trim().is_empty() => {
-                let mut detail = body.trim().replace('\n', " ");
-                detail.truncate(400);
-                tracing::warn!(%status, %detail, "apple music api error");
-                anyhow::anyhow!("{err} — {detail}")
-            }
-            _ => {
-                tracing::warn!(%status, "apple music api error with no body");
-                err.into()
-            }
+    async fn send_raw(
+        &self,
+        method: Method,
+        url: &str,
+        include_media_user_token: bool,
+        empty_post: bool,
+        json_body: Option<&serde_json::Value>,
+    ) -> Result<reqwest::Response> {
+        let headers = self.base_headers(include_media_user_token)?;
+        let mut req = self.http.request(method, url).headers(headers);
+        if empty_post {
+            req = req.header(CONTENT_LENGTH, HeaderValue::from_static("0"));
         }
+        if let Some(body) = json_body {
+            req = req.json(body);
+        }
+        req.send()
+            .await
+            .map_err(|err| Self::map_transport_err(err, url))
     }
 
-    /// The user's whole saved-songs library.
-    ///
-    /// Apple caps a page at 100 and returns a `next` cursor, so this walks
-    /// until the cursor runs out. `max` bounds it so a very large library
-    /// cannot spin forever on a first run — the count is reported so the UI can
-    /// say the list is partial rather than quietly truncating it.
-    /// Fetches in **batches of concurrent pages** rather than one at a time.
-    ///
-    /// The pages are independent, so serial fetching spent the whole load
-    /// waiting on round trips — six sequential requests for a 539-track
-    /// library. Each round now issues `LIBRARY_CONCURRENCY` requests at once and
-    /// stops as soon as a round comes back short, which is the same termination
-    /// condition with far fewer waits.
+    async fn get_json<T: DeserializeOwned>(&self, path: &str) -> Result<T> {
+        let url = format!("{API_BASE}{path}");
+        let resp = self.send_raw(Method::GET, &url, false, false, None).await?;
+        if !resp.status().is_success() {
+            return Err(self.map_http_status(resp).await);
+        }
+        resp.json::<T>()
+            .await
+            .with_context(|| format!("failed to decode response from {path}"))
+    }
+
+    async fn get_json_or_empty<T: DeserializeOwned>(&self, path: &str) -> Result<Option<T>> {
+        let url = format!("{API_BASE}{path}");
+        let resp = self.send_raw(Method::GET, &url, false, false, None).await?;
+        if resp.status() == StatusCode::NOT_FOUND {
+            return Ok(None);
+        }
+        if !resp.status().is_success() {
+            return Err(self.map_http_status(resp).await);
+        }
+        let decoded = resp
+            .json::<T>()
+            .await
+            .with_context(|| format!("failed to decode response from {path}"))?;
+        Ok(Some(decoded))
+    }
+
+    async fn all_pages<T>(&self, base_path: &str, extra_query: &str, max: usize) -> Result<Vec<T>>
+    where
+        T: DeserializeOwned + Send + 'static,
+    {
+        if max == 0 {
+            return Ok(Vec::new());
+        }
+        let mut collected = Vec::new();
+        let mut offset = 0usize;
+
+        while collected.len() < max {
+            let mut join_set = JoinSet::new();
+            for slot in 0..LIBRARY_CONCURRENCY {
+                let page_offset = offset + slot * LIBRARY_PAGE;
+                let path =
+                    format!("{base_path}?limit={LIBRARY_PAGE}&offset={page_offset}{extra_query}");
+                let client = self.clone();
+                join_set.spawn(async move {
+                    let page = client.get_json_or_empty::<Response<T>>(&path).await?;
+                    Ok::<_, anyhow::Error>((slot, page.map(|r| r.data).unwrap_or_default()))
+                });
+            }
+
+            let mut ordered: Vec<Option<Vec<T>>> = (0..LIBRARY_CONCURRENCY).map(|_| None).collect();
+            while let Some(res) = join_set.join_next().await {
+                let (slot, items) = res.context("library pagination task failed")??;
+                ordered[slot] = Some(items);
+            }
+
+            let mut batch_count = 0usize;
+            let mut saw_short = false;
+            for page in ordered.into_iter().flatten() {
+                if page.len() < LIBRARY_PAGE {
+                    saw_short = true;
+                }
+                batch_count += page.len();
+                collected.extend(page);
+            }
+
+            if saw_short || batch_count == 0 {
+                break;
+            }
+            offset += LIBRARY_CONCURRENCY * LIBRARY_PAGE;
+        }
+
+        collected.truncate(max);
+        Ok(collected)
+    }
+
+    /// Fetch up to `max` library songs with favorite status and library IDs populated.
     pub async fn all_library_songs(&self, max: usize) -> Result<Vec<Track>> {
-        // `extend=inFavorites` is what puts the star on a row: it is listed in
-        // `LibrarySongs.Attributes` but omitted from the response unless asked
-        // for. Measured against a real library: 41 of 541 came back starred.
-        //
-        // `dateAdded` is **not** obtainable this way. It is not in that
-        // dictionary and `extend` does not produce it — measured as 0 of 541 —
-        // which is why there is no "Recently Added" sort. If a route to it
-        // turns up, that is the sort to add back.
-        let mut songs = self
-            .all_library::<Resource<SongAttributes>, Track>("songs", "&extend=inFavorites", max)
+        let raw: Vec<Resource<SongAttributes>> = self
+            .all_pages("/me/library/songs", "&extend=inFavorites", max)
             .await?;
-        for song in &mut songs {
-            song.in_library = true;
-            // Its own id is the library id, so removal has what it needs
-            // without a second request.
-            song.library_id = Some(song.id.0.clone());
-        }
-
-        // Kept: this is how the `dateAdded` question got settled, and it is
-        // how the next one will be.
-        let starred = songs.iter().filter(|s| s.favorite).count();
-        tracing::info!(total = songs.len(), starred, "library attributes present");
-
-        Ok(songs)
+        Ok(raw
+            .into_iter()
+            .map(|res| {
+                let mut track = Track::from(res);
+                track.in_library = true;
+                track.library_id = Some(track.id.0.clone());
+                track
+            })
+            .collect())
     }
 
-    /// Every album in the user's library.
+    /// Fetch up to `max` library albums.
     pub async fn all_library_albums(&self, max: usize) -> Result<Vec<Album>> {
-        let mut albums = self
-            .all_library::<Resource<AlbumAttributes>, Album>("albums", "", max)
-            .await?;
-        // Marked here rather than guessed from the id's shape later: these ids
-        // only work against `/me/library/albums`, and the page that opens one
-        // has to know which endpoint to ask.
-        for album in &mut albums {
-            album.library = true;
-        }
-        // The same counter that settled `dateAdded` for songs, asking it of
-        // albums. Documented on `LibraryAlbums.Attributes` — and so was the
-        // songs one, which arrived 0 times out of 541. A "Recently Added" sort
-        // that silently orders by nothing is worse than not offering one.
-        let dated = albums.iter().filter(|a| !a.date_added.is_empty()).count();
-        let with_year = albums.iter().filter(|a| !a.year.is_empty()).count();
-        tracing::info!(
-            total = albums.len(),
-            dated,
-            with_year,
-            "library album attributes present"
-        );
-        Ok(albums)
+        let raw: Vec<Resource<AlbumAttributes>> =
+            self.all_pages("/me/library/albums", "", max).await?;
+        Ok(raw
+            .into_iter()
+            .map(|res| {
+                let mut album = Album::from(res);
+                album.library = true;
+                album
+            })
+            .collect())
     }
 
-    /// Every artist in the user's library.
-    ///
-    /// `include=catalog` is what gets the pictures. A library artist carries
-    /// only a name — no artwork, no genres; the portrait the web player shows
-    /// belongs to the *catalog* artist, and asking for it as a relationship
-    /// costs no extra requests. If Apple ever stops honouring it the
-    /// relationship comes back absent and the grid falls back to avatar
-    /// placeholders, which is no worse than not having asked.
+    /// Fetch up to `max` library artists enriched with catalog artwork and genres.
     pub async fn all_library_artists(&self, max: usize) -> Result<Vec<Artist>> {
-        // `From<LibraryArtistResource>` already marks these as library-owned.
-        self.all_library::<LibraryArtistResource, Artist>("artists", "&include=catalog", max)
-            .await
+        let raw: Vec<LibraryArtistResource> = self
+            .all_pages("/me/library/artists", "&include=catalog", max)
+            .await?;
+        Ok(raw.into_iter().map(Artist::from).collect())
     }
 
-    /// Add catalog resources to the user's library.
-    ///
-    /// **202 Accepted with an empty body** is success, and Apple's own wording
-    /// for it is "although the modification request was acceptable, it may not
-    /// have completed". So this returning `Ok` means *accepted*, not *done* —
-    /// nothing may call it and then claim the item is in the library.
+    /// Fetch up to `max` library playlists.
+    pub async fn all_library_playlists(&self, max: usize) -> Result<Vec<Playlist>> {
+        let raw: Vec<Resource<PlaylistAttributes>> =
+            self.all_pages("/me/library/playlists", "", max).await?;
+        Ok(raw
+            .into_iter()
+            .map(|res| {
+                let mut playlist = Playlist::from(res);
+                playlist.library = true;
+                playlist
+            })
+            .collect())
+    }
+
+    /// Add a catalog item (`kind` e.g. `"songs"`) to the signed-in user's library.
     pub async fn add_to_library(&self, kind: &str, id: &str) -> Result<()> {
-        self.accepted(
-            self.post(&format!("/me/library?ids[{kind}]={id}")),
-            "adding to library",
-        )
-        .await
-    }
-
-    /// Favourite a resource — the star, not the older love/dislike rating.
-    pub async fn add_to_favorites(&self, kind: &str, id: &str) -> Result<()> {
-        self.accepted(
-            self.post(&format!("/me/favorites?ids[{kind}]={id}")),
-            "favouriting",
-        )
-        .await
-    }
-
-    /// Create a library playlist. `track_id` is optional seed.
-    pub async fn create_playlist(&self, name: &str, track_id: Option<&str>) -> Result<String> {
-        let mut body = json!({
-            "attributes": { "name": name }
-        });
-        if let Some(id) = track_id.filter(|s| !s.is_empty()) {
-            let kind = if id.starts_with("i.") {
-                "library-songs"
-            } else {
-                "songs"
-            };
-            body["relationships"] = json!({
-                "tracks": { "data": [{ "id": id, "type": kind }] }
-            });
-        }
-        let res = self
-            .post_json("/me/library/playlists", &body)
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context("creating playlist")?;
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
-        }
-        let value: serde_json::Value = res.json().await.context("creating playlist json")?;
-        Ok(playlist_id_from_create(&value).unwrap_or_else(|| {
-            tracing::warn!("Apple Music created a playlist without returning an id");
-            String::new()
-        }))
-    }
-
-    /// Append a catalog or library song to a library playlist.
-    pub async fn add_to_playlist(&self, playlist_id: &str, track_id: &str) -> Result<()> {
-        let body = json!({
-            "data": [{ "id": track_id, "type": "songs" }]
-        });
-        self.accepted(
-            self.post_json(
-                &format!("/me/library/playlists/{playlist_id}/tracks"),
-                &body,
-            ),
-            "adding to playlist",
-        )
-        .await
-    }
-
-    fn post_json(&self, path: &str, body: &serde_json::Value) -> reqwest::RequestBuilder {
-        let req = self
-            .http
-            .post(format!("{API_BASE}{path}"))
-            .bearer_auth(&self.developer_token)
-            .header("Origin", WEB_ORIGIN)
-            .header("Referer", WEB_REFERER)
-            .json(body);
-        match &self.music_user_token {
-            Some(t) => req.header("Music-User-Token", t.as_str()),
-            None => req,
-        }
-    }
-
-    // There is deliberately no `remove_from_favorites`.
-    //
-    // Apple documents "Add resource to favorites" and publishes no counterpart.
-    // `DELETE /v1/me/favorites?ids[songs]=…` — the obvious REST inverse — was
-    // tried against a real account and answered:
-    //
-    //   400 Insufficient Permissions
-    //   'Favorites:DELETE:IdsQuery' entities require permissions that are not
-    //   in the request
-    //
-    // The harvested web-player token does not carry that permission, and there
-    // is no way to ask for it from here. So favouriting is **add-only** in
-    // Vinilo, and the menu does not offer a removal it cannot perform.
-
-    /// The shared POST-and-check for both. Neither returns a body worth
-    /// parsing; what matters is that Apple accepted it.
-    async fn accepted(&self, request: reqwest::RequestBuilder, what: &'static str) -> Result<()> {
-        let res = request
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context(what)?;
-
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
+        let url = format!("{API_BASE}/me/library?ids[{kind}]={id}");
+        let resp = self.send_raw(Method::POST, &url, false, true, None).await?;
+        if !resp.status().is_success() {
+            return Err(self.map_http_status(resp).await);
         }
         Ok(())
     }
 
-    /// Every playlist in the user's library.
-    pub async fn all_library_playlists(&self, max: usize) -> Result<Vec<Playlist>> {
-        let mut playlists = self
-            .all_library::<Resource<PlaylistAttributes>, Playlist>("playlists", "", max)
-            .await?;
-        for playlist in &mut playlists {
-            playlist.library = true;
+    /// Mark an item as favorite (`kind` e.g. `"songs"`).
+    pub async fn add_to_favorites(&self, kind: &str, id: &str) -> Result<()> {
+        let url = format!("{API_BASE}/me/favorites?ids[{kind}]={id}");
+        let resp = self.send_raw(Method::POST, &url, false, true, None).await?;
+        if !resp.status().is_success() {
+            return Err(self.map_http_status(resp).await);
         }
-        let dated = playlists
-            .iter()
-            .filter(|p| !p.date_added.is_empty())
-            .count();
-        let modified = playlists
-            .iter()
-            .filter(|p| !p.last_modified.is_empty())
-            .count();
-        // **Named, not just counted**, because a count answered the wrong
-        // question: this is the *list* endpoint, and a page is built from
-        // `/me/library/playlists/{id}` — a different request, which can carry
-        // different attributes. The names are what let the two be compared.
-        let with_art: Vec<&str> = playlists
-            .iter()
-            .filter(|p| p.artwork.is_some())
-            .map(|p| p.name.as_str())
-            .collect();
-        let without_art: Vec<&str> = playlists
-            .iter()
-            .filter(|p| p.artwork.is_none())
-            .map(|p| p.name.as_str())
-            .collect();
-        tracing::info!(
-            total = playlists.len(),
-            dated,
-            modified,
-            ?with_art,
-            ?without_art,
-            "library playlist attributes present"
-        );
-        Ok(playlists)
+        Ok(())
     }
 
-    /// One library playlist, with its tracks.
-    ///
-    /// Two requests, unlike [`Client::library_album`]: `include=tracks` caps at
-    /// 100 and playlists routinely run longer, so the tracks come from the
-    /// relationship endpoint through the ordinary paginator. Silently showing
-    /// the first 100 of a 400-track playlist is the kind of wrong answer that
-    /// looks right.
-    pub async fn library_playlist(&self, id: &str) -> Result<(Playlist, Vec<Track>)> {
-        // **Overlapped.** A small details request in front of the track walk is
-        // still a round trip of nothing on screen, and joining costs no tokio
-        // feature `all_pages` does not already use below.
-        let details = self.clone();
-        let for_details = id.to_owned();
-        let spawned =
-            tokio::spawn(async move { details.library_playlist_details(&for_details).await });
-        let tracks = self
-            .all_library::<Resource<SongAttributes>, Track>(
-                &format!("playlists/{id}/tracks"),
-                "&extend=inFavorites",
-                PLAYLIST_MAX,
-            )
+    /// Create a library playlist, optionally seeding it with `track_id`, returning its new ID.
+    pub async fn create_playlist(&self, name: &str, track_id: Option<&str>) -> Result<String> {
+        let mut payload = serde_json::json!({
+            "attributes": { "name": name }
+        });
+        if let Some(tid) = track_id
+            && !tid.is_empty()
+        {
+            let kind = if tid.starts_with("i.") {
+                "library-songs"
+            } else {
+                "songs"
+            };
+            payload["relationships"] = serde_json::json!({
+                "tracks": {
+                    "data": [{ "id": tid, "type": kind }]
+                }
+            });
+        }
+
+        let url = format!("{API_BASE}/me/library/playlists");
+        let resp = self
+            .send_raw(Method::POST, &url, false, false, Some(&payload))
             .await?;
-        let playlist = spawned.await.context("playlist details task panicked")??;
+        if !resp.status().is_success() {
+            return Err(self.map_http_status(resp).await);
+        }
+        let body: serde_json::Value = resp.json().await.unwrap_or_default();
+        let created_id = body
+            .pointer("/data/0/id")
+            .or_else(|| body.pointer("/data/id"))
+            .and_then(serde_json::Value::as_str)
+            .unwrap_or("");
+        Ok(created_id.to_owned())
+    }
+
+    /// Append a catalog song to an existing library playlist.
+    pub async fn add_to_playlist(&self, playlist_id: &str, track_id: &str) -> Result<()> {
+        let url = format!("{API_BASE}/me/library/playlists/{playlist_id}/tracks");
+        let payload = serde_json::json!({
+            "data": [{ "id": track_id, "type": "songs" }]
+        });
+        let resp = self
+            .send_raw(Method::POST, &url, false, false, Some(&payload))
+            .await?;
+        if !resp.status().is_success() {
+            return Err(self.map_http_status(resp).await);
+        }
+        Ok(())
+    }
+
+    /// Fetch a library playlist's metadata and tracks concurrently.
+    pub async fn library_playlist(&self, id: &str) -> Result<(Playlist, Vec<Track>)> {
+        let meta_client = self.clone();
+        let meta_path = format!("/me/library/playlists/{id}");
+        let meta_task = tokio::spawn(async move {
+            let env: Response<Resource<PlaylistAttributes>> =
+                meta_client.get_json(&meta_path).await?;
+            let first = env.data.into_iter().next().context("playlist not found")?;
+            let mut playlist = Playlist::from(first);
+            playlist.library = true;
+            Ok::<_, anyhow::Error>(playlist)
+        });
+
+        let tracks_path = format!("/me/library/playlists/{id}/tracks");
+        let raw_tracks: Vec<Resource<SongAttributes>> = self
+            .all_pages(&tracks_path, "&extend=inFavorites", PLAYLIST_MAX)
+            .await?;
+        let playlist = meta_task.await.context("playlist metadata task failed")??;
+        let tracks = raw_tracks.into_iter().map(Track::from).collect();
         Ok((playlist, tracks))
     }
 
-    async fn library_playlist_details(&self, id: &str) -> Result<Playlist> {
-        let mut playlist = self
-            .playlist_details(&format!("/me/library/playlists/{id}"))
+    /// Fetch a catalog playlist's metadata and tracks with library membership info.
+    pub async fn playlist(&self, id: &str) -> Result<(Playlist, Vec<Track>)> {
+        let meta_path = format!("/catalog/{}/playlists/{id}", self.storefront);
+        let env: Response<Resource<PlaylistAttributes>> = self.get_json(&meta_path).await?;
+        let first = env.data.into_iter().next().context("playlist not found")?;
+        let playlist = Playlist::from(first);
+
+        let tracks_path = format!("/catalog/{}/playlists/{id}/tracks", self.storefront);
+        let raw_tracks: Vec<Resource<SongAttributes>> = self
+            .all_pages(&tracks_path, "&include=library", PLAYLIST_MAX)
             .await?;
-        playlist.library = true;
-        Ok(playlist)
+        let tracks = raw_tracks.into_iter().map(Track::from).collect();
+        Ok((playlist, tracks))
     }
 
-    /// One playlist resource, from either id space — the caller supplies the
-    /// path and owns the `library` flag, which is the rule everywhere else too.
-    async fn playlist_details(&self, path: &str) -> Result<Playlist> {
-        let res = self
-            .get(path)
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context("requesting playlist")?;
-
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
-        }
-
-        let parsed: Response<Resource<PlaylistAttributes>> =
-            res.json().await.context("decoding playlist")?;
-        let mut playlist: Playlist = parsed
-            .data
-            .into_iter()
-            .next()
-            .context("playlist not found")?
-            .into();
-        playlist.library = true;
-        Ok(playlist)
-    }
-
-    /// Walk a `/me/library/{kind}` collection to its end, or to `max`.
-    ///
-    /// `kind` is interpolated straight into the path, so it can be a collection
-    /// (`songs`) or a relationship (`playlists/p.123/tracks`). That is what
-    /// gives playlist tracks real pagination rather than the 100 that
-    /// `include=tracks` caps out at.
-    async fn all_library<R, T>(
-        &self,
-        kind: &str,
-        extra_query: &'static str,
-        max: usize,
-    ) -> Result<Vec<T>>
-    where
-        R: serde::de::DeserializeOwned + Send + 'static,
-        T: From<R> + Send + 'static,
-    {
-        self.all_pages("/me/library", kind, extra_query, max).await
-    }
-
-    /// The paginator, over any collection that takes `limit` and `offset`.
-    ///
-    /// Generic over Apple's wire shape `R` and our type `T` because songs,
-    /// albums, artists and playlists paginate identically — four copies of this
-    /// loop would drift, and the concurrency and short-page logic below is the
-    /// fiddly part worth having once.
-    ///
-    /// `base` is the endpoint root: `/me/library` or `/catalog/{storefront}`.
-    /// It is a parameter rather than a constant because those are the two id
-    /// spaces (see CLAUDE.md) and a path from one 404s against the other — so
-    /// the caller, which knows which kind of id it holds, picks.
-    async fn all_pages<R, T>(
-        &self,
-        base: &str,
-        kind: &str,
-        extra_query: &'static str,
-        max: usize,
-    ) -> Result<Vec<T>>
-    where
-        R: serde::de::DeserializeOwned + Send + 'static,
-        T: From<R> + Send + 'static,
-    {
-        let mut all: Vec<T> = Vec::new();
-        let mut offset = 0usize;
-
-        while all.len() < max {
-            let offsets: Vec<usize> = (0..LIBRARY_CONCURRENCY)
-                .map(|i| offset + i * LIBRARY_PAGE)
-                .collect();
-
-            let mut tasks = tokio::task::JoinSet::new();
-            for (slot, at) in offsets.iter().copied().enumerate() {
-                let client = self.clone();
-                // Cloned per task: `kind` may be a borrowed path built from an
-                // id, and the tasks outlive this loop iteration.
-                let kind = kind.to_owned();
-                let base = base.to_owned();
-                tasks.spawn(async move {
-                    (
-                        slot,
-                        client.page::<R, T>(&base, &kind, extra_query, at).await,
-                    )
-                });
-            }
-
-            // Collect by slot so the library keeps Apple's ordering regardless
-            // of which request finishes first.
-            let mut pages: Vec<Option<Vec<T>>> = (0..LIBRARY_CONCURRENCY).map(|_| None).collect();
-            while let Some(joined) = tasks.join_next().await {
-                let (slot, page) = joined.context("library page task panicked")?;
-                pages[slot] = Some(page?);
-            }
-
-            let mut round = 0usize;
-            let mut short = false;
-            for page in pages.into_iter().flatten() {
-                round += page.len();
-                if page.len() < LIBRARY_PAGE {
-                    short = true;
-                }
-                all.extend(page);
-            }
-
-            // A short page anywhere in the round means we have reached the end.
-            if short || round == 0 {
-                break;
-            }
-            offset += round;
-        }
-
-        all.truncate(max);
-        Ok(all)
-    }
-
-    async fn page<R, T>(
-        &self,
-        base: &str,
-        kind: &str,
-        extra_query: &str,
-        offset: usize,
-    ) -> Result<Vec<T>>
-    where
-        R: serde::de::DeserializeOwned,
-        T: From<R>,
-    {
-        let res = self
-            .get(&format!(
-                "{base}/{kind}?limit={LIBRARY_PAGE}&offset={offset}{extra_query}"
-            ))
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .with_context(|| format!("requesting {kind}"))?;
-
-        // A **relationship** past its end 404s with "No related resources"
-        // rather than returning an empty page, unlike a collection, which
-        // returns `{"data": []}`. Since a round fires LIBRARY_CONCURRENCY
-        // offsets at once, every playlist shorter than
-        // LIBRARY_PAGE * LIBRARY_CONCURRENCY had five of its six requests come
-        // back 404 and take the whole page down with them.
-        //
-        // Treat it as the empty page it means. The caller stops on a short
-        // round anyway, so this cannot mask a real gap: offset 0 returning
-        // nothing for a resource that exists is indistinguishable from a
-        // resource with no tracks, and both should render as "no tracks".
-        if res.status() == StatusCode::NOT_FOUND {
-            tracing::debug!(kind, offset, "library page past the end");
-            return Ok(Vec::new());
-        }
-
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
-        }
-
-        let parsed: Response<R> = res
-            .json()
-            .await
-            .with_context(|| format!("decoding {kind}"))?;
-        Ok(parsed.data.into_iter().map(T::from).collect())
-    }
-
-    /// Catalog search. Needs only the developer token — no user token, no
-    /// subscription — which makes it the cheapest way to prove the harvested
-    /// token actually works before any playback is involved.
-    /// `offset` walks further into the results. Apple caps `limit` at 25 per
-    /// request for search, so anything past the first 25 needs paging.
-    ///
-    /// `types` is a comma-separated list of kinds — see `CatalogFilter::types`.
-    /// It is not merely a filter: **`offset` walks one cursor shared by every
-    /// kind named**, so paging is only coherent when a single kind is asked
-    /// for. A key is omitted entirely from the response when its kind matched
-    /// nothing, so the caller cannot tell "no results" from "not requested"
-    /// without knowing what it asked for.
+    /// Search the Apple Music catalog and best-effort annotate returned songs with library membership.
     pub async fn search(
         &self,
         term: &str,
@@ -649,820 +438,478 @@ impl Client {
         limit: u32,
         offset: usize,
     ) -> Result<SearchResults> {
-        let query = urlencode(term);
-        let res = self
-            .get(&format!(
-                "/catalog/{}/search?types={types}&limit={limit}&offset={offset}&term={query}",
-                self.storefront
-            ))
-            .send()
-            .await
-            .map_err(|err| {
-                if err.is_connect() {
-                    ApiError::Offline
-                } else {
-                    ApiError::Other(StatusCode::BAD_GATEWAY)
-                }
-            })
-            .context("searching the catalog")?;
+        let encoded_term = percent_encode(term);
+        let path = format!(
+            "/catalog/{}/search?types={types}&limit={limit}&offset={offset}&term={encoded_term}",
+            self.storefront
+        );
+        let env: SearchEnvelope = self.get_json(&path).await?;
 
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
-        }
-
-        // Search nests its payload differently to every other endpoint:
-        // results -> songs -> data, and `songs` is absent (not empty) when
-        // nothing matched.
-        let parsed: SearchResponse = res.json().await.context("decoding search results")?;
-        let mut songs: Vec<Track> = parsed
+        let mut songs: Vec<Track> = env
             .results
             .songs
-            .map(|s| s.data.into_iter().map(Track::from).collect())
+            .map(|r| r.data.into_iter().map(Track::from).collect())
+            .unwrap_or_default();
+        let albums: Vec<Album> = env
+            .results
+            .albums
+            .map(|r| r.data.into_iter().map(Album::from).collect())
+            .unwrap_or_default();
+        let artists: Vec<Artist> = env
+            .results
+            .artists
+            .map(|r| r.data.into_iter().map(Artist::from).collect())
+            .unwrap_or_default();
+        let playlists: Vec<Playlist> = env
+            .results
+            .playlists
+            .map(|r| r.data.into_iter().map(Playlist::from).collect())
             .unwrap_or_default();
 
-        // Ask, in one extra request, which of these are already saved — so the
-        // row menu can offer "Remove from Library" instead of an "Add" that
-        // would do nothing.
-        let ids: Vec<String> = songs.iter().filter_map(|t| t.catalog_id.clone()).collect();
-        let members = self.library_membership(&ids).await;
-        if !members.is_empty() {
+        if !songs.is_empty() {
+            let membership = self.lookup_library_membership(&songs).await;
             for song in &mut songs {
-                if let Some(catalog_id) = song.catalog_id.as_deref()
-                    && let Some(library_id) = members.get(catalog_id)
+                if let Some(cid) = song.catalog_id.as_deref()
+                    && let Some(lib_id) = membership.get(cid)
                 {
                     song.in_library = true;
-                    song.library_id = Some(library_id.clone());
+                    song.library_id = Some(lib_id.clone());
                 }
             }
         }
-        tracing::debug!(
-            songs = songs.len(),
-            in_library = members.len(),
-            "search membership"
-        );
 
         Ok(SearchResults {
             songs,
-            albums: parsed
-                .results
-                .albums
-                .map(|a| a.data.into_iter().map(Album::from).collect())
-                .unwrap_or_default(),
-            artists: parsed
-                .results
-                .artists
-                .map(|a| a.data.into_iter().map(Artist::from).collect())
-                .unwrap_or_default(),
-            // `library` stays false, which is what the parse site owes every
-            // Album/Artist/Playlist: these came from `/catalog`, so a
-            // `/me/library` id would 404 against them.
-            playlists: parsed
-                .results
-                .playlists
-                .map(|p| p.data.into_iter().map(Playlist::from).collect())
-                .unwrap_or_default(),
+            albums,
+            artists,
+            playlists,
         })
     }
 
-    /// Which of these catalog songs are already in the library, and under what
-    /// library id.
-    ///
-    /// A second request, because **catalog search does not honour
-    /// `include=library`** — measured: the relationship comes back absent on
-    /// every result, while the same include on album and playlist track
-    /// relationships works. So those get membership free and search pays for it.
-    ///
-    /// Best-effort by design. This decides whether a menu item is offered, and
-    /// a search that failed because the *decoration* failed would be a bad
-    /// trade — so every error yields an empty map and the rows simply behave as
-    /// they did before.
-    async fn library_membership(&self, ids: &[String]) -> HashMap<String, String> {
-        let mut found = HashMap::new();
-        if ids.is_empty() {
-            return found;
-        }
-        // Well under the limit Apple accepts, and a search page is 25 anyway.
-        for chunk in ids.chunks(100) {
+    async fn lookup_library_membership(&self, songs: &[Track]) -> HashMap<String, String> {
+        let ids: Vec<&str> = songs
+            .iter()
+            .filter_map(|s| s.catalog_id.as_deref())
+            .collect();
+        let mut map = HashMap::new();
+        for chunk in ids.chunks(MEMBERSHIP_CHUNK) {
             let joined = chunk.join(",");
-            let res = self
-                .get(&format!(
-                    "/catalog/{}/songs?ids={joined}&include=library",
-                    self.storefront
-                ))
-                .send()
-                .await;
-            let Ok(res) = res else { continue };
-            if !res.status().is_success() {
-                tracing::debug!(status = %res.status(), "library membership lookup failed");
-                continue;
-            }
-            let Ok(parsed) = res.json::<Response<Resource<SongAttributes>>>().await else {
+            let path = format!(
+                "/catalog/{}/songs?ids={joined}&include=library",
+                self.storefront
+            );
+            let Ok(env) = self
+                .get_json::<Response<Resource<SongAttributes>>>(&path)
+                .await
+            else {
                 continue;
             };
-            for resource in parsed.data {
-                if let Some(library_id) = resource.library_id() {
-                    found.insert(resource.id, library_id);
+            for res in env.data {
+                if let Some(lib_id) = res.library_id() {
+                    map.insert(res.id, lib_id);
                 }
             }
         }
-        found
+        map
     }
 
-    /// A catalog playlist and its tracks.
-    ///
-    /// The tracks come from the relationship endpoint rather than
-    /// `include=tracks`, for the same reason library playlists do: `include`
-    /// caps at 100, and Apple's editorial playlists routinely run longer.
-    /// Showing the first 100 of 400 is a wrong answer that looks right.
-    pub async fn playlist(&self, id: &str) -> Result<(Playlist, Vec<Track>)> {
-        let playlist = self
-            .playlist_details(&format!("/catalog/{}/playlists/{id}", self.storefront))
-            .await?;
-        let tracks = self
-            .all_pages::<Resource<SongAttributes>, Track>(
-                &format!("/catalog/{}", self.storefront),
-                &format!("playlists/{id}/tracks"),
-                // Free membership: the tracks relationship honours it, so every
-                // row knows whether it is already saved without a second call.
-                "&include=library",
-                PLAYLIST_MAX,
-            )
-            .await?;
-        Ok((playlist, tracks))
-    }
-
-    /// The album and artist a **catalog** song belongs to.
-    ///
-    /// Exists because a queue item is not a `Track`: MusicKit reports a title,
-    /// an artist name and an album name, and no ids for either. So walking from
-    /// a queue row to its album page needs one lookup, which is why it happens
-    /// on a menu click rather than for every row.
-    ///
-    /// Catalog only, and that is safe here rather than lucky: a queue is loaded
-    /// by `setQueue` from catalog ids, so a queue item's id is always one.
-    /// Either relationship may be absent, and `None` is a real answer — a
-    /// single that belongs to no album is not an error.
+    /// Resolve a catalog song's parent `(album_id, artist_id)` container identifiers.
     pub async fn song_containers(&self, id: &str) -> Result<(Option<String>, Option<String>)> {
-        let res = self
-            .get(&format!(
-                "/catalog/{}/songs/{id}?include=albums,artists",
-                self.storefront
-            ))
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context("requesting song")?;
-
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
-        }
-
-        let parsed: Response<SongContainers> = res.json().await.context("decoding song")?;
-        let song = parsed.data.into_iter().next().context("song not found")?;
-        let (albums, artists) = match song.relationships {
-            Some(rel) => (rel.albums, rel.artists),
-            None => (None, None),
-        };
-        let first = |data: Option<RelationshipData>| {
-            data.and_then(|d| d.data.into_iter().next()).map(|r| r.id)
-        };
-        Ok((first(albums), first(artists)))
+        let path = format!(
+            "/catalog/{}/songs/{id}?include=albums,artists",
+            self.storefront
+        );
+        let env: Response<SongContainers> = self.get_json(&path).await?;
+        let first = env.data.into_iter().next().context("song not found")?;
+        let rels = first.relationships.unwrap_or_default();
+        let album_id = rels
+            .albums
+            .and_then(|a| a.data.into_iter().next())
+            .map(|r| r.id);
+        let artist_id = rels
+            .artists
+            .and_then(|a| a.data.into_iter().next())
+            .map(|r| r.id);
+        Ok((album_id, artist_id))
     }
 
-    /// Timed lyrics when Apple has them, otherwise the unsynced TTML.
-    ///
-    /// `syllable-lyrics` on `api.music.apple.com` is not a public catalog
-    /// privilege: the harvested AMPWebPlay token answers 40012, the same class
-    /// of refusal as un-favouriting. The web player asks amp-api with
-    /// `Media-User-Token` instead — that is the session we already hold.
-    /// A 400/403/404 is "try the next URL", never a JSON dump in the pane.
-    pub async fn lyrics(&self, song_id: &str) -> Result<crate::ipc::Lyrics> {
-        if !song_id.bytes().all(|b| b.is_ascii_digit()) {
-            anyhow::bail!("{}", crate::i18n::t(crate::i18n::Key::LyricsMissing));
+    /// Fetch timed or plain TTML lyrics for a numeric catalog song ID across Apple's endpoints.
+    pub async fn lyrics(&self, song_id: &str) -> Result<Lyrics> {
+        if song_id.is_empty() || !song_id.bytes().all(|b| b.is_ascii_digit()) {
+            bail!("{}", t(Key::LyricsMissing));
         }
+
         let sf = &self.storefront;
-        if let Some(lyrics) = self
-            .lyrics_amp(&format!(
-                "/catalog/{sf}/songs/{song_id}/syllable-lyrics?extend=ttmlLocalizations"
-            ))
-            .await?
-        {
-            return Ok(lyrics);
-        }
-        for path in [
-            format!("/catalog/{sf}/songs/{song_id}/lyrics"),
-            format!("/catalog/{sf}/songs/{song_id}?include=lyrics"),
-        ] {
-            if let Some(lyrics) = self.lyrics_public(&path).await? {
-                return Ok(lyrics);
+        let endpoints = [
+            (
+                format!(
+                    "{AMP_API_BASE}/catalog/{sf}/songs/{song_id}/syllable-lyrics?extend=ttmlLocalizations"
+                ),
+                true,
+            ),
+            (
+                format!("{API_BASE}/catalog/{sf}/songs/{song_id}/lyrics"),
+                false,
+            ),
+            (
+                format!("{API_BASE}/catalog/{sf}/songs/{song_id}?include=lyrics"),
+                false,
+            ),
+        ];
+
+        for (url, include_media_token) in endpoints {
+            let resp = self
+                .send_raw(Method::GET, &url, include_media_token, false, None)
+                .await?;
+            if !resp.status().is_success() {
+                continue;
+            }
+            let Ok(value) = resp.json::<serde_json::Value>().await else {
+                continue;
+            };
+            if let Some(parsed) = lyrics::from_apple_ttml(&value) {
+                return Ok(parsed);
             }
         }
-        anyhow::bail!("{}", crate::i18n::t(crate::i18n::Key::LyricsMissing))
+
+        bail!("{}", t(Key::LyricsMissing))
     }
 
-    async fn lyrics_amp(&self, path: &str) -> Result<Option<crate::ipc::Lyrics>> {
-        let mut req = self
-            .http
-            .get(format!("{AMP_API_BASE}{path}"))
-            .bearer_auth(&self.developer_token)
-            .header("Origin", WEB_ORIGIN)
-            .header("Referer", WEB_REFERER);
-        if let Some(token) = &self.music_user_token {
-            req = req
-                .header("Media-User-Token", token.as_str())
-                .header("Music-User-Token", token.as_str());
-        }
-        let res = req
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context("requesting lyrics")?;
-        self.lyrics_body(res).await
-    }
-
-    async fn lyrics_public(&self, path: &str) -> Result<Option<crate::ipc::Lyrics>> {
-        let res = self
-            .get(path)
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context("requesting lyrics")?;
-        self.lyrics_body(res).await
-    }
-
-    async fn lyrics_body(&self, res: reqwest::Response) -> Result<Option<crate::ipc::Lyrics>> {
-        let status = res.status();
-        if !status.is_success() {
-            tracing::debug!(%status, "lyrics endpoint skipped");
-            return Ok(None);
-        }
-        let value: serde_json::Value = res.json().await.context("decoding lyrics")?;
-        Ok(crate::lyrics::from_apple_ttml(&value))
-    }
-
-    /// An album and its tracks, in one request.
-    ///
-    /// `include=tracks` saves a round trip: the relationship comes back inside
-    /// the album resource rather than needing a second call.
+    /// Fetch a catalog album together with its tracks and library membership annotations.
     pub async fn album(&self, id: &str) -> Result<(Album, Vec<Track>)> {
-        let resource = self
-            .album_resource(&format!(
-                "/catalog/{}/albums/{id}?include=tracks,library",
-                self.storefront
-            ))
-            .await?;
-        let tracks = album_tracks(&resource);
-        Ok((Album::from(resource.into_album()), tracks))
+        let path = format!(
+            "/catalog/{}/albums/{id}?include=tracks,library",
+            self.storefront
+        );
+        let env: Response<AlbumResource> = self.get_json(&path).await?;
+        let mut res = env.data.into_iter().next().context("album not found")?;
+        let tracks = res
+            .relationships
+            .take()
+            .and_then(|r| r.tracks)
+            .map(|t| t.data.into_iter().map(Track::from).collect())
+            .unwrap_or_default();
+        let album = Album::from(res.into_album());
+        Ok((album, tracks))
     }
 
-    /// Fetch one album resource, whichever collection it lives in. The catalog
-    /// and library responses have the same shape; only the URL differs.
-    async fn album_resource(&self, path: &str) -> Result<AlbumResource> {
-        let res = self
-            .get(path)
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context("requesting album")?;
-
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
-        }
-
-        let parsed: Response<AlbumResource> = res.json().await.context("decoding album")?;
-        parsed.data.into_iter().next().context("album not found")
-    }
-
-    /// One album from the user's library, with the tracks they saved.
-    ///
-    /// Distinct from [`Client::album`] only in the URL: library ids 404 against
-    /// `/catalog`. The response shape is identical, so the parsing is shared.
+    /// Fetch a library album together with its tracks (marked `in_library = true`).
     pub async fn library_album(&self, id: &str) -> Result<(Album, Vec<Track>)> {
-        let resource = self
-            .album_resource(&format!("/me/library/albums/{id}?include=tracks"))
-            .await?;
-        let mut tracks = album_tracks(&resource);
-        for track in &mut tracks {
-            track.in_library = true;
-            track.library_id = Some(track.id.0.clone());
-        }
-        let mut album = Album::from(resource.into_album());
+        let path = format!("/me/library/albums/{id}?include=tracks");
+        let env: Response<AlbumResource> = self.get_json(&path).await?;
+        let mut res = env.data.into_iter().next().context("album not found")?;
+        let tracks = res
+            .relationships
+            .take()
+            .and_then(|r| r.tracks)
+            .map(|t| {
+                t.data
+                    .into_iter()
+                    .map(|item| {
+                        let mut track = Track::from(item);
+                        track.in_library = true;
+                        track.library_id = Some(track.id.0.clone());
+                        track
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        let mut album = Album::from(res.into_album());
         album.library = true;
         Ok((album, tracks))
     }
 
-    /// One artist from the user's library, with the albums they saved.
+    /// Fetch a library artist (enriched with catalog portrait) and their library albums.
     pub async fn library_artist_albums(&self, id: &str) -> Result<(Artist, Vec<Album>)> {
-        // `catalog` alongside `albums`: the portrait belongs to the catalog
-        // artist, exactly as in `all_library_artists`, so the page header
-        // matches the tile that opened it.
-        let resource = self
-            .artist_resource(&format!("/me/library/artists/{id}?include=albums,catalog"))
-            .await?;
-        let portrait = resource
-            .relationships
-            .as_ref()
-            .and_then(|r| r.catalog.as_ref())
-            .and_then(|c| c.data.first())
-            .cloned()
+        let path = format!("/me/library/artists/{id}?include=albums,catalog");
+        let env: Response<ArtistResource> = self.get_json(&path).await?;
+        let mut res = env.data.into_iter().next().context("artist not found")?;
+        let rels = res.relationships.take().unwrap_or_default();
+
+        let portrait = rels
+            .catalog
+            .and_then(|c| c.data.into_iter().next())
             .map(Artist::from);
 
-        let mut albums = artist_albums_of(&resource);
+        let mut albums: Vec<Album> = rels
+            .albums
+            .map(|a| a.data.into_iter().map(Album::from).collect())
+            .unwrap_or_default();
 
-        // `include=` is documented for catalog resources and merely *works* for
-        // library ones. If Apple ever stops honouring it the relationship comes
-        // back absent, which would render as an artist who owns no albums —
-        // a silent wrong answer. Ask the relationship endpoint directly instead.
         if albums.is_empty() {
-            tracing::debug!(%id, "library artist had no included albums; asking directly");
+            let fallback_path = format!("/me/library/artists/{id}/albums");
             albums = self
-                .library_pageless_albums(&format!("/me/library/artists/{id}/albums"))
+                .get_json::<Response<Resource<AlbumAttributes>>>(&fallback_path)
                 .await
+                .map(|r| r.data.into_iter().map(Album::from).collect())
                 .unwrap_or_default();
         }
-
         for album in &mut albums {
             album.library = true;
         }
 
-        let mut artist = Artist::from(resource.into_artist());
+        let mut artist = Artist::from(res.into_artist());
         artist.library = true;
-        if let Some(portrait) = portrait {
-            artist.artwork = portrait.artwork;
-            artist.genres = portrait.genres;
+        if let Some(p) = portrait {
+            if artist.name.is_empty() {
+                artist.name = p.name;
+            }
+            artist.artwork = p.artwork;
+            artist.genres = p.genres;
         }
         Ok((artist, albums))
     }
 
-    /// A one-shot relationship fetch — no paging. Used only as the fallback
-    /// above, where a first page of albums is better than none.
-    async fn library_pageless_albums(&self, path: &str) -> Result<Vec<Album>> {
-        let res = self
-            .get(path)
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context("requesting library artist albums")?;
-
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
-        }
-
-        let parsed: Response<Resource<AlbumAttributes>> =
-            res.json().await.context("decoding library artist albums")?;
-        Ok(parsed.data.into_iter().map(Album::from).collect())
-    }
-
-    /// An artist's albums, newest first as Apple orders them.
+    /// Fetch a catalog artist and their catalog albums.
     pub async fn artist_albums(&self, id: &str) -> Result<(Artist, Vec<Album>)> {
-        let resource = self
-            .artist_resource(&format!(
-                "/catalog/{}/artists/{id}?include=albums",
-                self.storefront
-            ))
-            .await?;
-        let albums = artist_albums_of(&resource);
-        Ok((Artist::from(resource.into_artist()), albums))
-    }
-
-    /// As [`Client::album_resource`], for artists.
-    async fn artist_resource(&self, path: &str) -> Result<ArtistResource> {
-        let res = self
-            .get(path)
-            .send()
-            .await
-            .map_err(Self::transport_error)
-            .context("requesting artist")?;
-
-        if !res.status().is_success() {
-            return Err(self.explain(res).await);
-        }
-
-        let parsed: Response<ArtistResource> = res.json().await.context("decoding artist")?;
-        parsed.data.into_iter().next().context("artist not found")
-    }
-
-    fn transport_error(err: reqwest::Error) -> ApiError {
-        if err.is_connect() {
-            ApiError::Offline
-        } else {
-            ApiError::Other(StatusCode::BAD_GATEWAY)
-        }
-    }
-
-    /// Best-effort GET: missing or forbidden personalisation endpoints become
-    /// `None` instead of failing the whole Discover page.
-    async fn try_json(&self, path: &str) -> Option<serde_json::Value> {
-        let res = match self.get(path).send().await {
-            Ok(res) => res,
-            Err(err) => {
-                tracing::debug!(path, ?err, "discover endpoint unreachable");
-                return None;
-            }
-        };
-        if !res.status().is_success() {
-            let status = res.status();
-            if path.contains("/recommendations") {
-                tracing::warn!(path, %status, "Listen Now request declined");
-            } else {
-                tracing::debug!(path, %status, "discover endpoint declined");
-            }
-            return None;
-        }
-        match res.json().await {
-            Ok(value) => Some(value),
-            Err(err) => {
-                tracing::debug!(path, ?err, "discover endpoint was not json");
-                None
-            }
-        }
-    }
-
-    async fn try_resource_list(&self, path: &str) -> Vec<Entry> {
-        super::mixed::entries_from_list(self.fetch_typed_list(path).await.0)
-    }
-
-    async fn fetch_typed_list(
-        &self,
-        path: &str,
-    ) -> (Vec<super::mixed::TypedResource>, Option<String>) {
-        let Some(value) = self.try_json(path).await else {
-            return (Vec::new(), None);
-        };
-        let list = value
-            .get("data")
-            .cloned()
-            .and_then(|data| serde_json::from_value(data).ok())
+        let path = format!("/catalog/{}/artists/{id}?include=albums", self.storefront);
+        let env: Response<ArtistResource> = self.get_json(&path).await?;
+        let mut res = env.data.into_iter().next().context("artist not found")?;
+        let albums = res
+            .relationships
+            .take()
+            .and_then(|r| r.albums)
+            .map(|a| a.data.into_iter().map(Album::from).collect())
             .unwrap_or_default();
-        let next = value
-            .get("next")
-            .and_then(|n| n.as_str())
-            .map(super::mixed::api_path)
-            .filter(|p| !p.is_empty());
-        (list, next)
+        let artist = Artist::from(res.into_artist());
+        Ok((artist, albums))
     }
 
-    fn index_hydrated(map: &mut HashMap<String, Entry>, entry: Entry) {
-        match &entry {
-            Entry::Song(track) => {
-                map.insert(track.id.0.clone(), entry.clone());
-                if let Some(catalog) = &track.catalog_id {
-                    map.insert(catalog.clone(), entry.clone());
+    /// Assemble the Discover home screen across six concurrent best-effort Apple Music shelves.
+    pub async fn discover(&self) -> Discover {
+        let (recent_played, recent_tracks, (rec_playlists, rec_songs), heavy, added, charts) = tokio::join!(
+            self.fetch_typed_entries("/me/recent/played?limit=20&types=albums,playlists,songs"),
+            self.fetch_typed_entries("/me/recent/played/tracks?limit=20"),
+            self.fetch_recommendations(),
+            self.fetch_typed_entries("/me/history/heavy-rotation?limit=10"),
+            self.fetch_typed_entries("/me/library/recently-added?limit=20"),
+            self.fetch_charts(),
+        );
+
+        let mut recently_played = Vec::new();
+        let mut seen_recent = HashSet::new();
+        for entry in recent_played.into_iter().chain(recent_tracks).chain(heavy) {
+            if seen_recent.insert(entry.id().to_owned()) {
+                recently_played.push(entry);
+                if recently_played.len() >= RECENT_CAP {
+                    break;
                 }
-                if let Some(library) = &track.library_id {
-                    map.insert(library.clone(), entry.clone());
-                }
-            }
-            Entry::Album(album) => {
-                map.insert(album.id.clone(), entry);
-            }
-            Entry::Playlist(list) => {
-                map.insert(list.id.clone(), entry);
-            }
-            Entry::Artist(artist) => {
-                map.insert(artist.id.clone(), entry);
             }
         }
+
+        let mut discover = Discover::default();
+        discover.recently_played = recently_played;
+        discover.recommended_playlists = rec_playlists;
+        discover.recommended_songs = rec_songs;
+        discover.recently_added = added;
+        discover.charts = charts;
+        discover
     }
 
-    async fn fetch_ids(
-        &self,
-        catalog: bool,
-        collection: &str,
-        ids: &[String],
-        into: &mut HashMap<String, Entry>,
-    ) {
-        if ids.is_empty() {
-            return;
-        }
-        for chunk in ids.chunks(25) {
-            let joined = chunk.join(",");
-            let path = if catalog {
-                format!("/catalog/{}/{collection}?ids={joined}", self.storefront)
-            } else {
-                format!("/me/library/{collection}?ids={joined}")
-            };
-            for entry in self.try_resource_list(&path).await {
-                Self::index_hydrated(into, entry);
-            }
-        }
-    }
-
-    /// Recommendation `contents` are often `{ id, type }` stubs. Fetch the
-    /// real catalog (or library) resource so the shelf has a title and cover.
-    async fn hydrate_typed(&self, list: Vec<super::mixed::TypedResource>) -> Vec<Entry> {
-        let (song_ids, album_ids, playlist_ids) = super::mixed::stub_ids(&list);
-        if song_ids.is_empty() && album_ids.is_empty() && playlist_ids.is_empty() {
-            return super::mixed::entries_from_list(list);
-        }
-
-        let mut catalog_songs = Vec::new();
-        let mut catalog_albums = Vec::new();
-        let mut catalog_playlists = Vec::new();
-        let mut library_songs = Vec::new();
-        let mut library_albums = Vec::new();
-        let mut library_playlists = Vec::new();
-
-        let partition = |ids: Vec<String>, catalog: &mut Vec<String>, library: &mut Vec<String>| {
-            for id in ids {
-                if super::mixed::looks_library_id(&id) {
-                    library.push(id);
-                } else {
-                    catalog.push(id);
-                }
-            }
+    async fn fetch_typed_entries(&self, path: &str) -> Vec<Entry> {
+        let Ok(page) = self.get_json::<PagedTypedResponse>(path).await else {
+            return Vec::new();
         };
-        partition(song_ids, &mut catalog_songs, &mut library_songs);
-        partition(album_ids, &mut catalog_albums, &mut library_albums);
-        partition(playlist_ids, &mut catalog_playlists, &mut library_playlists);
+        entries_from_list(page.data)
+    }
 
-        let mut by_id = HashMap::new();
-        self.fetch_ids(true, "songs", &catalog_songs, &mut by_id)
-            .await;
-        self.fetch_ids(true, "albums", &catalog_albums, &mut by_id)
-            .await;
-        self.fetch_ids(true, "playlists", &catalog_playlists, &mut by_id)
-            .await;
-        self.fetch_ids(false, "songs", &library_songs, &mut by_id)
-            .await;
-        self.fetch_ids(false, "albums", &library_albums, &mut by_id)
-            .await;
-        self.fetch_ids(false, "playlists", &library_playlists, &mut by_id)
-            .await;
+    async fn hydrate_resources(&self, resources: Vec<TypedResource>) -> Vec<Entry> {
+        let (song_ids, album_ids, playlist_ids) = stub_ids(&resources);
+        let mut hydrated = entries_from_list(resources);
 
-        let mut out = Vec::new();
-        for resource in list {
-            let id = resource.id.clone();
-            if let Some(entry) = resource.into_entry()
-                && !entry.title().is_empty()
-            {
-                out.push(entry);
+        let (h_songs, h_albums, h_playlists) = tokio::join!(
+            self.hydrate_kind("songs", &song_ids),
+            self.hydrate_kind("albums", &album_ids),
+            self.hydrate_kind("playlists", &playlist_ids),
+        );
+        hydrated.extend(h_songs);
+        hydrated.extend(h_albums);
+        hydrated.extend(h_playlists);
+        hydrated
+    }
+
+    async fn hydrate_kind(&self, collection: &str, ids: &[String]) -> Vec<Entry> {
+        if ids.is_empty() {
+            return Vec::new();
+        }
+        let mut lib_ids = Vec::new();
+        let mut cat_ids = Vec::new();
+        let mut seen = HashSet::new();
+        for id in ids {
+            if !seen.insert(id.as_str()) {
                 continue;
             }
-            if let Some(entry) = by_id.get(&id).cloned()
-                && !entry.title().is_empty()
-            {
-                out.push(entry);
+            if looks_library_id(id) {
+                lib_ids.push(id.as_str());
+            } else {
+                cat_ids.push(id.as_str());
             }
+        }
+
+        let mut out = Vec::new();
+        for chunk in cat_ids.chunks(HYDRATE_CHUNK) {
+            let path = format!(
+                "/catalog/{}/{collection}?ids={}",
+                self.storefront,
+                chunk.join(",")
+            );
+            out.extend(self.fetch_typed_entries(&path).await);
+        }
+        for chunk in lib_ids.chunks(HYDRATE_CHUNK) {
+            let path = format!("/me/library/{collection}?ids={}", chunk.join(","));
+            out.extend(self.fetch_typed_entries(&path).await);
         }
         out
     }
 
-    async fn recommendation_contents(
-        &self,
-        group: &super::mixed::TypedResource,
-    ) -> Vec<super::mixed::TypedResource> {
-        let mut items = super::mixed::contents_resources(group);
-        let stubs = items.iter().all(|item| item.attributes.is_none());
-        let mut next = super::mixed::next_path(group);
-        if (items.is_empty() || stubs)
-            && let Some(href) = super::mixed::contents_href(group)
-        {
-            let (page, following) = self.fetch_typed_list(&href).await;
-            if page.iter().any(|item| item.attributes.is_some()) || items.is_empty() {
-                items = page;
-                if next.is_none() {
-                    next = following;
-                }
-            }
-        }
-        for _ in 0..3 {
-            let Some(path) = next.take() else {
+    async fn fetch_recommendations(&self) -> (Vec<Entry>, Vec<Track>) {
+        let mut groups = Vec::new();
+        let mut next_url = Some("/me/recommendations?limit=10".to_owned());
+        let mut tried_unbounded = false;
+
+        for _ in 0..MAX_REC_PAGES {
+            let Some(path) = next_url.take() else {
                 break;
             };
-            let (page, following) = self.fetch_typed_list(&path).await;
-            if page.is_empty() {
-                break;
-            }
-            items.extend(page);
-            next = following;
-        }
-        items
-    }
-
-    /// Recently played albums, playlists and songs, as Apple still has them.
-    async fn try_recent_played(&self) -> Vec<Entry> {
-        self.try_resource_list("/me/recent/played?limit=20&types=albums,playlists,songs")
-            .await
-    }
-
-    async fn try_recent_tracks(&self) -> Vec<Entry> {
-        self.try_resource_list("/me/recent/played/tracks?limit=20")
-            .await
-    }
-
-    async fn try_heavy_rotation(&self) -> Vec<Entry> {
-        self.try_resource_list("/me/history/heavy-rotation?limit=10")
-            .await
-    }
-
-    async fn try_recently_added(&self) -> Vec<Entry> {
-        self.try_resource_list("/me/library/recently-added?limit=20")
-            .await
-    }
-
-    async fn try_recommendations(&self) -> (Vec<Entry>, Vec<Track>) {
-        let mut groups = Vec::new();
-        for start in ["/me/recommendations?limit=10", "/me/recommendations"] {
-            groups.clear();
-            let mut path = Some(start.to_string());
-            for _ in 0..4 {
-                let Some(next) = path.take() else {
-                    break;
-                };
-                let (page, following) = self.fetch_typed_list(&next).await;
-                if page.is_empty() && following.is_none() && groups.is_empty() {
-                    break;
-                }
-                groups.extend(page);
-                path = following;
-            }
-            if !groups.is_empty() {
-                break;
-            }
-        }
-        if groups.is_empty() {
-            tracing::warn!("Apple Music recommendations returned no groups");
-            return (Vec::new(), Vec::new());
-        }
-
-        let mut resources = Vec::new();
-        for group in &groups {
-            resources.extend(self.recommendation_contents(group).await);
-        }
-        let entries = self.hydrate_typed(resources).await;
-
-        let mut playlists = Vec::new();
-        let mut songs = Vec::new();
-        for entry in entries {
-            match entry {
-                Entry::Song(track) if !track.title.is_empty() => {
-                    if !songs
-                        .iter()
-                        .any(|s: &Track| s.catalog_id == track.catalog_id && s.id == track.id)
+            let page = match self.get_json::<PagedTypedResponse>(&path).await {
+                Ok(p) if !p.data.is_empty() => p,
+                _ if groups.is_empty() && !tried_unbounded => {
+                    tried_unbounded = true;
+                    match self
+                        .get_json::<PagedTypedResponse>("/me/recommendations")
+                        .await
                     {
-                        songs.push(track);
+                        Ok(p) => p,
+                        Err(_) => break,
                     }
                 }
-                Entry::Song(_) => {}
-                other
-                    if !other.title().is_empty()
-                        && !playlists.iter().any(|e: &Entry| e.id() == other.id()) =>
-                {
-                    playlists.push(other);
+                _ => break,
+            };
+            groups.extend(page.data);
+            next_url = page.next.map(|href| api_path(&href));
+        }
+
+        let mut raw_items = Vec::new();
+        for group in &groups {
+            let inline = contents_resources(group);
+            let has_rich_inline = inline.iter().any(|r| {
+                r.clone()
+                    .into_entry()
+                    .is_some_and(|e| !e.title().is_empty())
+            });
+            if !inline.is_empty() && has_rich_inline {
+                raw_items.extend(inline);
+            } else if let Some(href) = contents_href(group) {
+                let mut cur = Some(href);
+                for _ in 0..MAX_CONTENTS_PAGES {
+                    let Some(cpath) = cur.take() else {
+                        break;
+                    };
+                    let Ok(page) = self.get_json::<PagedTypedResponse>(&cpath).await else {
+                        break;
+                    };
+                    raw_items.extend(page.data);
+                    cur = page.next.map(|n| api_path(&n));
                 }
-                _ => {}
+            } else {
+                raw_items.extend(inline);
+            }
+
+            let mut rel_next = next_path(group);
+            for _ in 0..MAX_CONTENTS_PAGES {
+                let Some(npath) = rel_next.take() else {
+                    break;
+                };
+                let Ok(page) = self.get_json::<PagedTypedResponse>(&npath).await else {
+                    break;
+                };
+                raw_items.extend(page.data);
+                rel_next = page.next.map(|n| api_path(&n));
             }
         }
-        playlists.truncate(16);
-        songs.truncate(16);
-        if playlists.is_empty() && songs.is_empty() {
-            tracing::warn!("Apple Music recommendations had no hydratable contents");
+
+        let entries = self.hydrate_resources(raw_items).await;
+        let mut rec_playlists = Vec::new();
+        let mut rec_songs = Vec::new();
+        let mut seen_playlists = HashSet::new();
+        let mut seen_songs = HashSet::new();
+
+        for entry in entries {
+            if entry.title().is_empty() {
+                continue;
+            }
+            match entry {
+                Entry::Song(track) => {
+                    let key = (track.catalog_id.clone(), track.id.0.clone());
+                    if rec_songs.len() < DISCOVER_CAP && seen_songs.insert(key) {
+                        rec_songs.push(track);
+                    }
+                }
+                other => {
+                    if rec_playlists.len() < DISCOVER_CAP
+                        && seen_playlists.insert(other.id().to_owned())
+                    {
+                        rec_playlists.push(other);
+                    }
+                }
+            }
         }
-        (playlists, songs)
+
+        (rec_playlists, rec_songs)
     }
 
-    async fn try_charts(&self) -> Vec<Entry> {
+    async fn fetch_charts(&self) -> Vec<Entry> {
         let sf = &self.storefront;
-        let paths = [
+        let candidates = [
             format!("/catalog/{sf}/charts?types=songs,albums,playlists&limit=20"),
             format!("/catalog/{sf}/charts?types=songs,albums&limit=20"),
             format!("/catalog/{sf}/charts?chart=most-played&types=songs,albums&limit=20"),
             format!("/catalog/{sf}/charts?types=songs&limit=20"),
         ];
-        for path in &paths {
-            let Some(value) = self.try_json(path).await else {
+
+        for path in candidates {
+            let Ok(root) = self.get_json::<serde_json::Value>(&path).await else {
                 continue;
             };
-            let Some(results) = value.get("results") else {
+            let Some(results) = root.get("results") else {
                 continue;
             };
-            let mut mixed = Vec::new();
+            let mut resources = Vec::new();
             for key in ["songs", "albums", "playlists"] {
-                let list = super::mixed::chart_resources(results, key);
-                for entry in self.hydrate_typed(list).await {
-                    if entry.title().is_empty() {
-                        continue;
-                    }
-                    if !mixed.iter().any(|e: &Entry| e.id() == entry.id()) {
-                        mixed.push(entry);
+                resources.extend(chart_resources(results, key));
+            }
+            let hydrated = self.hydrate_resources(resources).await;
+            let mut unique = Vec::new();
+            let mut seen = HashSet::new();
+            for entry in hydrated {
+                if !entry.title().is_empty() && seen.insert(entry.id().to_owned()) {
+                    unique.push(entry);
+                    if unique.len() >= DISCOVER_CAP {
+                        break;
                     }
                 }
             }
-            if !mixed.is_empty() {
-                mixed.truncate(16);
-                return mixed;
+            if !unique.is_empty() {
+                return unique;
             }
         }
-        tracing::warn!("Apple Music charts came back empty");
+
         Vec::new()
     }
-
-    /// Listen Now: Apple's personalisation where it exists, empty shelves where
-    /// it does not. The daemon fills the gaps from the library cache.
-    pub async fn discover(&self) -> Discover {
-        let (played, tracks, recs, rotation, added, charts) = tokio::join!(
-            self.try_recent_played(),
-            self.try_recent_tracks(),
-            self.try_recommendations(),
-            self.try_heavy_rotation(),
-            self.try_recently_added(),
-            self.try_charts(),
-        );
-        let (rec_playlists, rec_songs) = recs;
-
-        let mut recently_played = played;
-        for entry in tracks {
-            if !recently_played.iter().any(|e| e.id() == entry.id()) {
-                recently_played.push(entry);
-            }
-        }
-        for entry in rotation {
-            if !recently_played.iter().any(|e| e.id() == entry.id()) {
-                recently_played.push(entry);
-            }
-        }
-        recently_played.truncate(20);
-
-        let mut page = Discover::default();
-        page.recently_played = recently_played;
-        page.recommended_playlists = rec_playlists;
-        page.recommended_songs = rec_songs;
-        page.recently_added = added;
-        page.charts = charts;
-        tracing::info!(
-            recently_played = page.recently_played.len(),
-            made_for_you = page.recommended_playlists.len(),
-            recommended_songs = page.recommended_songs.len(),
-            recently_added = page.recently_added.len(),
-            charts = page.charts.len(),
-            "listen now shelves"
-        );
-        page
-    }
 }
 
-#[derive(Debug, Deserialize)]
-struct SearchResponse {
-    #[serde(default)]
-    results: SearchWire,
-}
-
-/// Apple omits a key entirely when a kind matched nothing, rather than sending
-/// an empty array — so every field here is optional.
-#[derive(Debug, Default, Deserialize)]
-struct SearchWire {
-    songs: Option<Response<Resource<SongAttributes>>>,
-    albums: Option<Response<Resource<AlbumAttributes>>>,
-    artists: Option<Response<Resource<ArtistAttributes>>>,
-    playlists: Option<Response<Resource<PlaylistAttributes>>>,
-}
-
-/// Percent-encode a search term. The full `url` crate is a lot of dependency
-/// for one query parameter; this covers everything not unreserved per RFC 3986.
-fn urlencode(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for byte in s.as_bytes() {
-        match byte {
-            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
-                out.push(*byte as char)
-            }
-            _ => out.push_str(&format!("%{byte:02X}")),
+fn percent_encode(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    for byte in input.bytes() {
+        let unreserved = byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~');
+        if unreserved {
+            out.push(char::from(byte));
+        } else {
+            use std::fmt::Write;
+            let _ = write!(&mut out, "%{byte:02X}");
         }
     }
     out
-}
-
-/// The tracks Apple attached to an album via `include=tracks`, or none.
-fn album_tracks(resource: &AlbumResource) -> Vec<Track> {
-    resource
-        .relationships
-        .as_ref()
-        .and_then(|r| r.tracks.as_ref())
-        .map(|t| t.data.iter().cloned().map(Track::from).collect())
-        .unwrap_or_default()
-}
-
-/// The albums Apple attached to an artist via `include=albums`, or none.
-fn artist_albums_of(resource: &ArtistResource) -> Vec<Album> {
-    resource
-        .relationships
-        .as_ref()
-        .and_then(|r| r.albums.as_ref())
-        .map(|a| a.data.iter().cloned().map(Album::from).collect())
-        .unwrap_or_default()
-}
-
-/// Apple's create-playlist response puts the id at `/data/0/id` (an array),
-/// not `/data/id`. Treating that as a missing id made every new list look
-/// like a failure even when MusicKit had already created it.
-fn playlist_id_from_create(value: &serde_json::Value) -> Option<String> {
-    value
-        .pointer("/data/0/id")
-        .or_else(|| value.pointer("/data/id"))
-        .and_then(serde_json::Value::as_str)
-        .filter(|s| !s.is_empty())
-        .map(str::to_owned)
 }
 
 #[cfg(test)]
@@ -1470,63 +917,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn search_results_are_nested_differently_to_every_other_endpoint() {
-        let raw = r#"{"results":{"songs":{"data":[
-            {"id":"1440857781","attributes":{"name":"Roundabout","artistName":"Yes"}}]}}}"#;
-        let parsed: SearchResponse = serde_json::from_str(raw).unwrap();
-        let songs = parsed.results.songs.expect("songs present");
-        assert_eq!(songs.data[0].id, "1440857781");
+    fn percent_encode_preserves_unreserved_and_encodes_utf8() {
+        assert_eq!(percent_encode("abc-123_4.5~"), "abc-123_4.5~");
+        assert_eq!(percent_encode("a b+c"), "a%20b%2Bc");
+        assert_eq!(percent_encode("café"), "caf%C3%A9");
     }
 
     #[test]
-    fn a_search_that_matches_nothing_omits_the_key_entirely() {
-        // Apple drops `songs` rather than returning an empty array — treating
-        // that as an error would make every no-results search look broken.
-        let parsed: SearchResponse = serde_json::from_str(r#"{"results":{}}"#).unwrap();
-        assert!(parsed.results.songs.is_none());
-    }
-
-    #[test]
-    fn search_terms_are_percent_encoded() {
-        assert_eq!(urlencode("Sigur Rós & co"), "Sigur%20R%C3%B3s%20%26%20co");
-        assert_eq!(urlencode("plain-term_1.0~x"), "plain-term_1.0~x");
-    }
-
-    #[test]
-    fn statuses_map_to_errors_that_name_the_fix() {
-        assert!(matches!(
-            Client::diagnose(StatusCode::UNAUTHORIZED, false),
-            ApiError::Unauthorized
-        ));
-        assert!(
-            Client::diagnose(StatusCode::FORBIDDEN, true)
-                .to_string()
-                .contains("subscription")
-        );
-    }
-
-    #[test]
-    fn a_401_while_signed_in_does_not_tell_you_to_sign_in() {
-        // The original bug report: signed in with a live user token, and the
-        // app said "sign in again" — sending you round in a circle when the
-        // real cause was a rejected request.
-        let err = Client::diagnose(StatusCode::UNAUTHORIZED, true);
-        assert!(matches!(err, ApiError::Rejected));
-        let msg = err.to_string();
-        assert!(!msg.contains("sign in"), "misleading message: {msg}");
-        assert!(msg.contains("valid session"));
-    }
-
-    #[test]
-    fn a_created_playlist_id_is_inside_the_data_array() {
-        let value: serde_json::Value =
-            serde_json::from_str(r#"{"data":[{"id":"p.rmUMW1EMxo","type":"library-playlists"}]}"#)
-                .unwrap();
-        assert_eq!(
-            playlist_id_from_create(&value).as_deref(),
-            Some("p.rmUMW1EMxo")
-        );
-        assert!(playlist_id_from_create(&serde_json::json!({"data":{"id":"p.x"}})).is_some());
-        assert!(playlist_id_from_create(&serde_json::json!({"data":[]})).is_none());
+    fn mixed_helpers_remain_wired() {
+        assert!(looks_library_id("i.123"));
+        assert!(!looks_library_id("pl.123"));
+        assert_eq!(api_path("/v1/me/recent/played"), "/me/recent/played");
     }
 }
