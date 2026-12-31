@@ -4,28 +4,26 @@
 
 import PackageDescription
 
-// Vinilo Native: the SwiftUI client of the Vinilo daemon.
+// The Swift half of Vinilo Nodalia on macOS: a bridge to Now Playing and the media keys, which
+// GTK cannot reach. There is no Swift interface.
 //
 //   ViniloKit     what any client needs and nothing that draws: the wire format, the socket,
 //                 starting the daemon. Foundation only.
-//   ViniloShared  the state and the views, written for macOS and iPadOS alike. No AppKit.
-//   ViniloSystem  macOS's Now Playing, media keys and notifications, shared by both editions.
-//   ViniloMac     the macOS app: windows and menus.
-//   ViniloNowPlaying  Vinilo Nodalia's bridge to Now Playing: no window, a mirror of its player.
+//   ViniloShared  the state: a mirror of what the daemon last said. No AppKit, no views.
+//   ViniloSystem  macOS's Now Playing, media keys and notifications.
+//   ViniloNowPlaying  the bridge itself: no window, a mirror of Vinilo's player.
 let package = Package(
     name: "Vinilo",
     platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "ViniloKit", targets: ["ViniloKit"]),
         .library(name: "ViniloShared", targets: ["ViniloShared"]),
-        .executable(name: "ViniloMac", targets: ["ViniloMac"]),
         .executable(name: "ViniloNowPlaying", targets: ["ViniloNowPlaying"]),
     ],
     targets: [
         .target(name: "ViniloKit"),
         .target(name: "ViniloShared", dependencies: ["ViniloKit"]),
         .target(name: "ViniloSystem", dependencies: ["ViniloShared", "ViniloKit"]),
-        .executableTarget(name: "ViniloMac", dependencies: ["ViniloShared", "ViniloKit", "ViniloSystem"]),
         .executableTarget(
             name: "ViniloNowPlaying", dependencies: ["ViniloShared", "ViniloKit", "ViniloSystem"]),
         .testTarget(

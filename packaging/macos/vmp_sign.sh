@@ -8,10 +8,10 @@
 # it warns and leaves the bundle unsigned; Vinilo then does not offer Apple Music on macOS.
 # Must run before the bundle is code-signed: the signature files live inside it. bundle.sh
 # calls it at that point; run it by hand only on a bundle that has not been signed.
-# Usage: vmp_sign.sh <edition .app>
+# Usage: vmp_sign.sh <Vinilo*.app>
 set -euo pipefail
 
-app="${1:?usage: vmp_sign.sh <edition .app>}"
+app="${1:?usage: vmp_sign.sh <Vinilo*.app>}"
 dist="$app/Contents/Resources/sidecar/node_modules/electron/dist"
 [[ -d "$dist/Electron.app" ]] || { echo "no castLabs Electron in $app" >&2; exit 1; }
 

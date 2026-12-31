@@ -3,11 +3,12 @@
 
 //! Which edition of Vinilo this process belongs to.
 //!
-//! macOS ships two official editions that share this engine: *Nodalia* (the GTK interface, the
-//! default) and *Native* (SwiftUI). They are meant to be installed side by side, so everything
-//! one of them writes or locks has to be a different file from the other's: the daemon's
-//! socket and lock, the queue it restores, its configuration and caches, the sidecar's browser
-//! profile (Chromium refuses to share one between two running processes).
+//! Vinilo shipped two editions on macOS that shared this engine, *Nodalia* (the GTK interface, the
+//! default) and *Native* (SwiftUI), installed side by side. Only Nodalia remains. The mechanism
+//! stays because it is what lets a second front end live beside the first: everything one of them
+//! writes or locks has to be a different file from the other's: the daemon's socket and lock,
+//! the queue it restores, its configuration and caches, the sidecar's browser profile (Chromium
+//! refuses to share one between two running processes).
 //!
 //! The default edition keeps the names it has always had, so nobody's existing data moves. An
 //! edition is chosen by the launcher through `VINILO_EDITION`; the daemon and the sidecar it

@@ -25,7 +25,8 @@ pub(super) const APP: nu::App = nu::App {
     repo: "getnodalia/vinilo",
     bundle: "Vinilo Nodalia.app",
     version: env!("CARGO_PKG_VERSION"),
-    // On macOS the release carries two disk images, one per edition; this one takes its own.
+    // The macOS disk image is named after this edition. Releases up to 0.3.0 carried a second
+    // one, for the SwiftUI edition that has since been removed.
     edition: Some("nodalia"),
 };
 
