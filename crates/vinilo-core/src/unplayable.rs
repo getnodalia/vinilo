@@ -1,60 +1,70 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
-
-//! Catalog ids MusicKit has refused, remembered between runs.
-//!
-//! `setQueue` is all-or-nothing, so a handful of delisted tracks in a library
-//! reject the whole queue. We recover by reading the ids out of the error and
-//! retrying — but that costs a failed round trip on the *first* play of every
-//! session, which is a visible delay before the music starts.
-//!
-//! The ids do not change from one run to the next, so there is no reason to
-//! rediscover them each time. This is a cache, not state: losing it costs one
-//! slow play, so it is written best-effort and read tolerantly.
+//! Persistent cache of catalog IDs known to fail playback resolution.
 
 use std::collections::HashSet;
+use std::fs;
 use std::path::PathBuf;
 
-fn cache_file() -> Option<PathBuf> {
-    Some(crate::paths::cache_dir()?.join("unplayable.json"))
+use crate::paths;
+
+fn store_path() -> Option<PathBuf> {
+    Some(paths::cache_dir()?.join("unplayable.json"))
 }
 
-/// Read the remembered ids. Any problem yields an empty set — a cache that
-/// cannot be read is not an error, it just means the first play is slow again.
+/// Read the set of unplayable catalog identifiers from disk, returning empty on any failure.
 pub fn load() -> HashSet<String> {
-    let Some(path) = cache_file() else {
+    let Some(path) = store_path() else {
         return HashSet::new();
     };
-    let Ok(text) = std::fs::read_to_string(&path) else {
+    let Ok(raw) = fs::read_to_string(&path) else {
         return HashSet::new();
     };
-    match serde_json::from_str::<Vec<String>>(&text) {
-        Ok(ids) => {
-            let set: HashSet<String> = ids.into_iter().collect();
-            tracing::debug!(count = set.len(), "loaded remembered unplayable ids");
-            set
-        }
+    match serde_json::from_str::<Vec<String>>(&raw) {
+        Ok(items) => items.into_iter().collect(),
         Err(err) => {
-            tracing::debug!(?err, "unplayable cache unreadable; ignoring");
+            tracing::debug!(error = %err, path = %path.display(), "ignoring unreadable unplayable cache");
             HashSet::new()
         }
     }
 }
 
-/// Persist the ids. Best-effort: a failure here must never interrupt playback.
+/// Persist the sorted list of unplayable catalog identifiers on a best-effort basis.
 pub fn save(ids: &HashSet<String>) {
-    let Some(path) = cache_file() else {
+    let Some(path) = store_path() else {
         return;
     };
-    let Some(dir) = path.parent() else {
+    let Some(parent) = path.parent() else {
         return;
     };
-    let mut sorted: Vec<&String> = ids.iter().collect();
-    sorted.sort(); // stable on disk, so the file does not churn
-    let Ok(json) = serde_json::to_string(&sorted) else {
+
+    let mut ordered: Vec<&String> = ids.iter().collect();
+    ordered.sort();
+    let Ok(encoded) = serde_json::to_string(&ordered) else {
         return;
     };
-    if let Err(err) = std::fs::create_dir_all(dir).and_then(|_| std::fs::write(&path, json)) {
-        tracing::debug!(?err, "could not save unplayable cache");
+
+    if let Err(err) = fs::create_dir_all(parent) {
+        tracing::debug!(error = %err, dir = %parent.display(), "failed to create unplayable cache dir");
+        return;
+    }
+    if let Err(err) = fs::write(&path, encoded) {
+        tracing::debug!(error = %err, path = %path.display(), "failed to write unplayable cache");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn round_trip_sorts_entries_deterministically() {
+        let ids: HashSet<String> = ["900", "100", "500"]
+            .into_iter()
+            .map(str::to_owned)
+            .collect();
+        let mut sorted: Vec<&String> = ids.iter().collect();
+        sorted.sort();
+        let json = serde_json::to_string(&sorted).unwrap();
+        assert_eq!(json, r#"["100","500","900"]"#);
     }
 }

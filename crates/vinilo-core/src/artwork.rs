@@ -1,94 +1,124 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
+//! Disk-cached artwork downloader with YouTube thumbnail fallback and atomic writes.
 
-//! Album art: fetch once, keep on disk.
-//!
-//! Two reasons this caches to a file rather than holding bytes in memory:
-//!
-//! 1. **MPRIS needs a path.** `mpris:artUrl` has to be a `file://` URL — the
-//!    GNOME Shell applet will not reliably fetch an `https://` one.
-//! 2. Apple serves artwork as a *template* (`…/{w}x{h}bb.jpg`), so we request
-//!    exactly the pixels the caller needs instead of scaling a 3000px JPEG.
-//!
-//! Decoding is not here. Turning a JPEG into pixels is a toolkit's job and a
-//! terminal wants none of it — but every frontend, and the daemon, needs the
-//! same file in the same place.
-
+use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 
 use crate::music::types::Artwork;
-use crate::paths::artwork_dir;
+use crate::paths;
 
-/// The size fetched for a now-playing bar and for MPRIS. One size keeps the
-/// cache simple; a Shell scales it down and nobody notices.
+/// Default square dimension in pixels for fetched artwork.
 pub const ART_SIZE: u32 = 512;
 
-/// Where a cover of this size lands on disk.
+const CHROME_LINUX_UA: &str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 \
+    (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(12);
+
+/// Deterministic cache file path for `art` at `size` pixels.
 pub fn cache_path(art: &Artwork, size: u32) -> Option<PathBuf> {
-    Some(artwork_dir()?.join(format!("{}-{size}.jpg", art.cache_key())))
+    Some(paths::artwork_dir()?.join(format!("{}-{size}.jpg", art.cache_key())))
 }
 
-const FETCH_UA: &str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
+fn candidate_urls(primary: String) -> Vec<String> {
+    let mut urls = vec![primary.clone()];
+    if primary.contains("i.ytimg.com/vi/") && primary.contains("hqdefault") {
+        urls.push(primary.replace("hqdefault.jpg", "mqdefault.jpg"));
+        urls.push(primary.replace("hqdefault.jpg", "0.jpg"));
+    }
+    urls
+}
 
-/// surfacing an error, because a missing cover is not worth a toast.
+fn build_http_client() -> reqwest::Client {
+    reqwest::Client::builder()
+        .user_agent(CHROME_LINUX_UA)
+        .timeout(REQUEST_TIMEOUT)
+        .build()
+        .unwrap_or_else(|_| reqwest::Client::new())
+}
+
+/// Ensure `art` at `size` pixels is cached on disk and return its path.
 pub async fn fetch(art: Artwork, size: u32) -> Result<PathBuf> {
     let path = cache_path(&art, size).context("no cache directory available")?;
     if path.is_file() {
         return Ok(path);
     }
 
-    let url = art.url(size);
-    let mut last_err = None;
-    for candidate in artwork_candidates(&url) {
-        match download_bytes(&candidate).await {
-            Ok(bytes) if !bytes.is_empty() => {
+    let client = build_http_client();
+    let candidates = candidate_urls(art.url(size));
+    let mut last_err: Option<anyhow::Error> = None;
+
+    for url in candidates {
+        let attempt = async {
+            let resp = client.get(&url).send().await?.error_for_status()?;
+            let data = resp.bytes().await?;
+            if data.is_empty() {
+                bail!("empty artwork {url}");
+            }
+            Ok::<_, anyhow::Error>(data)
+        }
+        .await;
+
+        match attempt {
+            Ok(bytes) => {
                 write_atomically(&path, &bytes)?;
                 return Ok(path);
             }
-            Ok(_) => last_err = Some(anyhow::anyhow!("empty artwork {candidate}")),
-            Err(err) => last_err = Some(err),
+            Err(err) => {
+                last_err = Some(err);
+            }
         }
     }
+
     Err(last_err.unwrap_or_else(|| anyhow::anyhow!("artwork request failed")))
 }
 
-fn artwork_candidates(url: &str) -> Vec<String> {
-    let mut out = vec![url.to_owned()];
-    if url.contains("i.ytimg.com/vi/") && url.contains("hqdefault") {
-        out.push(url.replace("hqdefault.jpg", "mqdefault.jpg"));
-        out.push(url.replace("hqdefault.jpg", "0.jpg"));
-    }
-    out
-}
-
-async fn download_bytes(url: &str) -> Result<Vec<u8>> {
-    let client = reqwest::Client::builder()
-        .user_agent(FETCH_UA)
-        .timeout(std::time::Duration::from_secs(12))
-        .build()
-        .unwrap_or_else(|_| reqwest::Client::new());
-    let bytes = client
-        .get(url)
-        .send()
-        .await
-        .with_context(|| format!("requesting artwork {url}"))?
-        .error_for_status()
-        .context("artwork request failed")?
-        .bytes()
-        .await
-        .context("reading artwork body")?;
-    Ok(bytes.to_vec())
-}
-
-/// `rename` within the same directory is atomic.
+/// Write `bytes` to a sibling PID-suffixed temp file and rename it onto `path`.
 pub fn write_atomically(path: &Path, bytes: &[u8]) -> Result<()> {
     let dir = path.parent().context("artwork path has no parent")?;
-    std::fs::create_dir_all(dir).with_context(|| format!("creating {}", dir.display()))?;
+    fs::create_dir_all(dir)
+        .with_context(|| format!("failed to create directory {}", dir.display()))?;
 
-    let tmp = path.with_extension(format!("tmp{}", std::process::id()));
-    std::fs::write(&tmp, bytes).with_context(|| format!("writing {}", tmp.display()))?;
-    std::fs::rename(&tmp, path).with_context(|| format!("renaming into {}", path.display()))?;
+    let tmp_path = path.with_extension(format!("tmp{}", std::process::id()));
+    fs::write(&tmp_path, bytes)
+        .with_context(|| format!("failed to write temporary file {}", tmp_path.display()))?;
+    fs::rename(&tmp_path, path).with_context(|| {
+        format!(
+            "failed to rename {} to {}",
+            tmp_path.display(),
+            path.display()
+        )
+    })?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn youtube_hqdefault_gets_fallback_candidates() {
+        let urls = candidate_urls("https://i.ytimg.com/vi/abc123/hqdefault.jpg".to_owned());
+        assert_eq!(
+            urls,
+            vec![
+                "https://i.ytimg.com/vi/abc123/hqdefault.jpg",
+                "https://i.ytimg.com/vi/abc123/mqdefault.jpg",
+                "https://i.ytimg.com/vi/abc123/0.jpg",
+            ]
+        );
+    }
+
+    #[test]
+    fn write_atomically_creates_parents_and_replaces_target() {
+        let base = std::env::temp_dir().join(format!("vinilo-art-test-{}", std::process::id()));
+        let target = base.join("nested").join("cover.jpg");
+        write_atomically(&target, b"first").unwrap();
+        assert_eq!(fs::read(&target).unwrap(), b"first");
+        write_atomically(&target, b"second").unwrap();
+        assert_eq!(fs::read(&target).unwrap(), b"second");
+        let _ = fs::remove_dir_all(&base);
+    }
 }

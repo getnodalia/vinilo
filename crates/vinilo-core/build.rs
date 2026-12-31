@@ -1,19 +1,17 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
+//! Export the workspace root path to the compiler for dev-tree sidecar discovery.
 
-//! Emit the workspace root, for `sidecar::locate`'s dev-tree fallback.
-//!
-//! `CARGO_MANIFEST_DIR` is *this crate's* directory in a workspace, so using it
-//! there would look for `crates/vinilo-core/sidecar`, miss, and fall through to
-//! an installed sidecar — fresh Rust against stale JavaScript, silently. That is
-//! the failure `warn_if_shadowing_a_build_tree` exists to catch.
+use std::path::PathBuf;
 
 fn main() {
-    let manifest = std::env::var("CARGO_MANIFEST_DIR").expect("cargo sets this");
-    let root = std::path::Path::new(&manifest)
-        .ancestors()
-        .nth(2)
-        .expect("crates/<name>/ is two levels below the workspace root");
-    println!("cargo::rustc-env=VINILO_WORKSPACE_ROOT={}", root.display());
     println!("cargo::rerun-if-changed=build.rs");
+    if let Ok(manifest) = std::env::var("CARGO_MANIFEST_DIR") {
+        let root = PathBuf::from(manifest)
+            .parent()
+            .and_then(|p| p.parent())
+            .map(PathBuf::from);
+        if let Some(dir) = root {
+            println!("cargo::rustc-env=VINILO_WORKSPACE_ROOT={}", dir.display());
+        }
+    }
 }

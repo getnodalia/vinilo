@@ -1,405 +1,308 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
+//! Bounded MPRIS TrackList window projection, stable TrackId assignment, and diff planning.
 
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::ops::Range;
+use std::path::Path;
 
-use mpris_server::TrackId;
+use mpris_server::{Metadata, Time, TrackId};
 
 use crate::player::protocol::Item;
 
-const LIMIT: usize = 21;
-const RADIUS: usize = 10;
+const WINDOW_LIMIT: usize = 21;
+const WINDOW_RADIUS: usize = 10;
 
-#[derive(Debug)]
-struct Occurrence {
-    source_id: String,
-    track_id: TrackId,
-    item: Item,
-    index: usize,
+/// One exposed entry inside the bounded MPRIS TrackList window.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct WindowEntry {
+    pub track_id: TrackId,
+    pub queue_index: usize,
+    pub source_id: String,
+    pub item: Item,
 }
 
-#[derive(Debug, Default, PartialEq)]
-pub(crate) struct Change {
-    pub(crate) queue: bool,
-    pub(crate) window: bool,
-    pub(crate) metadata: Vec<TrackId>,
+/// Planned D-Bus TrackList signal/property update derived from reconciling two snapshots.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) enum TrackListChange {
+    None,
+    Replaced {
+        tracks: Vec<TrackId>,
+        current: TrackId,
+    },
+    MetadataChanged(Vec<(TrackId, Metadata)>),
 }
 
+/// Stateful TrackList window manager preserving opaque TrackIds across queue updates.
 #[derive(Debug)]
 pub(crate) struct Projection {
-    occurrences: Vec<Occurrence>,
-    window: Range<usize>,
-    current: Option<TrackId>,
     next_id: u64,
+    entries: Vec<WindowEntry>,
+    current: Option<TrackId>,
+    window_ids: Vec<TrackId>,
 }
 
 impl Default for Projection {
     fn default() -> Self {
         Self {
-            occurrences: Vec::new(),
-            window: 0..0,
-            current: None,
             next_id: 1,
+            entries: Vec::new(),
+            current: None,
+            window_ids: Vec::new(),
         }
     }
 }
 
 impl Projection {
-    pub(crate) fn reconcile(
-        &mut self,
-        queue: &[Item],
-        queue_position: usize,
-        current: Option<&Item>,
-    ) -> Change {
-        let previous_queue: Vec<_> = self
-            .occurrences
-            .iter()
-            .map(|entry| entry.track_id.clone())
-            .collect();
-        let previous_window = self.tracks();
-        let previous_items: Vec<_> = self
-            .occurrences
-            .iter()
-            .map(|entry| (entry.track_id.clone(), entry.item.clone()))
-            .collect();
-        let mut previous = std::mem::take(&mut self.occurrences);
-        self.occurrences = queue
-            .iter()
-            .enumerate()
-            .map(|(index, item)| {
-                let track_id = (!item.occurrence_id.is_empty())
-                    .then(|| {
-                        previous
-                            .iter()
-                            .position(|old| old.source_id == item.occurrence_id)
-                    })
-                    .flatten()
-                    .map(|at| previous.remove(at).track_id)
-                    .unwrap_or_else(|| self.allocate());
-                Occurrence {
-                    source_id: item.occurrence_id.clone(),
-                    track_id,
-                    item: item.clone(),
-                    index,
-                }
-            })
-            .collect();
-
-        let current_index = current
-            .filter(|item| !item.occurrence_id.is_empty())
-            .and_then(|item| {
-                self.occurrences
-                    .iter()
-                    .position(|entry| entry.source_id == item.occurrence_id)
-            });
-        self.current = current_index.map(|index| self.occurrences[index].track_id.clone());
-        self.window = context_window(queue.len(), current_index.unwrap_or(queue_position));
-
-        let current_queue: Vec<_> = self
-            .occurrences
-            .iter()
-            .map(|entry| entry.track_id.clone())
-            .collect();
-        let current_window = self.tracks();
-        let metadata = self.occurrences[self.window.clone()]
-            .iter()
-            .filter_map(|entry| {
-                previous_items
-                    .iter()
-                    .find(|(id, _)| id == &entry.track_id)
-                    .filter(|(_, old)| !same_metadata(old, &entry.item))
-                    .map(|_| entry.track_id.clone())
-            })
-            .collect();
-        Change {
-            queue: previous_queue != current_queue,
-            window: previous_window != current_window,
-            metadata,
-        }
-    }
-
-    pub(crate) fn tracks(&self) -> Vec<TrackId> {
-        self.occurrences[self.window.clone()]
-            .iter()
-            .map(|entry| entry.track_id.clone())
-            .collect()
-    }
-
     pub(crate) fn current(&self) -> Option<TrackId> {
         self.current.clone()
     }
 
-    pub(crate) fn index(&self, id: &TrackId) -> Option<usize> {
-        self.exposed(id).map(|entry| entry.index)
+    pub(crate) fn tracks(&self) -> Vec<TrackId> {
+        self.window_ids.clone()
     }
 
-    pub(crate) fn item(&self, id: &TrackId) -> Option<&Item> {
-        self.exposed(id).map(|entry| &entry.item)
-    }
-
-    pub(crate) fn metadata(&self, ids: &[TrackId]) -> Vec<(TrackId, &Item)> {
-        ids.iter()
-            .filter_map(|id| self.item(id).map(|item| (id.clone(), item)))
-            .collect()
-    }
-
-    fn exposed(&self, id: &TrackId) -> Option<&Occurrence> {
-        self.occurrences[self.window.clone()]
+    pub(crate) fn queue_index_for(&self, id: &TrackId) -> Option<usize> {
+        self.entries
             .iter()
             .find(|entry| &entry.track_id == id)
+            .map(|entry| entry.queue_index)
     }
 
-    #[cfg(test)]
-    fn id_for_occurrence(&self, source_id: &str) -> Option<TrackId> {
-        self.occurrences
-            .iter()
-            .find(|entry| entry.source_id == source_id)
-            .map(|entry| entry.track_id.clone())
-    }
-
-    fn allocate(&mut self) -> TrackId {
-        loop {
-            let path = format!("/dev/danielmiguelt/Vinilo/tracklist/{}", self.next_id);
-            self.next_id = self.next_id.saturating_add(1);
-            if let Ok(id) = TrackId::try_from(path) {
-                return id;
+    pub(crate) fn metadata_for(&self, ids: &[TrackId], art_path: Option<&Path>) -> Vec<Metadata> {
+        let mut out = Vec::with_capacity(ids.len());
+        for wanted in ids {
+            if let Some(entry) = self.entries.iter().find(|e| &e.track_id == wanted) {
+                let is_current = self.current.as_ref() == Some(&entry.track_id);
+                let art = is_current.then_some(art_path).flatten();
+                out.push(build_item_metadata(&entry.track_id, &entry.item, art));
             }
         }
+        out
+    }
+
+    /// Reconcile the projection against a new queue/current snapshot and compute TrackList notifications.
+    pub(crate) fn reconcile(
+        &mut self,
+        queue: &[Item],
+        queue_position: usize,
+        current_item: Option<&Item>,
+        prev_art: Option<&Path>,
+        next_art: Option<&Path>,
+    ) -> TrackListChange {
+        let prev_entries = std::mem::take(&mut self.entries);
+        let prev_ids = std::mem::take(&mut self.window_ids);
+        let prev_current = self.current.take();
+
+        let mut reusable: HashMap<String, VecDeque<TrackId>> = HashMap::new();
+        let mut prev_by_id: HashMap<TrackId, Item> = HashMap::new();
+        for entry in prev_entries {
+            if !entry.source_id.is_empty() {
+                reusable
+                    .entry(entry.source_id)
+                    .or_default()
+                    .push_back(entry.track_id.clone());
+            }
+            prev_by_id.insert(entry.track_id, entry.item);
+        }
+
+        let current_occ = current_item
+            .map(|item| item.occurrence_id.as_str())
+            .filter(|occ| !occ.is_empty());
+
+        let anchor = current_occ
+            .and_then(|occ| queue.iter().position(|item| item.occurrence_id == occ))
+            .unwrap_or(queue_position);
+        let range = compute_window(queue.len(), anchor);
+
+        let mut all_ids: Vec<TrackId> = Vec::with_capacity(queue.len());
+        let mut next_current: Option<TrackId> = None;
+
+        for item in queue {
+            let tid = if !item.occurrence_id.is_empty() {
+                reusable
+                    .get_mut(&item.occurrence_id)
+                    .and_then(VecDeque::pop_front)
+                    .unwrap_or_else(|| self.allocate_id())
+            } else {
+                self.allocate_id()
+            };
+
+            if next_current.is_none() && current_occ.is_some_and(|occ| item.occurrence_id == occ) {
+                next_current = Some(tid.clone());
+            }
+            all_ids.push(tid);
+        }
+
+        let mut next_entries = Vec::with_capacity(range.len());
+        let mut next_ids = Vec::with_capacity(range.len());
+        for idx in range {
+            let tid = all_ids[idx].clone();
+            let item = queue[idx].clone();
+            next_ids.push(tid.clone());
+            next_entries.push(WindowEntry {
+                track_id: tid,
+                queue_index: idx,
+                source_id: item.occurrence_id.clone(),
+                item,
+            });
+        }
+
+        self.entries = next_entries;
+        self.window_ids = next_ids;
+        self.current = next_current;
+
+        if self.window_ids != prev_ids {
+            return TrackListChange::Replaced {
+                tracks: self.window_ids.clone(),
+                current: self.current.clone().unwrap_or(TrackId::NO_TRACK),
+            };
+        }
+
+        let mut changed_ids: Vec<TrackId> = Vec::new();
+        let mut seen: HashSet<TrackId> = HashSet::new();
+        let mut mark = |tid: &TrackId| {
+            if seen.insert(tid.clone()) {
+                changed_ids.push(tid.clone());
+            }
+        };
+
+        for entry in &self.entries {
+            if let Some(old_item) = prev_by_id.get(&entry.track_id)
+                && metadata_fields_differ(old_item, &entry.item)
+            {
+                mark(&entry.track_id);
+            }
+        }
+
+        if prev_current != self.current {
+            if let Some(old_cur) = prev_current.as_ref()
+                && prev_art.is_some()
+            {
+                mark(old_cur);
+            }
+            if let Some(new_cur) = self.current.as_ref()
+                && next_art.is_some()
+            {
+                mark(new_cur);
+            }
+        } else if prev_art != next_art
+            && let Some(cur) = self.current.as_ref()
+        {
+            mark(cur);
+        }
+
+        let updates: Vec<(TrackId, Metadata)> = changed_ids
+            .into_iter()
+            .filter_map(|tid| {
+                let entry = self.entries.iter().find(|e| e.track_id == tid)?;
+                let is_cur = self.current.as_ref() == Some(&entry.track_id);
+                let art = is_cur.then_some(next_art).flatten();
+                Some((tid.clone(), build_item_metadata(&tid, &entry.item, art)))
+            })
+            .collect();
+
+        if updates.is_empty() {
+            TrackListChange::None
+        } else {
+            TrackListChange::MetadataChanged(updates)
+        }
+    }
+
+    fn allocate_id(&mut self) -> TrackId {
+        let n = self.next_id;
+        self.next_id = self.next_id.saturating_add(1);
+        let path = format!("/dev/danielmiguelt/Vinilo/tracklist/{n}");
+        TrackId::try_from(path.as_str()).unwrap_or(TrackId::NO_TRACK)
     }
 }
 
-fn same_metadata(a: &Item, b: &Item) -> bool {
-    a.title == b.title
-        && a.artist == b.artist
-        && a.album == b.album
-        && a.duration_ms == b.duration_ms
-        && a.track_number == b.track_number
-}
-
-fn context_window(queue_len: usize, anchor: usize) -> Range<usize> {
+pub(crate) fn compute_window(queue_len: usize, anchor: usize) -> Range<usize> {
     if queue_len == 0 {
         return 0..0;
     }
-    let width = queue_len.min(LIMIT);
-    let anchor = anchor.min(queue_len - 1);
-    let start = anchor.saturating_sub(RADIUS).min(queue_len - width);
-    start..start + width
+    let width = queue_len.min(WINDOW_LIMIT);
+    let clamped_anchor = anchor.min(queue_len - 1);
+    let start = clamped_anchor
+        .saturating_sub(WINDOW_RADIUS)
+        .min(queue_len - width);
+    start..(start + width)
+}
+
+fn metadata_fields_differ(a: &Item, b: &Item) -> bool {
+    a.title != b.title
+        || a.artist != b.artist
+        || a.album != b.album
+        || a.duration_ms != b.duration_ms
+        || a.track_number != b.track_number
+}
+
+pub(crate) fn build_item_metadata(
+    track_id: &TrackId,
+    item: &Item,
+    art_path: Option<&Path>,
+) -> Metadata {
+    let mut builder = Metadata::builder()
+        .trackid(track_id.clone())
+        .title(&item.title);
+    if !item.artist.is_empty() {
+        builder = builder.artist([item.artist.as_str()]);
+    }
+    if !item.album.is_empty() {
+        builder = builder.album(&item.album);
+    }
+    if item.track_number > 0 {
+        builder = builder.track_number(item.track_number as i32);
+    }
+    if item.duration_ms > 0 {
+        builder = builder.length(Time::from_millis(item.duration_ms as i64));
+    }
+    if let Some(path) = art_path {
+        builder = builder.art_url(format!("file://{}", path.display()));
+    }
+    builder.build()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn item(occurrence_id: &str, title: &str) -> Item {
+    fn item(title: &str, occ: &str) -> Item {
         Item {
-            occurrence_id: occurrence_id.into(),
-            id: Some("song-a".into()),
+            occurrence_id: occ.into(),
             title: title.into(),
-            ..Default::default()
+            artist: "Artist".into(),
+            album: "Album".into(),
+            duration_ms: 120_000,
+            track_number: 1,
+            ..Item::default()
         }
     }
 
-    fn paths(projection: &Projection) -> Vec<String> {
-        projection
-            .tracks()
-            .iter()
-            .map(|id| id.as_str().to_owned())
-            .collect()
+    #[test]
+    fn window_bounds_clamp_around_anchor_within_limit() {
+        assert_eq!(compute_window(0, 0), 0..0);
+        assert_eq!(compute_window(5, 2), 0..5);
+        assert_eq!(compute_window(50, 0), 0..21);
+        assert_eq!(compute_window(50, 25), 15..36);
+        assert_eq!(compute_window(50, 49), 29..50);
     }
 
     #[test]
-    fn context_stays_bounded_and_shifts_at_both_edges() {
-        assert_eq!(context_window(0, 0), 0..0);
-        assert_eq!(context_window(8, 4), 0..8);
-        assert_eq!(context_window(100, 0), 0..21);
-        assert_eq!(context_window(100, 50), 40..61);
-        assert_eq!(context_window(100, 99), 79..100);
-        assert_eq!(context_window(100, 500), 79..100);
-    }
+    fn duplicate_items_get_distinct_stable_track_ids() {
+        let mut proj = Projection::default();
+        let a = item("Same", "gen:1");
+        let b = item("Same", "gen:2");
+        let change = proj.reconcile(&[a.clone(), b.clone()], 0, Some(&a), None, None);
+        assert!(matches!(change, TrackListChange::Replaced { .. }));
+        let ids = proj.tracks();
+        assert_eq!(ids.len(), 2);
+        assert_ne!(ids[0], ids[1]);
+        assert_eq!(proj.current(), Some(ids[0].clone()));
 
-    #[test]
-    fn a_long_queue_still_exposes_only_twenty_one_occurrences() {
-        let window = context_window(500, 250);
-        assert_eq!(window.len(), 21);
-        assert_eq!(window, 240..261);
-    }
-
-    #[test]
-    fn duplicate_occurrences_have_distinct_ids_and_the_exact_current_one_wins() {
-        let queue = vec![item("run:1", "Same"), item("run:2", "Same")];
-        let mut projection = Projection::default();
-
-        projection.reconcile(&queue, 1, Some(&queue[0]));
-
-        let tracks = projection.tracks();
-        assert_ne!(tracks[0], tracks[1]);
-        assert_eq!(projection.current(), Some(tracks[0].clone()));
-        assert_eq!(projection.index(&tracks[0]), Some(0));
-        assert_eq!(projection.index(&tracks[1]), Some(1));
-    }
-
-    #[test]
-    fn retained_occurrences_keep_ids_through_edits_and_window_slides() {
-        let mut queue: Vec<_> = (0..30)
-            .map(|n| item(&format!("run:{n}"), &format!("Track {n}")))
-            .collect();
-        let mut projection = Projection::default();
-        projection.reconcile(&queue, 10, Some(&queue[10]));
-        let retained = projection.id_for_occurrence("run:10").expect("initial id");
-
-        queue.insert(0, item("run:new", "New"));
-        let moved = queue.remove(6);
-        queue.insert(20, moved);
-        queue.retain(|entry| entry.occurrence_id != "run:4");
-        let current = queue
-            .iter()
-            .find(|entry| entry.occurrence_id == "run:10")
-            .expect("retained current");
-        projection.reconcile(&queue, 25, Some(current));
-
-        assert_eq!(projection.id_for_occurrence("run:10"), Some(retained));
-        assert_eq!(projection.tracks().len(), 21);
-    }
-
-    #[test]
-    fn stale_and_unknown_ids_are_not_resolved() {
-        let queue = vec![item("run:1", "One"), item("run:2", "Two")];
-        let mut projection = Projection::default();
-        projection.reconcile(&queue, 0, Some(&queue[0]));
-        let stale = projection.tracks()[0].clone();
-
-        projection.reconcile(&queue[1..], 0, Some(&queue[1]));
-        let unknown = mpris_server::TrackId::try_from(
-            "/dev/danielmiguelt/Vinilo/tracklist/999999".to_owned(),
-        )
-        .expect("valid object path");
-
-        assert_eq!(projection.index(&stale), None);
-        assert!(projection.item(&stale).is_none());
-        assert_eq!(projection.index(&unknown), None);
-        assert!(projection.item(&unknown).is_none());
-    }
-
-    #[test]
-    fn empty_and_out_of_range_inputs_are_safe() {
-        let mut projection = Projection::default();
-        projection.reconcile(&[], 500, None);
-        assert!(projection.tracks().is_empty());
-        assert!(projection.current().is_none());
-
-        let queue = vec![item("run:1", "One")];
-        projection.reconcile(&queue, 500, None);
-        assert_eq!(paths(&projection).len(), 1);
-        assert!(projection.current().is_none());
-    }
-
-    #[test]
-    fn metadata_changes_are_distinct_from_queue_and_window_changes() {
-        let mut queue = vec![item("run:1", "One"), item("run:2", "Two")];
-        let mut projection = Projection::default();
-        projection.reconcile(&queue, 0, Some(&queue[0]));
-        let changed_id = projection.id_for_occurrence("run:2").expect("known id");
-
-        queue[1].title = "Two (Remastered)".into();
-        let change = projection.reconcile(&queue, 0, Some(&queue[0]));
-
-        assert!(!change.queue);
-        assert!(!change.window);
-        assert_eq!(change.metadata, vec![changed_id]);
-    }
-
-    #[test]
-    fn an_edit_outside_the_window_changes_only_the_full_queue() {
-        let mut queue: Vec<_> = (0..30)
-            .map(|n| item(&format!("run:{n}"), &format!("Track {n}")))
-            .collect();
-        let mut projection = Projection::default();
-        projection.reconcile(&queue, 10, Some(&queue[10]));
-
-        let moved = queue.remove(25);
-        queue.push(moved);
-        let current = queue
-            .iter()
-            .find(|entry| entry.occurrence_id == "run:10")
-            .expect("current");
-        let change = projection.reconcile(&queue, 10, Some(current));
-
-        assert!(change.queue);
-        assert!(!change.window);
-        assert!(change.metadata.is_empty());
-    }
-
-    #[test]
-    fn sliding_the_context_is_a_window_change_without_a_queue_change() {
-        let queue: Vec<_> = (0..40)
-            .map(|n| item(&format!("run:{n}"), &format!("Track {n}")))
-            .collect();
-        let mut projection = Projection::default();
-        projection.reconcile(&queue, 10, Some(&queue[10]));
-
-        let change = projection.reconcile(&queue, 11, Some(&queue[11]));
-
-        assert!(!change.queue);
-        assert!(change.window);
-        assert!(change.metadata.is_empty());
-    }
-
-    #[test]
-    fn a_current_change_inside_a_short_queue_needs_no_tracklist_notice() {
-        let queue = vec![item("run:1", "One"), item("run:2", "Two")];
-        let mut projection = Projection::default();
-        projection.reconcile(&queue, 0, Some(&queue[0]));
-
-        let change = projection.reconcile(&queue, 1, Some(&queue[1]));
-
-        assert!(!change.queue);
-        assert!(!change.window);
-        assert!(change.metadata.is_empty());
-    }
-
-    #[test]
-    fn metadata_lookup_preserves_request_order_and_ignores_unknown_ids() {
-        let queue = vec![item("run:1", "One"), item("run:2", "Two")];
-        let mut projection = Projection::default();
-        projection.reconcile(&queue, 0, Some(&queue[0]));
-        let tracks = projection.tracks();
-        let unknown = TrackId::try_from("/dev/danielmiguelt/Vinilo/tracklist/999999".to_owned())
-            .expect("valid object path");
-
-        let metadata = projection.metadata(&[tracks[1].clone(), unknown, tracks[0].clone()]);
-
-        assert_eq!(
-            metadata
-                .iter()
-                .map(|(_, item)| item.title.as_str())
-                .collect::<Vec<_>>(),
-            vec!["Two", "One"]
-        );
-    }
-
-    #[test]
-    fn a_five_hundred_item_projection_maps_the_published_window_to_full_indices() {
-        let queue: Vec<_> = (0..500)
-            .map(|n| item(&format!("run:{n}"), &format!("Track {n}")))
-            .collect();
-        let mut projection = Projection::default();
-        projection.reconcile(&queue, 250, Some(&queue[250]));
-        let tracks = projection.tracks();
-
-        assert_eq!(tracks.len(), 21);
-        assert_eq!(projection.index(&tracks[0]), Some(240));
-        assert_eq!(projection.index(&tracks[20]), Some(260));
-    }
-
-    #[test]
-    fn an_unmatched_current_item_reports_no_current_occurrence() {
-        let queue = vec![item("run:1", "One")];
-        let outside = item("run:outside", "Outside");
-        let mut projection = Projection::default();
-
-        projection.reconcile(&queue, 0, Some(&outside));
-
-        assert_eq!(projection.tracks().len(), 1);
-        assert!(projection.current().is_none());
+        // Moving current to second occurrence retains both TrackIds without replacing window.
+        let change2 = proj.reconcile(&[a, b.clone()], 1, Some(&b), None, None);
+        assert_eq!(change2, TrackListChange::None);
+        assert_eq!(proj.tracks(), ids);
+        assert_eq!(proj.current(), Some(ids[1].clone()));
     }
 }

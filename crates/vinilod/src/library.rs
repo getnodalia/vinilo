@@ -1,8 +1,5 @@
-// SPDX-FileCopyrightText: 2026 Miguel Rincon
 // SPDX-License-Identifier: GPL-3.0-or-later
-
-//! What the daemon knows about the library, and how a client asks for a slice
-//! of it.
+//! In-memory cached library collections with case-insensitive filtering, sorting, and pagination.
 
 use vinilo_core::entry::Entry;
 use vinilo_core::ipc::View;
@@ -10,6 +7,7 @@ use vinilo_core::library_cache;
 use vinilo_core::music::types::{Album, Artist, Playlist, Track};
 use vinilo_core::sort::SortBy;
 
+/// Daemon-side copy of the active provider's library collections.
 #[derive(Default)]
 pub struct Library {
     pub tracks: Vec<Track>,
@@ -19,8 +17,7 @@ pub struct Library {
 }
 
 impl Library {
-    /// What was on disk last time. An empty library is not an error — it means
-    /// the first browse waits on Apple instead of answering instantly.
+    /// Hydrate library collections from the provider-scoped disk cache.
     pub fn from_cache() -> Self {
         let cached = library_cache::load();
         Self {
@@ -31,6 +28,7 @@ impl Library {
         }
     }
 
+    /// True when no tracks, albums, artists, or playlists are loaded.
     pub fn is_empty(&self) -> bool {
         self.tracks.is_empty()
             && self.albums.is_empty()
@@ -38,10 +36,7 @@ impl Library {
             && self.playlists.is_empty()
     }
 
-    /// One window of one section.
-    ///
-    /// Returns the total *before* the window, so a client can size a scrollbar
-    /// without asking for 535 rows it will not draw.
+    /// Filter, sort, and paginate one library [`View`], returning `(window, total_before_slice)`.
     pub fn browse(
         &self,
         view: View,
@@ -52,90 +47,70 @@ impl Library {
         reverse: bool,
     ) -> (Vec<Entry>, usize) {
         let needle = query.trim().to_lowercase();
-        let all: Vec<Entry> = match view {
-            View::Songs => self
-                .tracks
-                .iter()
-                .filter(|t| matches_track(t, &needle))
-                .cloned()
-                .map(Entry::Song)
-                .collect(),
-            View::Albums => self
-                .albums
-                .iter()
-                .filter(|a| matches(&needle, &[&a.name, &a.artist]))
-                .cloned()
-                .map(Entry::Album)
-                .collect(),
-            View::Artists => self
-                .artists
-                .iter()
-                .filter(|a| matches(&needle, &[&a.name]))
-                .cloned()
-                .map(Entry::Artist)
-                .collect(),
-            View::Playlists => self
-                .playlists
-                .iter()
-                .filter(|p| matches(&needle, &[&p.name]))
-                .cloned()
-                .map(Entry::Playlist)
-                .collect(),
+        let active_sort = sort.valid_for(view);
+        let invert = reverse != active_sort.descends_by_default();
+
+        let mut rows: Vec<Entry> = match view {
+            View::Songs => {
+                let mut matched: Vec<&Track> = self
+                    .tracks
+                    .iter()
+                    .filter(|t| {
+                        needle.is_empty()
+                            || contains_ci(&t.title, &needle)
+                            || contains_ci(&t.artist, &needle)
+                            || contains_ci(&t.album, &needle)
+                    })
+                    .collect();
+                matched.sort_by(|a, b| active_sort.compare(a, b));
+                matched.into_iter().cloned().map(Entry::Song).collect()
+            }
+            View::Albums => {
+                let mut matched: Vec<&Album> = self
+                    .albums
+                    .iter()
+                    .filter(|a| {
+                        needle.is_empty()
+                            || contains_ci(&a.name, &needle)
+                            || contains_ci(&a.artist, &needle)
+                    })
+                    .collect();
+                matched.sort_by(|a, b| active_sort.compare_album(a, b));
+                matched.into_iter().cloned().map(Entry::Album).collect()
+            }
+            View::Artists => {
+                let mut matched: Vec<&Artist> = self
+                    .artists
+                    .iter()
+                    .filter(|a| needle.is_empty() || contains_ci(&a.name, &needle))
+                    .collect();
+                matched.sort_by(|a, b| SortBy::compare_artist(a, b));
+                matched.into_iter().cloned().map(Entry::Artist).collect()
+            }
+            View::Playlists => {
+                let mut matched: Vec<&Playlist> = self
+                    .playlists
+                    .iter()
+                    .filter(|p| needle.is_empty() || contains_ci(&p.name, &needle))
+                    .collect();
+                matched.sort_by(|a, b| active_sort.compare_playlist(a, b));
+                matched.into_iter().cloned().map(Entry::Playlist).collect()
+            }
         };
 
-        // **Sorted before the window is taken.** Ordering one page is not
-        // ordering the library: a client asking for the first forty rows of an
-        // unsorted list would get forty arbitrary ones, neatly arranged.
-        let mut all = all;
-        sort_entries(&mut all, sort.valid_for(view));
-        if reverse != sort.descends_by_default() {
-            all.reverse();
+        if invert {
+            rows.reverse();
         }
 
-        let total = all.len();
-        let window = all
-            .into_iter()
-            .skip(offset)
-            // Zero means "the rest": a client that wants everything should not
-            // have to guess a number bigger than the library.
-            .take(if limit == 0 { usize::MAX } else { limit })
-            .collect();
+        let total = rows.len();
+        let take_count = if limit == 0 { usize::MAX } else { limit };
+        let window = rows.into_iter().skip(offset).take(take_count).collect();
         (window, total)
     }
 }
 
-/// Order a list of one kind of thing.
-///
-/// Each arm knows what it is holding, so the comparators take the real type
-/// rather than an `Entry` that has to be unwrapped at every comparison.
-fn sort_entries(entries: &mut [Entry], by: SortBy) {
-    match entries.first() {
-        Some(Entry::Song(_)) => entries.sort_by(|a, b| match (a, b) {
-            (Entry::Song(a), Entry::Song(b)) => by.compare(a, b),
-            _ => std::cmp::Ordering::Equal,
-        }),
-        Some(Entry::Album(_)) => entries.sort_by(|a, b| match (a, b) {
-            (Entry::Album(a), Entry::Album(b)) => by.compare_album(a, b),
-            _ => std::cmp::Ordering::Equal,
-        }),
-        Some(Entry::Artist(_)) => entries.sort_by(|a, b| match (a, b) {
-            (Entry::Artist(a), Entry::Artist(b)) => SortBy::compare_artist(a, b),
-            _ => std::cmp::Ordering::Equal,
-        }),
-        Some(Entry::Playlist(_)) => entries.sort_by(|a, b| match (a, b) {
-            (Entry::Playlist(a), Entry::Playlist(b)) => by.compare_playlist(a, b),
-            _ => std::cmp::Ordering::Equal,
-        }),
-        None => {}
-    }
-}
-
-fn matches(needle: &str, fields: &[&str]) -> bool {
-    needle.is_empty() || fields.iter().any(|f| f.to_lowercase().contains(needle))
-}
-
-fn matches_track(track: &Track, needle: &str) -> bool {
-    matches(needle, &[&track.title, &track.artist, &track.album])
+fn contains_ci(haystack: &str, needle_lower: &str) -> bool {
+    haystack.to_lowercase().contains(needle_lower)
 }
 
 #[cfg(test)]
@@ -143,66 +118,65 @@ mod tests {
     use super::*;
     use vinilo_core::music::types::TrackId;
 
-    fn track(title: &str, artist: &str) -> Track {
+    fn sample_track(title: &str, artist: &str, album: &str) -> Track {
         Track {
             date_added: String::new(),
-            year: String::new(),
+            year: "2020".into(),
             favorite: false,
             in_library: true,
-            library_id: None,
-            id: TrackId(title.into()),
-            catalog_id: Some(title.into()),
+            library_id: Some(format!("i.{title}")),
+            id: TrackId(format!("i.{title}")),
+            catalog_id: Some(format!("cat.{title}")),
             title: title.into(),
             artist: artist.into(),
-            album: String::new(),
-            duration_ms: 0,
-            track_number: 0,
+            album: album.into(),
+            duration_ms: 200_000,
+            track_number: 1,
             artwork: None,
         }
     }
 
-    fn library() -> Library {
+    fn sample_library() -> Library {
         Library {
             tracks: vec![
-                track("Wind Shear", "Pierce Fulton"),
-                track("A Moment Apart", "ODESZA"),
-                track("Colors", "Beck"),
+                sample_track("A Moment Apart", "ODESZA", "A Moment Apart"),
+                sample_track("Bloom", "Radiohead", "The King of Limbs"),
+                sample_track("Clockwork", "Bonobo", "Fragments"),
             ],
-            ..Default::default()
+            ..Library::default()
         }
     }
 
     #[test]
     fn a_window_reports_the_total_before_it_was_windowed() {
-        // A client draws a screenful and a scrollbar. The scrollbar needs the
-        // number it did not receive.
-        let (rows, total) = library().browse(View::Songs, "", 1, 1, SortBy::Title, false);
+        let lib = sample_library();
+        let (rows, total) = lib.browse(View::Songs, "", 1, 1, SortBy::Title, false);
         assert_eq!(rows.len(), 1);
         assert_eq!(total, 3);
     }
 
     #[test]
     fn a_zero_limit_means_the_rest_rather_than_nothing() {
-        // The alternative is every client guessing a number larger than the
-        // library, which is the kind of thing that works until someone has
-        // 20,000 songs.
-        let (rows, _) = library().browse(View::Songs, "", 0, 0, SortBy::Title, false);
+        let lib = sample_library();
+        let (rows, total) = lib.browse(View::Songs, "", 0, 0, SortBy::Title, false);
         assert_eq!(rows.len(), 3);
+        assert_eq!(total, 3);
     }
 
     #[test]
     fn the_query_reaches_past_the_title() {
-        // Searching an artist you can spell but whose track titles you cannot
-        // is the ordinary case, not the clever one.
-        let (rows, total) = library().browse(View::Songs, "odesza", 0, 0, SortBy::Title, false);
+        let lib = sample_library();
+        let (rows, total) = lib.browse(View::Songs, "odesza", 0, 10, SortBy::Title, false);
         assert_eq!(total, 1);
-        assert!(matches!(&rows[0], Entry::Song(t) if t.title == "A Moment Apart"));
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].title(), "A Moment Apart");
     }
 
     #[test]
     fn an_offset_past_the_end_is_empty_rather_than_a_panic() {
-        let (rows, total) = library().browse(View::Songs, "", 99, 10, SortBy::Title, false);
+        let lib = sample_library();
+        let (rows, total) = lib.browse(View::Songs, "", 99, 10, SortBy::Title, false);
         assert!(rows.is_empty());
-        assert_eq!(total, 3, "the total still describes the library");
+        assert_eq!(total, 3);
     }
 }
